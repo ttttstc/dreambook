@@ -1,0 +1,146 @@
+{
+  "language": "zh",
+  "title": "小芬和发光的大海",
+  "blurb": "小芬潜到从未到过的深处，去找回灯笼鱼丢失的光。",
+  "pages": [
+    {
+      "heading": "黑黑的珊瑚礁",
+      "hint": "点一点 珊瑚。 点一点 灯笼鱼。",
+      "text": "{小芬:fin} 住在 {珊瑚礁:reef/glow} 上。 一天 {晚上:night}， {灯笼鱼:fish} 的 {灯:fish/dim} {灭了:fish/dim}。 “别 {难过:fish/dim}，” {小芬:fin} 说。 “我 去给你 {找:fin/look} 一点 {光:fin/look} 来。”"
+    },
+    {
+      "heading": "空瓶子",
+      "hint": "点一点 瓶子。 点一点 水， 吹泡泡。",
+      "text": "{小芬:fin} 拿了一个 {空:jar/shine} {瓶子:jar/shine}。 她 {深深地:fin/breath} {吸了一口气:fin/breath}。 {往下:fin/dive} {潜:fin/dive}， {泡泡:bubbles/blow} {往上:bubbles/blow} 飘， 往上， 往上。"
+    },
+    {
+      "heading": "章鱼",
+      "hint": "拖一拖 海草， 让它 摇摆。 点一点 章鱼 跳舞。",
+      "text": "在 {海草:kelp/sway} 里， 一只 {章鱼:octopus/peek} {探出头来:octopus/peek}。 “你 有 {光:jar/shine} 吗？” {小芬:fin} 问。 “{没有:octopus/boo}，” {章鱼:octopus} 说。 “不过 我 会 {跳舞:octopus/dance}！” 于是 它 {跟着:octopus/follow} 来了。"
+    },
+    {
+      "heading": "螃蟹",
+      "hint": "点一点 螃蟹 拍手。 点一点 石头。",
+      "text": "“你 有 {光:jar/shine} 吗？” {小芬:fin} 问 一只 {螃蟹:crab/snap}。 “{没有:crab/snap}，” {螃蟹:crab} 说。 “不过 我 会 {拍手:crab/snap}！” {咔嚓:crab/snap}， {咔嚓:crab/snap}！ 于是 它 也 {跟着:crab/follow} 来了。"
+    },
+    {
+      "heading": "水母",
+      "hint": "滑过 水母， 把它们 点亮。 点一点 瓶子。",
+      "text": "{又深:sea/dark} {又黑:sea/dark}。 “你们 有 {光:jar/shine} 吗？” “有 {一点点:jellies/glow}，” {水母们:jellies/glow} 说着， {发出:jellies/glow} {粉红色的光:jellies/glow}。 一 {滴:jar/shine} 光 落进了 {瓶子:jar/shine}。 {水母们:jellies/follow} 也 {跟着:jellies/follow} 来了。"
+    },
+    {
+      "heading": "珍珠",
+      "hint": "点一点 箱子 打开它。 点一点 珍珠。",
+      "text": "在 一艘 旧 {船:ship/creak} 里， 在 一个 旧 {箱子:chest/open} 里， {小芬:fin} 找到了 一颗 {珍珠:pearl/glow}。 “{亮得:pearl/glow} 像 {月亮:pearl/glow}！” 它 {进了:jar/shine} {瓶子:jar/shine}。"
+    },
+    {
+      "heading": "大家上来吧！",
+      "hint": "点一点 鲸鱼， 听她 唱歌。",
+      "text": "“{大家:parade/cheer} {上来:fin/ride} 吧！” 一头 {鲸鱼:whale/sing} {低声说:whale/sing}。 {小芬:fin}、 {章鱼:parade/cheer}、 {螃蟹:parade/cheer} 和 {水母们:parade/cheer} {骑着:whale/up} 鲸鱼 {往上:whale/up}， {往上:whale/up}， 游向 {光:sea/bright}。"
+    },
+    {
+      "heading": "水里的光",
+      "hint": "用手指 在水里 划一划， 留下 一道光。",
+      "text": "{水:sea/sparkle} {闪闪发光:sea/sparkle}。 {小小的:sea/sparkle} 光点 在四周 {跳舞:sea/sparkle}。 “{一起来:jar/shine} 吧！” {小芬:fin} 说。 {瓶子:jar/shine} {亮了:jar/shine}， 又 {亮了:jar/shine}。"
+    },
+    {
+      "heading": "惊喜",
+      "hint": "点一点 章鱼。 点一点 螃蟹。 点一点 鱼。",
+      "text": "{小芬:fin} 把 {瓶子:jar/shine} 给了 {灯笼鱼:fish}。 可是 {瓶子:jar} 只有 {一点点:jar/shine} {亮:jar/shine}。 这时 {章鱼:octopus/dance} {跳起舞来:octopus/dance}。 {螃蟹:crab/snap} {拍起手来:crab/snap}。 {鱼:fish} {笑了:fish/glow}， 她的 {光:fish/glow} {回来了:fish/glow}！"
+    },
+    {
+      "heading": "晚安，小芬",
+      "hint": "嘘。 点一点 珊瑚礁， 让它 发光。",
+      "text": "“{笑声:fish/glow} 是 {最亮的:reef/glow} {光:reef/glow}，” {鱼:fish} 说。 整片 {珊瑚礁:reef/glow} 都 {亮了:reef/glow}。 {小芬:fin} 在 {沙子:sand/puff} 里 {蜷起来:fin/sleep}， {睡着了:fin/sleep}。"
+    }
+  ],
+  "end": {
+    "heading": "完",
+    "text": "你 {读完了:read} 整个 {故事:story}。 {小芬:fin} {睡着了:fin/sleep}， {珊瑚礁:reef/glow} 被 {笑声:fish/glow} 照得 {亮亮的:reef/glow}。",
+    "prompt": "什么 会让你 笑？"
+  },
+  "magic": {
+    "jar": "一个 空瓶子， 用来 装光。",
+    "pearl": "一颗 像月亮 一样亮的 珍珠， 进了 瓶子。",
+    "song": "鲸鱼的 歌 把大家 带着 往上， 往上。",
+    "laugh": "灯笼鱼 笑了， 她的光 回来了！",
+    "sleep": "晚安， 小芬。 晚安， 发光的 大海。"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "q": "这个 故事的 主角 是谁？",
+        "options": [
+          "小芬",
+          "章鱼",
+          "螃蟹"
+        ],
+        "right": "对了！ 小海龟 小芬 是主角。",
+        "wrong": "不太对。 章鱼 和 螃蟹 是小芬的 朋友。 主角 是小海龟 小芬。"
+      },
+      {
+        "q": "小芬 带着什么 去收集 光？",
+        "options": [
+          "瓶子",
+          "箱子",
+          "珍珠"
+        ],
+        "right": "答对了！ 小芬 带着 一个 小玻璃瓶， 朋友们 往里面 装满了 光。",
+        "wrong": "嗯， 不是那个。 小芬 带着 一个 小玻璃瓶。 每个朋友 都往里面 放了 一点光。"
+      },
+      {
+        "q": "谁 在深深的 大海里 又低又慢地 唱歌？",
+        "options": [
+          "鲸鱼",
+          "水母",
+          "鱼"
+        ],
+        "right": "对了！ 大鲸鱼 又低又慢地 唱歌。",
+        "wrong": "不太对。 是大鲸鱼 在深海里 又低又慢地 唱歌。"
+      },
+      {
+        "q": "是谁载着小芬游到有光的地方？",
+        "options": [
+          "鲸鱼",
+          "章鱼",
+          "螃蟹"
+        ],
+        "right": "对啦！鲸鱼轰隆隆地说：“大家都上来！”",
+        "wrong": "不太对。章鱼在跳舞，螃蟹在拍手。载着大家的是鲸鱼。"
+      },
+      {
+        "q": "小芬在旧船的箱子里找到了什么？",
+        "options": [
+          "一颗珍珠",
+          "一个罐子",
+          "一盏灯"
+        ],
+        "right": "对啦！一颗像月亮一样亮的珍珠。",
+        "wrong": "嗯，不是那个。小芬在旧箱子里找到的是一颗像月亮一样亮的珍珠。"
+      }
+    ]
+  },
+  "labels": {
+    "Fin": "小芬",
+    "bubbles": "泡泡",
+    "chest": "箱子",
+    "corals": "珊瑚礁",
+    "crab": "螃蟹",
+    "everyone": "大家",
+    "fish": "鱼",
+    "jar": "瓶子",
+    "jellies": "水母们",
+    "jellyfish": "水母们",
+    "kelp": "海草",
+    "lantern fish": "灯笼鱼",
+    "octopus": "章鱼",
+    "pearl": "珍珠",
+    "reef": "珊瑚礁",
+    "reef-dark": "珊瑚礁",
+    "rocks": "岩石",
+    "sand": "沙子",
+    "sea": "海",
+    "ship": "船",
+    "whale": "鲸鱼"
+  }
+}

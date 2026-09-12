@@ -1,0 +1,146 @@
+{
+  "language": "es",
+  "title": "Fin y el mar que brilla",
+  "blurb": "Fin se sumerge más hondo que nunca para devolverle al pez linterna su luz perdida.",
+  "pages": [
+    {
+      "heading": "El arrecife oscuro",
+      "hint": "Toca los corales. Toca el pez linterna.",
+      "text": "{Fin} vivía en un {arrecife:reef/glow}. Una {noche:night}, la {luz:fish/dim} del {pez:fish} {linterna:fish/dim} se {apagó:fish/dim}. «No estés {triste:fish/dim}», dijo {Fin}. «Te {traeré:fin/look} un poco de {luz:fin/look}»."
+    },
+    {
+      "heading": "El frasco vacío",
+      "hint": "Toca el frasco. Toca el agua para hacer burbujas.",
+      "text": "{Fin} tomó un {frasco:jar/shine} {vacío:jar/shine}. Tomó {aire:fin/breath} muy {hondo:fin/breath}. Se {sumergió:fin/dive} hacia {abajo:fin/dive}, y las {burbujas:bubbles/blow} subieron {arriba:bubbles/blow}, arriba, arriba."
+    },
+    {
+      "heading": "El pulpo",
+      "hint": "Arrastra las algas para mecerlas. Toca el pulpo para bailar.",
+      "text": "Entre las {algas:kelp/sway}, un {pulpo:octopus/peek} {asomó:octopus/peek} la cabeza. «¿Tienes un poco de {luz:jar/shine}?», preguntó {Fin}. «{No:octopus/boo}», dijo el {pulpo:octopus}. «¡Pero sé {bailar:octopus/dance}!» Y se {fue:octopus/follow} con ella."
+    },
+    {
+      "heading": "El cangrejo",
+      "hint": "Toca el cangrejo para aplaudir. Toca las rocas.",
+      "text": "«¿Tienes un poco de {luz:jar/shine}?», le preguntó {Fin} a un {cangrejo:crab/snap}. «{No:crab/snap}», dijo el {cangrejo:crab}. «¡Pero sé {aplaudir:crab/snap}!» ¡{Clac:crab/snap}, {clac:crab/snap}! Y también se {fue:crab/follow} con ella."
+    },
+    {
+      "heading": "Las medusas",
+      "hint": "Pasa por las medusas para encenderlas. Toca el frasco.",
+      "text": "{Hondo:sea/dark} y {oscuro:sea/dark}. «¿Tienen un poco de {luz:jar/shine}?» «Un {poquito:jellies/glow}», dijeron las {medusas:jellies/glow}, y {brillaron:jellies/glow} de {rosa:jellies/glow}. Una {gota:jar/shine} cayó en el {frasco:jar/shine}. Y las {medusas:jellies/follow} también {fueron:jellies/follow} con ella."
+    },
+    {
+      "heading": "La perla",
+      "hint": "Toca el cofre para abrirlo. Toca la perla.",
+      "text": "En un viejo {barco:ship/creak}, en un viejo {cofre:chest/open}, {Fin} encontró una {perla:pearl/glow}. «¡{Brillante:pearl/glow} como la {luna:pearl/glow}!» Al {frasco:jar/shine} se {fue:jar/shine}."
+    },
+    {
+      "heading": "¡Suban todos!",
+      "hint": "Toca la ballena para oír su canción.",
+      "text": "«¡{Suban:fin/ride}, {todos:parade/cheer}!», {retumbó:whale/sing} una {ballena:whale/sing}. {Fin}, el {pulpo:parade/cheer}, el {cangrejo:parade/cheer} y las {medusas:parade/cheer} {subieron:whale/up} {arriba:whale/up}, {arriba:whale/up}, hacia la {luz:sea/bright}."
+    },
+    {
+      "heading": "Luces en el agua",
+      "hint": "Arrastra el dedo por el agua para dejar un rastro de luz.",
+      "text": "El {agua:sea/sparkle} {chispeaba:sea/sparkle}. {Lucecitas:sea/sparkle} {bailaban:sea/sparkle} por todas partes. «¡{Vengan:jar/shine} también!», dijo {Fin}. Y el {frasco:jar/shine} {brilló:jar/shine} y {brilló:jar/shine}."
+    },
+    {
+      "heading": "La sorpresa",
+      "hint": "Toca el pulpo. Toca el cangrejo. Toca el pez.",
+      "text": "{Fin} le dio el {frasco:jar/shine} al {pez:fish} {linterna:fish/glow}. Pero el {frasco:jar} solo brillaba un {poquito:jar/shine}, {poquito:jar/shine}. Entonces el {pulpo:octopus/dance} {bailó:octopus/dance}. El {cangrejo:crab/snap} {aplaudió:crab/snap}. El {pez:fish} se {rió:fish/glow}, ¡y su {luz:fish/glow} {volvió:fish/glow}!"
+    },
+    {
+      "heading": "Buenas noches, Fin",
+      "hint": "Shh. Toca el arrecife para hacerlo brillar.",
+      "text": "«Una {risa:fish/glow} es la {luz:reef/glow} más {brillante:reef/glow} de todas», dijo el {pez:fish}. Todo el {arrecife:reef/glow} {brilló:reef/glow}. {Fin} se {acurrucó:fin/sleep} en la {arena:sand/puff} y se {durmió:fin/sleep}."
+    }
+  ],
+  "end": {
+    "heading": "Fin",
+    "text": "{Leíste:read} toda la {historia:story}. {Fin} está {dormida:fin/sleep}, y el {arrecife:reef/glow} {brilla:reef/glow} de {risas:fish/glow}.",
+    "prompt": "¿Qué te hace reír a ti?"
+  },
+  "magic": {
+    "jar": "Un frasco vacío, para llenarlo de luz.",
+    "pearl": "Una perla, brillante como la luna, al frasco se fue.",
+    "song": "La canción de la ballena los llevó arriba, arriba, arriba.",
+    "laugh": "¡El pez linterna se rió, y su luz volvió!",
+    "sleep": "Buenas noches, Fin. Buenas noches, mar que brilla."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "q": "¿Quién es el personaje principal de la historia?",
+        "options": [
+          "Fin",
+          "el pulpo",
+          "el cangrejo"
+        ],
+        "right": "¡Sí! Fin, la tortuguita, es el personaje principal.",
+        "wrong": "No exactamente. El pulpo y el cangrejo son amigos de Fin. El personaje principal es Fin, la tortuguita de mar."
+      },
+      {
+        "q": "¿Qué llevaba Fin para recoger la luz?",
+        "options": [
+          "el frasco",
+          "el cofre",
+          "la perla"
+        ],
+        "right": "¡Eso es! Fin llevaba un frasquito de cristal, y sus amigos lo llenaron de luz.",
+        "wrong": "Mmm, ese no. Fin llevaba un frasquito de cristal. Cada amigo puso un poco de luz dentro."
+      },
+      {
+        "q": "¿Quién cantaba grave y despacio en lo hondo del mar?",
+        "options": [
+          "la ballena",
+          "las medusas",
+          "el pez"
+        ],
+        "right": "¡Sí! La gran ballena cantaba grave y despacio.",
+        "wrong": "No exactamente. Era la gran ballena la que cantaba, grave y despacio, allá en lo hondo."
+      },
+      {
+        "q": "¿Quién llevó a Fin hasta la luz?",
+        "options": [
+          "la ballena",
+          "el pulpo",
+          "el cangrejo"
+        ],
+        "right": "¡Sí! «¡Subid todos!», retumbó la ballena.",
+        "wrong": "No exactamente. El pulpo bailó y el cangrejo aplaudió. Fue la ballena quien los llevó a todos."
+      },
+      {
+        "q": "¿Qué encontró Fin en el cofre del barco viejo?",
+        "options": [
+          "una perla",
+          "un frasco",
+          "un farol"
+        ],
+        "right": "¡Eso es! Una perla, brillante como la luna.",
+        "wrong": "Hmm, ese no. En el cofre viejo Fin encontró una perla, brillante como la luna."
+      }
+    ]
+  },
+  "labels": {
+    "Fin": "Fin",
+    "bubbles": "burbujas",
+    "chest": "cofre",
+    "corals": "corales",
+    "crab": "cangrejo",
+    "everyone": "todos",
+    "fish": "pez",
+    "jar": "frasco",
+    "jellies": "medusas",
+    "jellyfish": "medusas",
+    "kelp": "algas",
+    "lantern fish": "pez linterna",
+    "octopus": "pulpo",
+    "pearl": "perla",
+    "reef": "arrecife",
+    "reef-dark": "arrecife",
+    "rocks": "rocas",
+    "sand": "arena",
+    "sea": "mar",
+    "ship": "barco",
+    "whale": "ballena"
+  }
+}

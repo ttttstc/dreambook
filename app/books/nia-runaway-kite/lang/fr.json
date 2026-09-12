@@ -1,0 +1,148 @@
+{
+  "language": "fr",
+  "title": "Nia et le cerf-volant fugueur",
+  "blurb": "Nia poursuit son cerf-volant au-dessus de la rivière, sur la colline et jusque dans les nuages.",
+  "pages": [
+    {
+      "heading": "Le matin venteux",
+      "hint": "Glisse ton doigt sur la page pour souffler le vent. Touche Nia.",
+      "text": "{Nia} avait un {cerf-volant:kite} {rouge:kite}. « {Whoosh:wind/blow} ! » fit le {vent:wind/gust}. Le {cerf-volant:kite} {glissa:kite/away} de ses {pattes:nia/oh}. « Oh {non:nia/oh} ! » dit {Nia}. « Où est-il {parti:nia/look} ? »"
+    },
+    {
+      "heading": "Par où ?",
+      "hint": "Glisse pour souffler le vent. Touche l'herbe.",
+      "text": "{Nia} {courut:nia/run} dans le {pré:grass/lean}. « Par où ? » dit-elle. L'{herbe:grass/lean} se {pencha:grass/lean} vers la {droite:grass/lean}. « {Suis:wind/blow} le {vent:wind/blow} », {chuchota:wind/soft} le {vent:wind}."
+    },
+    {
+      "heading": "Un indice !",
+      "hint": "Touche le petit nœud sur la barrière. Touche la clôture.",
+      "text": "À la {clôture:fence/rattle}, {Nia} trouva un {indice:bow/glow}. Un petit {nœud:bow/glow} {rouge:bow/glow} de la {queue:bow/glow} du {cerf-volant:bow/glow} ! « Par ici ! » dit {Nia}, et elle {sauta:nia/hop} par-dessus la {barrière:fence/rattle}."
+    },
+    {
+      "heading": "Les canards l'ont vu",
+      "hint": "Touche les canards. Touche les pierres pour sauter.",
+      "text": "« {Coin:ducks/quack} ! » dirent les {canards:ducks/quack}. « Nous l'avons {vu:ducks/quack} ! Il a {volé:kite/away} au-dessus de la {rivière:river/splash} ! » {Nia} {sauta:nia/hop} sur les {pierres:stones/hop}. {Plouf:river/splash} !"
+    },
+    {
+      "heading": "Les moutons l'ont vu",
+      "hint": "Touche les moutons. Touche la colline pour grimper.",
+      "text": "« {Bêêê:sheep/baa} ! » dirent les {moutons:sheep/baa}. « Nous l'avons {vu:sheep/baa} ! Il est monté {haut:kite/high}, {haut:kite/high}, {haut:kite/high} ! » Alors {Nia} {grimpa:nia/climb} la {grande:hill/climb} {colline:hill}."
+    },
+    {
+      "heading": "Le nuage qui éternue",
+      "hint": "Touche le nuage pour le faire éternuer.",
+      "text": "Un {nuage:cloud/tickle} {renifla:cloud/tickle}. « Quelque chose me {chatouille:cloud/tickle}. Ah, ah, {ATCHOUM:cloud/sneeze} ! » Un {cerf-volant:kite} {sortit:kite/pop} d'un coup. Un {bleu:kite/pop} ! « Ce n'est pas le {mien:nia/look} », dit {Nia}."
+    },
+    {
+      "heading": "Suis-moi",
+      "hint": "Touche le corbeau. Touche le chêne.",
+      "text": "Le {cerf-volant:kite} {bleu:kite/away} {vola:kite/away} jusqu'au {vieux:oak} {chêne:oak/shake}. « {Croa:crow/caw} ! » dit le {corbeau:crow/caw}. « {Suis:crow/hop}-moi ! » Et le {corbeau:crow} {s'envola:crow/push} en haut, tout en haut de la {colline:oak/shake}."
+    },
+    {
+      "heading": "Cent cerfs-volants",
+      "hint": "Touche le ciel pour faire danser les cerfs-volants. Glisse pour le vent.",
+      "text": "Au {sommet:sky/bright} de la {colline:sky/bright}, {Nia} {s'arrêta:nia/look}. Des {cerfs-volants:kites/dance} ! Des {rouges:kites/dance}, des {bleus:kites/dance}, des {grands:kites/dance}, des {petits:kites/dance}. {Cent:kites/dance} {cerfs-volants:kites} {dansaient:kites/dance} dans le {ciel:sky/bright} !"
+    },
+    {
+      "heading": "Vole, cerf-volant, vole !",
+      "hint": "Touche le cerf-volant rouge. Touche Nia.",
+      "text": "Et voilà son {cerf-volant:kite} {rouge:kite/dance}, qui {dansait:kite/dance} avec le {bleu:kite2/dance}. {Nia} pouvait le {tirer:nia/hold} vers le {bas:kite/down}. Mais elle {sourit:nia/wave}. « {Vole:kite/up}, {cerf-volant:kite}, {vole:kite/up} ! » dit-elle."
+    },
+    {
+      "heading": "À la maison",
+      "hint": "Touche les deux cerfs-volants sur le mur. Touche la lampe.",
+      "text": "Au {coucher_du_soleil:window/sunset}, {Nia} {rentra:nia/walk} à la {maison:wall/glow}. Et là, sur le {mur:wall/glow}, {pendait:kite/hang} son {cerf-volant:kite} {rouge:kite/hang}, avec le {bleu:kite2/hang} à côté ! « Tu es {revenu:kite/hang} », {bâilla:nia/yawn}-t-elle."
+    }
+  ],
+  "end": {
+    "heading": "Fin",
+    "text": "Tu as {lu:read} toute l'{histoire:story}. {Nia} est à la {maison:nia/home}, et {deux:kite2/hang} {cerfs-volants:kite/hang} sont bien au chaud sur le {mur:wall/glow}.",
+    "prompt": "Laisserais-tu ton cerf-volant voler librement ?"
+  },
+  "magic": {
+    "clue": "Un indice ! Un petit nœud rouge de la queue du cerf-volant.",
+    "achoo": "ATCHOUM ! Un cerf-volant est sorti. Un bleu !",
+    "festival": "Cent cerfs-volants qui dansent dans le ciel !",
+    "free": "Vole, cerf-volant, vole !",
+    "sleep": "Bonne nuit, Nia. Bonne nuit, cerfs-volants."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "q": "Qui est le personnage principal de l'histoire ?",
+        "options": [
+          "Nia",
+          "les canards",
+          "les moutons"
+        ],
+        "right": "Oui ! Nia la lapine est le personnage principal.",
+        "wrong": "Pas tout à fait. Les canards et les moutons sont des amis que Nia rencontre. Le personnage principal, c'est Nia, la lapine au cerf-volant rouge."
+      },
+      {
+        "q": "Qu'est-ce qui s'est envolé loin de Nia ?",
+        "options": [
+          "le cerf-volant",
+          "le chapeau",
+          "le nuage"
+        ],
+        "right": "C'est ça ! Whoosh ! Son cerf-volant rouge a tiré et s'est envolé.",
+        "wrong": "Hum, pas celui-là. C'est le cerf-volant rouge de Nia qui a glissé de ses pattes et s'est envolé."
+      },
+      {
+        "q": "Qui a éternué et fait sortir le cerf-volant bleu ?",
+        "options": [
+          "le nuage",
+          "le corbeau",
+          "les moutons"
+        ],
+        "right": "Oui ! Atchoum ! Le nuage endormi a éternué, et le cerf-volant bleu est sorti.",
+        "wrong": "Pas tout à fait. C'était le nuage endormi. Atchoum ! Et le cerf-volant bleu est sorti."
+      },
+      {
+        "q": "Quel indice Nia a-t-elle trouvé à la barrière ?",
+        "options": [
+          "un petit nœud rouge",
+          "un chapeau",
+          "des cailloux"
+        ],
+        "right": "Oui ! Un petit nœud rouge de la queue du cerf-volant.",
+        "wrong": "Pas tout à fait. Nia a trouvé un petit nœud rouge de la queue du cerf-volant."
+      },
+      {
+        "q": "Qui a dit « Suis-moi ! » et s'est envolé vers la colline ?",
+        "options": [
+          "la corneille",
+          "les canards",
+          "les moutons"
+        ],
+        "right": "C'est ça ! La corneille a dit « Croa ! Suis-moi ! »",
+        "wrong": "Pas tout à fait. Les canards et les moutons avaient vu le cerf-volant, mais c'est la corneille qui a dit « Suis-moi ! »"
+      }
+    ]
+  },
+  "labels": {
+    "Nia": "Nia",
+    "bed": "lit",
+    "blue kite": "cerf-volant bleu",
+    "bow": "nœud",
+    "cloud": "nuage",
+    "cottage": "maison",
+    "crow": "corbeau",
+    "door": "porte",
+    "ducks": "canards",
+    "fence": "clôture",
+    "grass": "herbe",
+    "hill": "colline",
+    "kite2": "cerf-volant",
+    "kites": "cerfs-volants",
+    "lamp": "lampe",
+    "meadow": "pré",
+    "oak": "chêne",
+    "river": "rivière",
+    "sheep": "moutons",
+    "stones": "pierres",
+    "wall": "mur",
+    "wind": "vent",
+    "window": "fenêtre"
+  }
+}

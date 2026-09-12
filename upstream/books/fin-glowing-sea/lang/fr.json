@@ -1,0 +1,146 @@
+{
+  "language": "fr",
+  "title": "Fin et la mer qui brille",
+  "blurb": "Fin plonge plus profond que jamais pour rapporter la lumière perdue du poisson-lanterne.",
+  "pages": [
+    {
+      "heading": "Le récif sombre",
+      "hint": "Touche les coraux. Touche le poisson-lanterne.",
+      "text": "{Fin} vivait sur un {récif:reef/glow}. Une {nuit:night}, la {lumière:fish/dim} du {poisson-lanterne:fish/dim} {s'éteignit:fish/dim}. « Ne sois pas {triste:fish/dim} », dit {Fin}. « Je vais te {chercher:fin/look} un peu de {lumière:fin/look}. »"
+    },
+    {
+      "heading": "Le bocal vide",
+      "hint": "Touche le bocal. Touche l'eau pour faire des bulles.",
+      "text": "{Fin} prit un {bocal:jar/shine} {vide:jar/shine}. Elle prit une {grande:fin/breath} {inspiration:fin/breath}. Elle {plongea:fin/dive} vers le {fond:fin/dive}, et les {bulles:bubbles/blow} montèrent, {haut:bubbles/blow}, haut, haut."
+    },
+    {
+      "heading": "La pieuvre",
+      "hint": "Tire les algues pour les balancer. Touche la pieuvre pour danser.",
+      "text": "Dans les {algues:kelp/sway}, une {pieuvre:octopus/peek} {sortit:octopus/peek} la tête. « As-tu un peu de {lumière:jar/shine} ? » demanda {Fin}. « {Non:octopus/boo} », dit la {pieuvre:octopus}. « Mais je sais {danser:octopus/dance} ! » Alors elle {vint:octopus/follow} avec elle."
+    },
+    {
+      "heading": "Le crabe",
+      "hint": "Touche le crabe pour applaudir. Touche les rochers.",
+      "text": "« As-tu un peu de {lumière:jar/shine} ? » demanda {Fin} à un {crabe:crab/snap}. « {Non:crab/snap} », dit le {crabe:crab}. « Mais je sais {applaudir:crab/snap} ! » {Clac:crab/snap}, {clac:crab/snap} ! Alors il {vint:crab/follow} aussi."
+    },
+    {
+      "heading": "Les méduses",
+      "hint": "Passe sur les méduses pour les allumer. Touche le bocal.",
+      "text": "{Profond:sea/dark} et {sombre:sea/dark}. « Avez-vous un peu de {lumière:jar/shine} ? » « Un {peu:jellies/glow} », dirent les {méduses:jellies/glow}, et elles {brillèrent:jellies/glow} en {rose:jellies/glow}. Une {goutte:jar/shine} tomba dans le {bocal:jar/shine}. Et les {méduses:jellies/follow} {vinrent:jellies/follow} aussi."
+    },
+    {
+      "heading": "La perle",
+      "hint": "Touche le coffre pour l'ouvrir. Touche la perle.",
+      "text": "Dans un vieux {bateau:ship/creak}, dans un vieux {coffre:chest/open}, {Fin} trouva une {perle:pearl/glow}. « {Brillante:pearl/glow} comme la {lune:pearl/glow} ! » Dans le {bocal:jar/shine} elle {alla:jar/shine}."
+    },
+    {
+      "heading": "Tout le monde à bord !",
+      "hint": "Touche la baleine pour entendre sa chanson.",
+      "text": "« {Montez:fin/ride}, {tout_le_monde:parade/cheer} ! » {gronda:whale/sing} une {baleine:whale/sing}. {Fin}, la {pieuvre:parade/cheer}, le {crabe:parade/cheer} et les {méduses:parade/cheer} {montèrent:whale/up} {haut:whale/up}, {haut:whale/up}, vers la {lumière:sea/bright}."
+    },
+    {
+      "heading": "Des lumières dans l'eau",
+      "hint": "Glisse ton doigt dans l'eau pour laisser une traînée de lumière.",
+      "text": "L'{eau:sea/sparkle} {scintillait:sea/sparkle}. De {minuscules:sea/sparkle} lumières {dansaient:sea/sparkle} tout autour. « {Venez:jar/shine} aussi ! » dit {Fin}. Et le {bocal:jar/shine} {brilla:jar/shine} et {brilla:jar/shine}."
+    },
+    {
+      "heading": "La surprise",
+      "hint": "Touche la pieuvre. Touche le crabe. Touche le poisson.",
+      "text": "{Fin} donna le {bocal:jar/shine} au {poisson-lanterne:fish/glow}. Mais le {bocal:jar} n'était qu'un {petit:jar/shine} peu {brillant:jar/shine}. Alors la {pieuvre:octopus/dance} {dansa:octopus/dance}. Le {crabe:crab/snap} {applaudit:crab/snap}. Le {poisson:fish} {rit:fish/glow}, et sa {lumière:fish/glow} {revint:fish/glow} !"
+    },
+    {
+      "heading": "Bonne nuit, Fin",
+      "hint": "Chut. Touche le récif pour le faire briller.",
+      "text": "« Un {rire:fish/glow} est la {lumière:reef/glow} la plus {brillante:reef/glow} de toutes », dit le {poisson:fish}. Tout le {récif:reef/glow} {brilla:reef/glow}. {Fin} se {blottit:fin/sleep} dans le {sable:sand/puff} et {s'endormit:fin/sleep}."
+    }
+  ],
+  "end": {
+    "heading": "Fin",
+    "text": "Tu as {lu:read} toute l'{histoire:story}. {Fin} {dort:fin/sleep}, et le {récif:reef/glow} est {illuminé:reef/glow} de {rires:fish/glow}.",
+    "prompt": "Qu'est-ce qui te fait rire ?"
+  },
+  "magic": {
+    "jar": "Un bocal vide, à remplir de lumière.",
+    "pearl": "Une perle, brillante comme la lune, dans le bocal.",
+    "song": "La chanson de la baleine les a tous portés vers le haut.",
+    "laugh": "Le poisson-lanterne a ri, et sa lumière est revenue !",
+    "sleep": "Bonne nuit, Fin. Bonne nuit, mer qui brille."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "q": "Qui est le personnage principal de l'histoire ?",
+        "options": [
+          "Fin",
+          "la pieuvre",
+          "le crabe"
+        ],
+        "right": "Oui ! Fin la petite tortue est le personnage principal.",
+        "wrong": "Pas tout à fait. La pieuvre et le crabe sont les amis de Fin. Le personnage principal, c'est Fin, la petite tortue de mer."
+      },
+      {
+        "q": "Que portait Fin pour ramasser la lumière ?",
+        "options": [
+          "le bocal",
+          "le coffre",
+          "la perle"
+        ],
+        "right": "C'est ça ! Fin portait un petit bocal en verre, et ses amis l'ont rempli de lumière.",
+        "wrong": "Hum, pas celui-là. Fin portait un petit bocal en verre. Chaque ami y a mis un peu de lumière."
+      },
+      {
+        "q": "Qui chantait, grave et lent, tout au fond de la mer ?",
+        "options": [
+          "la baleine",
+          "les méduses",
+          "le poisson"
+        ],
+        "right": "Oui ! La grande baleine chantait, grave et lent.",
+        "wrong": "Pas tout à fait. C'était la grande baleine qui chantait, grave et lent, tout au fond."
+      },
+      {
+        "q": "Qui a emmené Fin vers la lumière ?",
+        "options": [
+          "la baleine",
+          "la pieuvre",
+          "le crabe"
+        ],
+        "right": "Oui ! « Montez, tout le monde ! » a grondé la baleine.",
+        "wrong": "Pas tout à fait. La pieuvre a dansé et le crabe a claqué des pinces. C'est la baleine qui a emmené tout le monde."
+      },
+      {
+        "q": "Qu'est-ce que Fin a trouvé dans le coffre du vieux bateau ?",
+        "options": [
+          "une perle",
+          "un bocal",
+          "une lanterne"
+        ],
+        "right": "C'est ça ! Une perle, brillante comme la lune.",
+        "wrong": "Hum, pas celui-là. Dans le vieux coffre, Fin a trouvé une perle, brillante comme la lune."
+      }
+    ]
+  },
+  "labels": {
+    "Fin": "Fin",
+    "bubbles": "bulles",
+    "chest": "coffre",
+    "corals": "coraux",
+    "crab": "crabe",
+    "everyone": "tout le monde",
+    "fish": "poisson",
+    "jar": "bocal",
+    "jellies": "méduses",
+    "jellyfish": "méduse",
+    "kelp": "algues",
+    "lantern fish": "poisson-lanterne",
+    "octopus": "pieuvre",
+    "pearl": "perle",
+    "reef": "récif",
+    "reef-dark": "récif",
+    "rocks": "rochers",
+    "sand": "sable",
+    "sea": "mer",
+    "ship": "bateau",
+    "whale": "baleine"
+  }
+}

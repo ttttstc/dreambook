@@ -1,0 +1,152 @@
+{
+  "language": "es",
+  "title": "Otto y la Luna tímida",
+  "blurb": "Otto sube en su globo rojo para encontrar a la luna y traerla de vuelta.",
+  "pages": [
+    {
+      "heading": "La ventana oscura",
+      "hint": "Toca la lámpara. Toca los cubos. ¿Adónde se fue la luna?",
+      "text": "{Otto} no podía {dormir:otto/sleep}. {Miró:otto/look} por su {ventana:window}. El {cielo:window/night} estaba {oscuro:window/dark}. «¿Dónde está la {luna:window}?», dijo {Otto}."
+    },
+    {
+      "heading": "El globo rojo",
+      "hint": "Arrastra el globo y suéltalo.",
+      "text": "{Otto} {encontró:balloon} su {gran:balloon} {globo:balloon} {rojo:balloon}. Lo {agarró:otto/held} bien {fuerte:otto/held}. ¡{Arriba:otto/up}, {arriba:otto/up}, {arriba:otto/up} subió {Otto}! {Salió:otto/out} por la {ventana:window/out} hacia la {noche:wall/night}."
+    },
+    {
+      "heading": "Sobre los tejados",
+      "hint": "Toca las ventanas para encenderlas. Saluda al gato.",
+      "text": "{Otto} {flotó:otto/float} sobre los {tejados:town}. Las {ventanas:town/glow} {brillaban:town/glow} como pequeñas {lámparas:town/glow}. Un {gato:cat} en una {chimenea:chimney} dijo: «{Miau:cat/meow}. La luna no está aquí»."
+    },
+    {
+      "heading": "Entre las nubes",
+      "hint": "Toca las nubes. Una de ellas tiene mucho sueño.",
+      "text": "{Otto} {flotó:otto/float} entre las {nubes:clouds}. Eran {suaves:clouds} y {frescas:cloud2}. Una {nube:sleepy} {dormilona:sleepy} {bostezó:sleepy/yawn}. «La luna no está aquí», {resopló:sleepy/puff}."
+    },
+    {
+      "heading": "La lechuza",
+      "hint": "La lechuza te está mirando. Tócala para oírla ulular.",
+      "text": "{Otto} {flotó:otto/float} hasta un {árbol:tree} {alto:tree/tall}, muy {alto:tree/tall}. Una {lechuza:owl} {parpadeó:owl/blink} con sus {grandes:eyes} {ojos:eyes} {redondos:owl}. «¡{Uuh:owl/hoo}! La luna se esconde», dijo. «Esta noche está tímida»."
+    },
+    {
+      "heading": "Sigue las estrellas",
+      "hint": "Toca las estrellas una por una para encender el camino.",
+      "text": "«{Sigue:otto/float} las {estrellas:stars}», dijo la {lechuza:owl}. Y {Otto} las siguió. {Brilla:stars/twinkle}, {brilla:stars/twinkle}, {brilla:stars/twinkle}. Las {estrellas:stars} hicieron un {camino:stars} por el {cielo:sky}."
+    },
+    {
+      "heading": "Detrás de la nube",
+      "hint": "Empuja la nube grande para encontrar la luna.",
+      "text": "El camino terminaba en una {nube:cloud} {grande:cloud} y {oscura:cloud}. {Otto} {miró:otto/peek} {detrás:cloud/behind}. ¡Allí estaba la {luna:moon}! Era {pequeña:moon} y {pálida:moon/pale}, y se estaba {escondiendo:moon/hide}."
+    },
+    {
+      "heading": "Hola, Luna",
+      "hint": "Acerca tu mano a la luna y mira cómo brilla.",
+      "text": "«{Hola:otto/wave}, {Luna:moon}», {susurró:otto/whisper} {Otto}. «Te {extrañé:moon/smile}». La {luna:moon} {sonrió:moon/smile}. {Brilló:moon/glow}, y {brilló:moon/glow}, y {BRILLÓ:moon/glow}, hasta que todo el {cielo:sky} quedó {iluminado:sky/bright}."
+    },
+    {
+      "heading": "Abajo, abajo, abajo",
+      "hint": "Todo lo que encontraste está aquí. ¿Puedes hallarlo todo?",
+      "text": "«{Gracias:moon/smile}, {Otto}», dijo la {luna:moon}. «Voy a {alumbrar:moon/glow} tu {camino:moon} a {casa:otto/down}». {Abajo:otto/down}, {abajo:otto/down}, {abajo:otto/down} flotó {Otto}. Pasó las {estrellas:stars/twinkle}. Pasó la {lechuza:owl}. Pasó las {nubes:clouds}."
+    },
+    {
+      "heading": "Buenas noches",
+      "hint": "Apaga la lámpara. Dulces sueños.",
+      "text": "{Otto} se {metió:otto/climb} en su {cama:bed} {calentita:bed/warm}. La {luna:moon} {brillaba:moon/glow} en su {ventana:window/glow}. «{Buenas_noches:otto/wave}, {Luna:moon}», dijo {Otto}. «Buenas noches, {Otto}», dijo la {luna:moon}. Y los dos se {durmieron:otto/sleep}."
+    }
+  ],
+  "end": {
+    "heading": "Fin",
+    "text": "{Leíste:read} toda la {historia:story}. {Otto} está {dormido:otto/sleep}, y la {luna:moon} ya no es {tímida:moon/smile}.",
+    "prompt": "¿Qué harías tú si la luna desapareciera?"
+  },
+  "magic": {
+    "path": "¡Las estrellas hicieron un camino por el cielo!",
+    "moon": "¡Allí está! La luna tímida se escondía.",
+    "glow": "La luna brilló, y brilló, y BRILLÓ.",
+    "sleep": "Buenas noches, Otto. Buenas noches, Luna."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "q": "¿Quién es el personaje principal de la historia?",
+        "options": [
+          "Otto",
+          "la lechuza",
+          "el gato"
+        ],
+        "right": "¡Sí! Otto, el osito, es el personaje principal.",
+        "wrong": "No exactamente. La lechuza y el gato son amigos de Otto. El personaje principal es Otto, el osito."
+      },
+      {
+        "q": "¿Qué sujetaba Otto para subir volando al cielo?",
+        "options": [
+          "el globo",
+          "las lámparas",
+          "la luna"
+        ],
+        "right": "¡Eso es! Otto agarró bien fuerte su gran globo rojo y subió arriba, arriba, arriba.",
+        "wrong": "Mmm, ese no. Otto sujetaba su gran globo rojo, y el globo lo llevó hacia la noche."
+      },
+      {
+        "q": "¿Quién se escondía, tímida, detrás de las nubes?",
+        "options": [
+          "la luna",
+          "la lechuza",
+          "el gato"
+        ],
+        "right": "¡Sí! La luna tímida se escondía. Otto la encontró y la trajo a casa.",
+        "wrong": "No exactamente. Era la luna tímida la que se escondía detrás de las nubes. Otto la saludó, y ella sonrió."
+      },
+      {
+        "q": "¿Quién le dijo a Otto que siguiera las estrellas?",
+        "options": [
+          "el búho",
+          "el gato",
+          "la luna"
+        ],
+        "right": "¡Sí! El búho dijo «Sigue las estrellas», y las estrellas hicieron un camino en el cielo.",
+        "wrong": "No exactamente. El gato dijo que la luna no estaba allí, y la luna se escondía. Fue el búho quien dijo que siguiera las estrellas."
+      },
+      {
+        "q": "¿Cómo ayudó la luna a Otto a volver a casa?",
+        "options": [
+          "brilló",
+          "bostezó",
+          "dijo miau"
+        ],
+        "right": "¡Sí! La luna brilló y alumbró el camino de Otto, bajando entre las estrellas.",
+        "wrong": "No exactamente. La nube bostezó y el gato dijo miau. La luna brilló para alumbrar el camino de Otto."
+      }
+    ]
+  },
+  "labels": {
+    "Otto": "Otto",
+    "balloon": "globo",
+    "bed": "cama",
+    "blocks": "bloques",
+    "boat": "barco",
+    "bunting": "banderines",
+    "cat": "gato",
+    "chimney": "chimenea",
+    "cloud": "nube",
+    "cloud2": "nube",
+    "clouds": "nubes",
+    "eyes": "ojos",
+    "furniture": "muebles",
+    "lamp": "lámpara",
+    "moon": "luna",
+    "nightstand": "mesita de noche",
+    "otto": "Otto",
+    "owl": "lechuza",
+    "path": "camino",
+    "rooftops": "tejados",
+    "shelf": "estante",
+    "star": "estrella",
+    "stars": "estrellas",
+    "table": "mesa",
+    "town": "pueblo",
+    "tree": "árbol",
+    "wall": "pared",
+    "window": "ventana"
+  }
+}

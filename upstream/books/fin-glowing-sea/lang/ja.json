@@ -1,0 +1,146 @@
+{
+  "language": "ja",
+  "title": "フィンと ひかる うみ",
+  "blurb": "フィンは いままでで いちばん ふかく もぐって、ちょうちんあんこうの なくした ひかりを とりもどします。",
+  "pages": [
+    {
+      "heading": "くらい さんごしょう",
+      "hint": "さんごを タッチ。 ちょうちんアンコウを タッチ。",
+      "text": "{フィンは:fin} {さんごしょうに:reef/glow} すんでいました。 ある {よる:night}、 {ちょうちんアンコウの:fish} {あかりが:fish/dim} {きえて:fish/dim} しまいました。 「{かなしまないで:fish/dim}」と {フィンは:fin} いいました。 「わたしが {ひかりを:fin/look} {とってくるね:fin/look}。」"
+    },
+    {
+      "heading": "からっぽの びん",
+      "hint": "びんを タッチ。 みずを タッチして あわを だそう。",
+      "text": "{フィンは:fin} {からっぽの:jar/shine} {びんを:jar/shine} もちました。 {おおきく:fin/breath} {いきを:fin/breath} すいます。 {したへ:fin/dive} {もぐると:fin/dive}、 {あわが:bubbles/blow} {うえへ:bubbles/blow}、 うえへ、 うえへ。"
+    },
+    {
+      "heading": "タコ",
+      "hint": "こんぶを ひっぱって ゆらそう。 タコを タッチして ダンス。",
+      "text": "{こんぶの:kelp/sway} なかから、 {タコが:octopus/peek} {かおを:octopus/peek} だしました。 「ひかりを {もってる:jar/shine}？」と {フィンは:fin} ききました。 「{ないよ:octopus/boo}」と {タコは:octopus} いいました。 「でも {ダンスは:octopus/dance} できるよ！」 そして {ついてきました:octopus/follow}。"
+    },
+    {
+      "heading": "カニ",
+      "hint": "カニを タッチして はくしゅ。 いわを タッチ。",
+      "text": "「ひかりを {もってる:jar/shine}？」と {フィンは:fin} {カニに:crab/snap} ききました。 「{ないよ:crab/snap}」と {カニは:crab} いいました。 「でも {はくしゅは:crab/snap} できるよ！」 {パチン:crab/snap}、 {パチン:crab/snap}！ カニも {ついてきました:crab/follow}。"
+    },
+    {
+      "heading": "クラゲ",
+      "hint": "クラゲに ふれて ひからせよう。 びんを タッチ。",
+      "text": "{ふかくて:sea/dark} {くらい:sea/dark}。 「ひかりを {もってる:jar/shine}？」 「{すこしなら:jellies/glow}」と {クラゲたちが:jellies/glow} いって、 {ピンクに:jellies/glow} {ひかりました:jellies/glow}。 {ひとしずく:jar/shine}、 {びんに:jar/shine} はいりました。 {クラゲたちも:jellies/follow} {ついてきました:jellies/follow}。"
+    },
+    {
+      "heading": "しんじゅ",
+      "hint": "はこを タッチして あけよう。 しんじゅを タッチ。",
+      "text": "ふるい {ふねの:ship/creak} なかの、 ふるい {はこの:chest/open} なかで、 {フィンは:fin} {しんじゅを:pearl/glow} みつけました。 「{おつきさまみたいに:pearl/glow} {きらきら:pearl/glow}！」 {びんの:jar/shine} なかへ {ぽとん:jar/shine}。"
+    },
+    {
+      "heading": "みんな、 のって！",
+      "hint": "クジラを タッチして うたを きこう。",
+      "text": "「{みんな:parade/cheer}、 {のって:fin/ride}！」と {クジラが:whale/sing} {ごろごろ:whale/sing} いいました。 {フィンと:fin}、 {タコと:parade/cheer}、 {カニと:parade/cheer}、 {クラゲたちは:parade/cheer} {うえへ:whale/up}、 {うえへ:whale/up}、 {ひかりの:sea/bright} ほうへ {のぼりました:whale/up}。"
+    },
+    {
+      "heading": "みずの なかの ひかり",
+      "hint": "みずの なかを なぞって、 ひかりの あとを つけよう。",
+      "text": "{みずが:sea/sparkle} {きらきら:sea/sparkle}。 {ちいさな:sea/sparkle} ひかりが {おどっています:sea/sparkle}。 「{いっしょに:jar/shine} おいで！」と {フィンは:fin} いいました。 {びんは:jar/shine} {ひかって:jar/shine}、 {ひかりました:jar/shine}。"
+    },
+    {
+      "heading": "おどろき",
+      "hint": "タコを タッチ。 カニを タッチ。 アンコウを タッチ。",
+      "text": "{フィンは:fin} {びんを:jar/shine} {ちょうちんアンコウに:fish} {あげました:fish/glow}。 でも {びんは:jar} {ほんの:jar/shine} すこししか {ひかりません:jar/shine}。 すると {タコが:octopus/dance} {おどりました:octopus/dance}。 {カニが:crab/snap} {はくしゅしました:crab/snap}。 {アンコウが:fish} {わらうと:fish/glow}、 {あかりが:fish/glow} {もどりました:fish/glow}！"
+    },
+    {
+      "heading": "おやすみ、 フィン",
+      "hint": "しーっ。 さんごしょうを タッチして ひからせよう。",
+      "text": "「{わらいごえは:fish/glow} いちばん {あかるい:reef/glow} {ひかり:reef/glow}」と {アンコウは:fish} いいました。 {さんごしょうじゅうが:reef/glow} {ひかりました:reef/glow}。 {フィンは:fin} {すなの:sand/puff} うえで {まるくなって:fin/sleep} {ねむりました:fin/sleep}。"
+    }
+  ],
+  "end": {
+    "heading": "おしまい",
+    "text": "{おはなしを:story} さいごまで {よんだね:read}。 {フィンは:fin} {すやすや:fin/sleep}、 {さんごしょうは:reef/glow} {わらいごえで:fish/glow} {あかるく:reef/glow} ひかっています。",
+    "prompt": "きみは なにで わらう？"
+  },
+  "magic": {
+    "jar": "からっぽの びん。 ひかりを あつめよう。",
+    "pearl": "おつきさまみたいな しんじゅが びんの なかへ。",
+    "song": "クジラの うたが みんなを うえへ うえへ はこんだ。",
+    "laugh": "アンコウが わらって、 あかりが もどった！",
+    "sleep": "おやすみ、 フィン。 おやすみ、 ひかる うみ。"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "q": "この おはなしの しゅじんこうは だれ？",
+        "options": [
+          "フィン",
+          "タコ",
+          "カニ"
+        ],
+        "right": "せいかい！ ちいさな ウミガメの フィンが しゅじんこうだよ。",
+        "wrong": "ちょっと ちがうよ。 タコと カニは フィンの ともだち。 しゅじんこうは ちいさな ウミガメの フィンだよ。"
+      },
+      {
+        "q": "フィンは ひかりを あつめるのに なにを もっていった？",
+        "options": [
+          "びん",
+          "はこ",
+          "しんじゅ"
+        ],
+        "right": "そのとおり！ フィンは ちいさな ガラスの びんを もっていって、 ともだちが ひかりを いれてくれたよ。",
+        "wrong": "うーん、 それじゃないよ。 フィンは ちいさな ガラスの びんを もっていったんだ。 ともだちが すこしずつ ひかりを いれてくれたよ。"
+      },
+      {
+        "q": "ふかい ふかい うみで、 ひくく ゆっくり うたったのは だれ？",
+        "options": [
+          "クジラ",
+          "クラゲ",
+          "アンコウ"
+        ],
+        "right": "せいかい！ おおきな クジラが ひくく ゆっくり うたったよ。",
+        "wrong": "ちょっと ちがうよ。 ふかい うみで ひくく ゆっくり うたったのは おおきな クジラだよ。"
+      },
+      {
+        "q": "フィンを ひかりの ところまで はこんだのは だれ？",
+        "options": [
+          "クジラ",
+          "タコ",
+          "カニ"
+        ],
+        "right": "せいかい！「みんな のって！」と クジラが いったね。",
+        "wrong": "ちょっと ちがうよ。タコは おどって、カニは てを たたいたね。みんなを はこんだのは クジラだよ。"
+      },
+      {
+        "q": "フィンが ふるい ふねの はこで みつけたのは なに？",
+        "options": [
+          "しんじゅ",
+          "びん",
+          "ランタン"
+        ],
+        "right": "せいかい！ おつきさまみたいに ひかる しんじゅだね。",
+        "wrong": "うーん、それじゃないよ。ふるい はこの なかで フィンは、おつきさまみたいに ひかる しんじゅを みつけたんだよ。"
+      }
+    ]
+  },
+  "labels": {
+    "Fin": "フィン",
+    "bubbles": "あわ",
+    "chest": "はこ",
+    "corals": "さんごしょう",
+    "crab": "カニ",
+    "everyone": "みんな",
+    "fish": "アンコウ",
+    "jar": "びん",
+    "jellies": "クラゲたち",
+    "jellyfish": "クラゲたち",
+    "kelp": "こんぶ",
+    "lantern fish": "ちょうちんアンコウ",
+    "octopus": "タコ",
+    "pearl": "しんじゅ",
+    "reef": "さんごしょう",
+    "reef-dark": "さんごしょう",
+    "rocks": "いわ",
+    "sand": "すな",
+    "sea": "みず",
+    "ship": "ふね",
+    "whale": "クジラ"
+  }
+}

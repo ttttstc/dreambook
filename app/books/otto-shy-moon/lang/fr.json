@@ -1,0 +1,152 @@
+{
+  "language": "fr",
+  "title": "Otto et la Lune timide",
+  "blurb": "Otto s'envole sur son ballon rouge pour retrouver la lune et la ramener.",
+  "pages": [
+    {
+      "heading": "La fenêtre sombre",
+      "hint": "Touche la lampe. Touche les cubes. Où est passée la lune ?",
+      "text": "{Otto} n'arrivait pas à {dormir:otto/sleep}. Il {regarda:otto/look} par sa {fenêtre:window}. Le {ciel:window/night} était tout {noir:window/dark}. « Où est la {lune:window} ? » dit {Otto}."
+    },
+    {
+      "heading": "Le ballon rouge",
+      "hint": "Tire le ballon et lâche-le.",
+      "text": "{Otto} {trouva:balloon} son {gros:balloon} {ballon:balloon} {rouge:balloon}. Il le {tenait:otto/held} bien {fort:otto/held}. {Hop:otto/up}, {hop:otto/up}, {hop:otto/up}, {Otto} s'envola ! Par la {fenêtre:window/out}, tout {droit:otto/out} dans la {nuit:wall/night}."
+    },
+    {
+      "heading": "Au-dessus des toits",
+      "hint": "Touche les fenêtres pour les allumer. Dis bonjour au chat.",
+      "text": "{Otto} {flotta:otto/float} au-dessus des {toits:town}. Les {fenêtres:town/glow} {brillaient:town/glow} comme des petites {lampes:town/glow}. Un {chat:cat} sur une {cheminée:chimney} dit : « {Miaou:cat/meow}. La lune n'est pas ici. »"
+    },
+    {
+      "heading": "Dans les nuages",
+      "hint": "Pique les nuages. L'un d'eux a très sommeil.",
+      "text": "{Otto} {flotta:otto/float} dans les {nuages:clouds}. Ils étaient {doux:clouds} et {frais:cloud2}. Un {nuage:sleepy} tout {endormi:sleepy} {bâilla:sleepy/yawn}. « La lune n'est pas ici », {souffla-t-il:sleepy/puff}."
+    },
+    {
+      "heading": "La chouette",
+      "hint": "La chouette te regarde. Touche-la pour l'entendre hululer.",
+      "text": "{Otto} {flotta:otto/float} jusqu'à un {grand:tree/tall}, {grand:tree/tall} {arbre:tree}. Une {chouette:owl} {cligna:owl/blink} de ses {grands:eyes} {yeux:eyes} tout {ronds:owl}. « {Hou:owl/hoo} ! La lune se cache, dit-elle. Elle est timide ce soir. »"
+    },
+    {
+      "heading": "Suis les étoiles",
+      "hint": "Touche les étoiles une par une pour allumer le chemin.",
+      "text": "« {Suis:otto/float} les {étoiles:stars} », dit la {chouette:owl}. Alors {Otto} les suivit. {Scintille:stars/twinkle}, {scintille:stars/twinkle}, {scintille:stars/twinkle}. Les {étoiles:stars} firent un {chemin:stars} à travers le {ciel:sky}."
+    },
+    {
+      "heading": "Derrière le nuage",
+      "hint": "Pousse le gros nuage pour trouver la lune.",
+      "text": "Le chemin s'arrêtait à un {gros:cloud} {nuage:cloud} tout {sombre:cloud}. {Otto} {jeta:otto/peek} un œil {derrière:cloud/behind}. La {lune:moon} était là ! Elle était {petite:moon} et {pâle:moon/pale}, et elle se {cachait:moon/hide}."
+    },
+    {
+      "heading": "Bonjour, Lune",
+      "hint": "Approche ta main de la lune et regarde-la briller.",
+      "text": "« {Bonjour:otto/wave}, {Lune:moon} », {chuchota:otto/whisper} {Otto}. « Tu m'as {manqué:moon/smile}. » La {lune:moon} {sourit:moon/smile}. Elle {brilla:moon/glow}, et {brilla:moon/glow}, et {BRILLA:moon/glow}, jusqu'à ce que tout le {ciel:sky} soit {lumineux:sky/bright}."
+    },
+    {
+      "heading": "En bas, en bas, en bas",
+      "hint": "Tout ce que tu as rencontré est ici. Peux-tu tout retrouver ?",
+      "text": "« {Merci:moon/smile}, {Otto} », dit la {lune:moon}. « Je vais {éclairer:moon/glow} ton {chemin:moon} jusqu'à la {maison:otto/down}. » {Doucement:otto/down}, {doucement:otto/down}, {doucement:otto/down}, {Otto} redescendit. Devant les {étoiles:stars/twinkle}. Devant la {chouette:owl}. Devant les {nuages:clouds}."
+    },
+    {
+      "heading": "Bonne nuit",
+      "hint": "Éteins la lampe. Fais de beaux rêves.",
+      "text": "{Otto} {grimpa:otto/climb} dans son {lit:bed} bien {chaud:bed/warm}. La {lune:moon} {brillait:moon/glow} à sa {fenêtre:window/glow}. « {Bonne_nuit:otto/wave}, {Lune:moon} », dit {Otto}. « Bonne nuit, {Otto} », dit la {lune:moon}. Et tous les deux s'{endormirent:otto/sleep}."
+    }
+  ],
+  "end": {
+    "heading": "Fin",
+    "text": "Tu as {lu:read} toute l'{histoire:story}. {Otto} {dort:otto/sleep}, et la {lune:moon} n'est plus {timide:moon/smile} du tout.",
+    "prompt": "Que ferais-tu si la lune disparaissait ?"
+  },
+  "magic": {
+    "path": "Les étoiles ont fait un chemin dans le ciel !",
+    "moon": "La voilà ! La lune timide se cachait.",
+    "glow": "La lune a brillé, et brillé, et BRILLÉ.",
+    "sleep": "Bonne nuit, Otto. Bonne nuit, Lune."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "q": "Qui est le personnage principal de l'histoire ?",
+        "options": [
+          "Otto",
+          "la chouette",
+          "le chat"
+        ],
+        "right": "Oui ! Otto le petit ours est le personnage principal.",
+        "wrong": "Pas tout à fait. La chouette et le chat sont les amis d'Otto. Le personnage principal, c'est Otto, le petit ours."
+      },
+      {
+        "q": "Que tenait Otto pour s'envoler dans le ciel ?",
+        "options": [
+          "le ballon",
+          "les lampes",
+          "la lune"
+        ],
+        "right": "C'est ça ! Otto tenait son gros ballon rouge bien fort et il s'est envolé, hop, hop, hop.",
+        "wrong": "Hum, pas celui-là. Otto tenait son gros ballon rouge, et le ballon l'a emporté dans la nuit."
+      },
+      {
+        "q": "Qui se cachait, timide, derrière les nuages ?",
+        "options": [
+          "la lune",
+          "la chouette",
+          "le chat"
+        ],
+        "right": "Oui ! La lune timide se cachait. Otto l'a trouvée et l'a ramenée à la maison.",
+        "wrong": "Pas tout à fait. C'était la lune timide qui se cachait derrière les nuages. Otto lui a dit bonjour, et elle a souri."
+      },
+      {
+        "q": "Qui a dit à Otto de suivre les étoiles ?",
+        "options": [
+          "le hibou",
+          "le chat",
+          "la lune"
+        ],
+        "right": "Oui ! Le hibou a dit « Suis les étoiles », et les étoiles ont tracé un chemin dans le ciel.",
+        "wrong": "Pas tout à fait. Le chat a dit que la lune n'était pas là, et la lune se cachait. C'est le hibou qui a dit de suivre les étoiles."
+      },
+      {
+        "q": "Comment la lune a-t-elle aidé Otto à rentrer ?",
+        "options": [
+          "elle a brillé",
+          "elle a bâillé",
+          "elle a fait miaou"
+        ],
+        "right": "Oui ! La lune a brillé et a éclairé le chemin d'Otto, en passant les étoiles.",
+        "wrong": "Pas tout à fait. C'est le nuage qui a bâillé et le chat qui a fait miaou. La lune a brillé pour éclairer le chemin d'Otto."
+      }
+    ]
+  },
+  "labels": {
+    "Otto": "Otto",
+    "balloon": "ballon",
+    "bed": "lit",
+    "blocks": "blocs",
+    "boat": "bateau",
+    "bunting": "guirlandes",
+    "cat": "chat",
+    "chimney": "cheminée",
+    "cloud": "nuage",
+    "cloud2": "nuage",
+    "clouds": "nuages",
+    "eyes": "yeux",
+    "furniture": "meubles",
+    "lamp": "lampe",
+    "moon": "lune",
+    "nightstand": "table de nuit",
+    "otto": "Otto",
+    "owl": "chouette",
+    "path": "chemin",
+    "rooftops": "toits",
+    "shelf": "étagère",
+    "star": "étoile",
+    "stars": "étoiles",
+    "table": "table",
+    "town": "ville",
+    "tree": "arbre",
+    "wall": "mur",
+    "window": "fenêtre"
+  }
+}

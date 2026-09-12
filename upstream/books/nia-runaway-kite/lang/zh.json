@@ -1,0 +1,148 @@
+{
+  "language": "zh",
+  "title": "妮娅和飞走的风筝",
+  "blurb": "妮娅追着风筝越过小河，爬上山坡，钻进云里。",
+  "pages": [
+    {
+      "heading": "有风的早晨",
+      "hint": "在页面上 划一划， 吹起风来。 点一点 妮娅。",
+      "text": "{妮娅:nia} 有一只 {红:kite} {风筝:kite}。 “{呼:wind/blow}！” {风:wind/gust} 吹来了。 {风筝:kite} 从她的 {爪子:nia/oh} 里 {滑走了:kite/away}。 “哎呀， {不好:nia/oh}！” {妮娅:nia} 说。 “它 {飞去:nia/look} 哪儿了？”"
+    },
+    {
+      "heading": "往哪边？",
+      "hint": "划一划 吹风。 点一点 草。",
+      "text": "{妮娅:nia} {跑进:nia/run} {草地:grass/lean}。 “往哪边？” 她问。 {草:grass/lean} {弯向:grass/lean} {右边:grass/lean}。 “{跟着:wind/blow} {风:wind/blow} 走，” {风:wind} {轻轻地说:wind/soft}。"
+    },
+    {
+      "heading": "线索！",
+      "hint": "点一点 门上的 小蝴蝶结。 点一点 篱笆。",
+      "text": "在 {篱笆:fence/rattle} 边， {妮娅:nia} 找到了 一个 {线索:bow/glow}。 是 {风筝:bow/glow} {尾巴:bow/glow} 上的 {红:bow/glow} {蝴蝶结:bow/glow}！ “走这边！” {妮娅:nia} 说着， {跳过了:nia/hop} {门:fence/rattle}。"
+    },
+    {
+      "heading": "鸭子看见了",
+      "hint": "点一点 鸭子。 点一点 石头 跳过去。",
+      "text": "“{嘎嘎:ducks/quack}！” {鸭子们:ducks/quack} 说。 “我们 {看见了:ducks/quack}！ 它 {飞过了:kite/away} {小河:river/splash}！” {妮娅:nia} 踩着 {石头:stones/hop} {跳过去:nia/hop}。 {扑通:river/splash}！"
+    },
+    {
+      "heading": "绵羊看见了",
+      "hint": "点一点 绵羊。 点一点 小山 爬上去。",
+      "text": "“{咩:sheep/baa}！” {绵羊们:sheep/baa} 说。 “我们 {看见了:sheep/baa}！ 它 飞得 {高:kite/high}， {高:kite/high}， {高:kite/high}！” 于是 {妮娅:nia} {爬上了:nia/climb} {高高的:hill/climb} {小山:hill}。"
+    },
+    {
+      "heading": "打喷嚏的云",
+      "hint": "点一点 云朵， 让它 打喷嚏。",
+      "text": "一朵 {云:cloud/tickle} {吸了吸鼻子:cloud/tickle}。 “有东西 {挠得我痒:cloud/tickle}。 啊， 啊， {阿嚏:cloud/sneeze}！” {蹦出来:kite/pop} 一只 {风筝:kite}。 {蓝色的:kite/pop}！ “那 不是 {我的:nia/look}，” {妮娅:nia} 说。"
+    },
+    {
+      "heading": "跟我来",
+      "hint": "点一点 乌鸦。 点一点 橡树。",
+      "text": "{蓝:kite/away} {风筝:kite} {飞向:kite/away} {老:oak} {橡树:oak/shake}。 “{呱:crow/caw}！” {乌鸦:crow/caw} 说。 “{跟我来:crow/hop}！” {乌鸦:crow} {飞上:crow/push} 了 {山坡:oak/shake}， 越飞越高。"
+    },
+    {
+      "heading": "一百只风筝",
+      "hint": "点一点 天空， 让风筝 跳舞。 划一划 吹风。",
+      "text": "在 {山:sky/bright} {顶:sky/bright}， {妮娅:nia} {停住了:nia/look}。 {风筝:kites/dance}！ {红的:kites/dance}， {蓝的:kites/dance}， {大的:kites/dance}， {小的:kites/dance}。 {一百只:kites/dance} {风筝:kites} 在 {天空:sky/bright} 中 {跳舞:kites/dance}！"
+    },
+    {
+      "heading": "飞吧，风筝，飞吧！",
+      "hint": "点一点 红风筝。 点一点 妮娅。",
+      "text": "她的 {红:kite/dance} {风筝:kite} 就在那里， 和 {蓝:kite2/dance} 风筝 {一起跳舞:kite/dance}。 {妮娅:nia} 可以 把它 {拉:nia/hold} {下来:kite/down}。 可是 她 {笑了:nia/wave}。 “{飞吧:kite/up}， {风筝:kite}， {飞吧:kite/up}！” 她说。"
+    },
+    {
+      "heading": "回家",
+      "hint": "点一点 墙上的 两只风筝。 点一点 台灯。",
+      "text": "{太阳落山:window/sunset} 时， {妮娅:nia} {走回:nia/walk} {家:wall/glow}。 {墙:wall/glow} 上 {挂着:kite/hang} 她的 {红:kite/hang} {风筝:kite}， 旁边 还有 {蓝:kite2/hang} 风筝！ “你 {回来了:kite/hang}，” 她 {打着哈欠:nia/yawn} 说。"
+    }
+  ],
+  "end": {
+    "heading": "完",
+    "text": "你 {读完了:read} 整个 {故事:story}。 {妮娅:nia} {在家:nia/home}， {两只:kite2/hang} {风筝:kite/hang} 安安稳稳 挂在 {墙:wall/glow} 上。",
+    "prompt": "你 会让 你的风筝 自由地 飞吗？"
+  },
+  "magic": {
+    "clue": "线索！ 风筝 尾巴上的 红 蝴蝶结。",
+    "achoo": "阿嚏！ 蹦出来 一只风筝。 蓝色的！",
+    "festival": "一百只 风筝 在天空中 跳舞！",
+    "free": "飞吧， 风筝， 飞吧！",
+    "sleep": "晚安， 妮娅。 晚安， 风筝们。"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "q": "这个 故事的 主角 是谁？",
+        "options": [
+          "妮娅",
+          "鸭子",
+          "绵羊"
+        ],
+        "right": "对了！ 小兔子 妮娅 是主角。",
+        "wrong": "不太对。 鸭子 和 绵羊 是妮娅 遇到的 朋友。 主角 是拿着 红风筝的 小兔子 妮娅。"
+      },
+      {
+        "q": "什么 从妮娅 身边 飞走了？",
+        "options": [
+          "风筝",
+          "帽子",
+          "云"
+        ],
+        "right": "答对了！ 呼！ 她的 红风筝 一拉， 飞走了。",
+        "wrong": "嗯， 不是那个。 是妮娅的 红风筝 从她 爪子里 滑走， 飞走了。"
+      },
+      {
+        "q": "谁 打了个喷嚏， 把蓝风筝 喷了出来？",
+        "options": [
+          "云",
+          "乌鸦",
+          "绵羊"
+        ],
+        "right": "对了！ 阿嚏！ 想睡觉的 云 打了个喷嚏， 蓝风筝 蹦了出来。",
+        "wrong": "不太对。 是想睡觉的 云。 阿嚏！ 蓝风筝 蹦了出来。"
+      },
+      {
+        "q": "妮娅在栅栏边找到了什么线索？",
+        "options": [
+          "一个小红蝴蝶结",
+          "一顶帽子",
+          "几块石头"
+        ],
+        "right": "对啦！是风筝尾巴上的一个小红蝴蝶结。",
+        "wrong": "不太对。妮娅找到的是风筝尾巴上的一个小红蝴蝶结。"
+      },
+      {
+        "q": "是谁说“跟我来！”然后飞上了山坡？",
+        "options": [
+          "乌鸦",
+          "鸭子们",
+          "小羊们"
+        ],
+        "right": "对啦！乌鸦说：“呱！跟我来！”",
+        "wrong": "不太对。鸭子和小羊只是看见了风筝，说“跟我来！”的是乌鸦。"
+      }
+    ]
+  },
+  "labels": {
+    "Nia": "妮娅",
+    "bed": "床",
+    "blue kite": "蓝风筝",
+    "bow": "蝴蝶结",
+    "cloud": "云",
+    "cottage": "家",
+    "crow": "乌鸦",
+    "door": "门",
+    "ducks": "鸭子们",
+    "fence": "篱笆",
+    "grass": "草",
+    "hill": "小山",
+    "kite2": "风筝",
+    "kites": "风筝",
+    "lamp": "灯",
+    "meadow": "草地",
+    "oak": "橡树",
+    "river": "小河",
+    "sheep": "绵羊们",
+    "stones": "石头",
+    "wall": "墙",
+    "wind": "风",
+    "window": "窗户"
+  }
+}

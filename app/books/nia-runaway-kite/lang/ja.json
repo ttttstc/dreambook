@@ -1,0 +1,148 @@
+{
+  "language": "ja",
+  "title": "ニアと にげた たこ",
+  "blurb": "ニアは たこを おいかけて、かわを こえ、おかを のぼり、くもの なかへ。",
+  "pages": [
+    {
+      "heading": "かぜの あさ",
+      "hint": "ページを なぞって かぜを ふかせてね。 ニアを タッチ。",
+      "text": "{ニアは:nia} {あかい:kite} {たこを:kite} もっていました。 「{ビューッ:wind/blow}！」と {かぜが:wind/gust} ふきました。 {たこが:kite} {てから:nia/oh} {すべって:kite/away} いきました。 「あ、 {だめ:nia/oh}！」と {ニアは:nia} いいました。 「どこへ {いったの:nia/look}？」"
+    },
+    {
+      "heading": "どっち？",
+      "hint": "なぞって かぜを ふかせてね。 くさを タッチ。",
+      "text": "{ニアは:nia} {のはらへ:grass/lean} {かけていきました:nia/run}。 「どっち？」 {くさが:grass/lean} {みぎに:grass/lean} {なびきました:grass/lean}。 「{かぜを:wind/blow} {おいかけて:wind/blow}」と {かぜが:wind} {ささやきました:wind/soft}。"
+    },
+    {
+      "heading": "てがかり！",
+      "hint": "もんの ちいさな リボンを タッチ。 さくを タッチ。",
+      "text": "{さくの:fence/rattle} ところで、 {ニアは:nia} {てがかりを:bow/glow} みつけました。 {たこの:bow/glow} {しっぽの:bow/glow} {あかい:bow/glow} {リボン:bow/glow}！ 「こっちだ！」と {ニアは:nia} いって、 {もんを:fence/rattle} {とびこえました:nia/hop}。"
+    },
+    {
+      "heading": "あひるが みたよ",
+      "hint": "あひるを タッチ。 いしを タッチして ぴょん。",
+      "text": "「{ガーガー:ducks/quack}！」と {あひるたちが:ducks/quack} いいました。 「{みたよ:ducks/quack}！ {かわの:river/splash} うえを {とんでいった:kite/away}！」 {ニアは:nia} {いしを:stones/hop} {ぴょんぴょん:nia/hop} わたりました。 {バシャッ:river/splash}！"
+    },
+    {
+      "heading": "ひつじが みたよ",
+      "hint": "ひつじを タッチ。 おかを タッチして のぼろう。",
+      "text": "「{メェー:sheep/baa}！」と {ひつじたちが:sheep/baa} いいました。 「{みたよ:sheep/baa}！ {たかく:kite/high}、 {たかく:kite/high}、 {たかく:kite/high} あがっていった！」 そこで {ニアは:nia} {たかい:hill/climb} {おかを:hill} {のぼりました:nia/climb}。"
+    },
+    {
+      "heading": "くしゃみする くも",
+      "hint": "くもを タッチして くしゃみを させてね。",
+      "text": "{くもが:cloud/tickle} {くんくん:cloud/tickle}。 「なにか {くすぐったい:cloud/tickle}。 はっ、 はっ、 {ハックション:cloud/sneeze}！」 {たこが:kite} {ぽーんと:kite/pop} とびだしました。 {あおい:kite/pop} たこ！ 「わたしのじゃ {ない:nia/look}」と {ニアは:nia} いいました。"
+    },
+    {
+      "heading": "ついておいで",
+      "hint": "カラスを タッチ。 かしのきを タッチ。",
+      "text": "{あおい:kite/away} {たこは:kite} {ふるい:oak} {かしのきへ:oak/shake} {とんでいきました:kite/away}。 「{カー:crow/caw}！」と {カラスが:crow/caw} いいました。 「{ついておいで:crow/hop}！」 そして {カラスは:crow} {おかの:oak/shake} うえへ {とんでいきました:crow/push}。"
+    },
+    {
+      "heading": "ひゃくの たこ",
+      "hint": "そらを タッチして たこを おどらせてね。 なぞって かぜ。",
+      "text": "{おかの:sky/bright} {てっぺんで:sky/bright}、 {ニアは:nia} {たちどまりました:nia/look}。 {たこ:kites/dance}！ {あかいの:kites/dance}、 {あおいの:kites/dance}、 {おおきいの:kites/dance}、 {ちいさいの:kites/dance}。 {ひゃくの:kites/dance} {たこが:kites} {そらで:sky/bright} {おどっています:kites/dance}！"
+    },
+    {
+      "heading": "とべ、 たこ、 とべ！",
+      "hint": "あかい たこを タッチ。 ニアを タッチ。",
+      "text": "そこに {あかい:kite/dance} {たこが:kite} いました。 {あおい:kite2/dance} たこと {おどっています:kite/dance}。 {ニアは:nia} {ひっぱって:nia/hold} {おろせました:kite/down}。 でも {にっこり:nia/wave}。 「{とべ:kite/up}、 {たこ:kite}、 {とべ:kite/up}！」と いいました。"
+    },
+    {
+      "heading": "おうち",
+      "hint": "かべの ふたつの たこを タッチ。 ランプを タッチ。",
+      "text": "{ゆうがた:window/sunset}、 {ニアは:nia} {おうちへ:wall/glow} {かえりました:nia/walk}。 すると {かべに:wall/glow} {あかい:kite/hang} {たこが:kite} {かかっていました:kite/hang}。 となりには {あおい:kite2/hang} たこ！ 「{かえってきたのね:kite/hang}」と {ニアは:nia} {あくびを:nia/yawn} しました。"
+    }
+  ],
+  "end": {
+    "heading": "おしまい",
+    "text": "{おはなしを:story} さいごまで {よんだね:read}。 {ニアは:nia} {おうちに:nia/home} います。 {ふたつの:kite2/hang} {たこは:kite/hang} {かべで:wall/glow} ゆっくり やすんでいます。",
+    "prompt": "きみなら たこを じゆうに とばせてあげる？"
+  },
+  "magic": {
+    "clue": "てがかり！ たこの しっぽの あかい リボン。",
+    "achoo": "ハックション！ たこが とびだした。 あおい たこ！",
+    "festival": "ひゃくの たこが そらで おどっている！",
+    "free": "とべ、 たこ、 とべ！",
+    "sleep": "おやすみ、 ニア。 おやすみ、 たこたち。"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "q": "この おはなしの しゅじんこうは だれ？",
+        "options": [
+          "ニア",
+          "あひる",
+          "ひつじ"
+        ],
+        "right": "せいかい！ うさぎの ニアが しゅじんこうだよ。",
+        "wrong": "ちょっと ちがうよ。 あひると ひつじは ニアが であった ともだち。 しゅじんこうは あかい たこの うさぎ、 ニアだよ。"
+      },
+      {
+        "q": "ニアから にげていったのは なに？",
+        "options": [
+          "たこ",
+          "ぼうし",
+          "くも"
+        ],
+        "right": "そのとおり！ ビューッ！ あかい たこが ひっぱって とんでいったよ。",
+        "wrong": "うーん、 それじゃないよ。 ニアの てから すべって とんでいったのは あかい たこだよ。"
+      },
+      {
+        "q": "くしゃみで あおい たこを だしたのは だれ？",
+        "options": [
+          "くも",
+          "カラス",
+          "ひつじ"
+        ],
+        "right": "せいかい！ ハックション！ ねむそうな くもが くしゃみをして、 あおい たこが とびだしたよ。",
+        "wrong": "ちょっと ちがうよ。 ねむそうな くもだよ。 ハックション！ あおい たこが とびだした。"
+      },
+      {
+        "q": "ニアが さくで みつけた てがかりは なに？",
+        "options": [
+          "あかい ちいさな リボン",
+          "ぼうし",
+          "いし"
+        ],
+        "right": "せいかい！ たこの しっぽの あかい ちいさな リボンだね。",
+        "wrong": "ちょっと ちがうよ。ニアが みつけたのは、たこの しっぽの あかい ちいさな リボンだよ。"
+      },
+      {
+        "q": "「ついておいで！」と いって おかへ とんだのは だれ？",
+        "options": [
+          "カラス",
+          "アヒルたち",
+          "ひつじたち"
+        ],
+        "right": "せいかい！ カラスが「カァ！ ついておいで！」と いったね。",
+        "wrong": "ちょっと ちがうよ。アヒルと ひつじは たこを みただけ。「ついておいで！」と いったのは カラスだよ。"
+      }
+    ]
+  },
+  "labels": {
+    "Nia": "ニア",
+    "bed": "ベッド",
+    "blue kite": "あおい たこ",
+    "bow": "リボン",
+    "cloud": "くも",
+    "cottage": "おうち",
+    "crow": "カラス",
+    "door": "ドア",
+    "ducks": "あひるたち",
+    "fence": "さく",
+    "grass": "くさ",
+    "hill": "おか",
+    "kite2": "たこ",
+    "kites": "たこ",
+    "lamp": "ランプ",
+    "meadow": "のはら",
+    "oak": "かしのき",
+    "river": "かわ",
+    "sheep": "ひつじたち",
+    "stones": "いし",
+    "wall": "かべ",
+    "wind": "かぜ",
+    "window": "まど"
+  }
+}
