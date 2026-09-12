@@ -6,8 +6,8 @@
    data-i18n-aria (aria-label) or data-i18n-title (title). */
 
 const en = {
-  brand: "StoryComet",
-  eyebrow: "A STORYCOMET POP-UP BOOK",
+  brand: "DreamBook",
+  eyebrow: "A DREAMBOOK POP-UP BOOK",
   defaultBlurb: "Pop-up stories that read themselves aloud, light up every word, and jump out of the page when you touch them.",
   footnote: "Best with sound on · Touch everything",
   pickBook: "Pick a book",
@@ -45,7 +45,7 @@ const en = {
   loadBinding: "Stitching the binding…", loadTidy: "Tidying the table…", loadVoice: "Warming up the voice…",
   loadCover: "Binding the cover…", loadHero: "Waking up {name}…", loadMoves: "Teaching {name} to move…",
   loadPopups: "Folding the pop-ups…", loadToybox: "Opening the toy box…", loadClouds: "Fluffing the clouds…", theHero: "the hero",
-  mySouvenirs: "My souvenirs", treasureHunt: "STORYCOMET · TREASURE HUNT",
+  mySouvenirs: "My souvenirs", treasureHunt: "DREAMBOOK · TREASURE HUNT",
   boardBlurb: "Five pins hide in every book. Tap one when you spot it to keep it.",
   points: "points", stars: "stars", starsRule: "A star for every page read to the end.", pinsFound: "pins found", quizAnswers: "quiz answers", retake: "You can always take the quiz again.",
   pointsRule: "Pins are worth {pin} points, every right quiz answer {quiz}, and finishing a book {finish}.",
@@ -74,7 +74,7 @@ const en = {
 };
 
 const fr = {
-  eyebrow: "UN LIVRE POP-UP STORYCOMET",
+  eyebrow: "UN LIVRE POP-UP DREAMBOOK",
   defaultBlurb: "Des histoires en relief qui se lisent à voix haute, illuminent chaque mot et sortent de la page quand on les touche.",
   footnote: "Mieux avec le son · Touche tout",
   pickBook: "Choisis un livre",
@@ -112,7 +112,7 @@ const fr = {
   loadBinding: "On coud la reliure…", loadTidy: "On range la table…", loadVoice: "On chauffe la voix…",
   loadCover: "On relie la couverture…", loadHero: "On réveille {name}…", loadMoves: "On apprend à {name} à bouger…",
   loadPopups: "On plie les pop-ups…", loadToybox: "On ouvre le coffre à jouets…", loadClouds: "On gonfle les nuages…", theHero: "le héros",
-  mySouvenirs: "Mes souvenirs", treasureHunt: "STORYCOMET · CHASSE AU TRÉSOR",
+  mySouvenirs: "Mes souvenirs", treasureHunt: "DREAMBOOK · CHASSE AU TRÉSOR",
   boardBlurb: "Cinq pin's se cachent dans chaque livre. Touche-en un quand tu le vois pour le garder.",
   points: "points", stars: "étoiles", starsRule: "Une étoile pour chaque page lue jusqu'au bout.", pinsFound: "pin's trouvés", quizAnswers: "bonnes réponses au quiz", retake: "Tu peux refaire le quiz quand tu veux.",
   pointsRule: "Un pin's vaut {pin} points, chaque bonne réponse au quiz {quiz}, et finir un livre {finish}.",
@@ -141,7 +141,7 @@ const fr = {
 };
 
 const es = {
-  eyebrow: "UN LIBRO POP-UP DE STORYCOMET",
+  eyebrow: "UN LIBRO POP-UP DE DREAMBOOK",
   defaultBlurb: "Cuentos desplegables que se leen en voz alta, iluminan cada palabra y saltan de la página cuando los tocas.",
   footnote: "Mejor con sonido · Toca todo",
   pickBook: "Elige un libro",
@@ -179,7 +179,7 @@ const es = {
   loadBinding: "Cosiendo el lomo…", loadTidy: "Ordenando la mesa…", loadVoice: "Calentando la voz…",
   loadCover: "Encuadernando la portada…", loadHero: "Despertando a {name}…", loadMoves: "Enseñando a {name} a moverse…",
   loadPopups: "Doblando los pop-ups…", loadToybox: "Abriendo la caja de juguetes…", loadClouds: "Esponjando las nubes…", theHero: "el héroe",
-  mySouvenirs: "Mis recuerdos", treasureHunt: "STORYCOMET · BÚSQUEDA DEL TESORO",
+  mySouvenirs: "Mis recuerdos", treasureHunt: "DREAMBOOK · BÚSQUEDA DEL TESORO",
   boardBlurb: "Cinco pines se esconden en cada libro. Toca uno cuando lo veas para guardarlo.",
   points: "puntos", stars: "estrellas", starsRule: "Una estrella por cada página leída hasta el final.", pinsFound: "pines encontrados", quizAnswers: "respuestas del quiz", retake: "Siempre puedes repetir el quiz.",
   pointsRule: "Cada pin vale {pin} puntos, cada respuesta correcta del quiz {quiz}, y terminar un libro {finish}.",
@@ -275,7 +275,8 @@ const ja = {
 };
 
 const zh = {
-  eyebrow: "STORYCOMET 立体绘本",
+  brand: "梦之书",
+  eyebrow: "梦之书立体绘本",
   defaultBlurb: "会自己朗读的立体故事书，每个字都会发光，一碰就从书页里跳出来。",
   footnote: "打开声音更好玩 · 什么都可以摸一摸",
   pickBook: "选一本书",
@@ -313,7 +314,7 @@ const zh = {
   loadBinding: "正在缝书脊…", loadTidy: "正在收拾桌子…", loadVoice: "正在热嗓子…",
   loadCover: "正在装封面…", loadHero: "正在叫醒{name}…", loadMoves: "正在教{name}动起来…",
   loadPopups: "正在折立体页…", loadToybox: "正在打开玩具箱…", loadClouds: "正在把云朵弄蓬松…", theHero: "主人公",
-  mySouvenirs: "我的纪念品", treasureHunt: "STORYCOMET · 寻宝",
+  mySouvenirs: "我的纪念品", treasureHunt: "梦之书 · 寻宝",
   boardBlurb: "每本书里都藏着五枚徽章。看到就点一下，收进来。",
   points: "分", stars: "星星", starsRule: "每读完一页得一颗星。", pinsFound: "找到的徽章", quizAnswers: "答对的题", retake: "你随时可以再做一次测验。",
   pointsRule: "每枚徽章 {pin} 分，答对一题 {quiz} 分，读完一本书 {finish} 分。",
@@ -342,14 +343,33 @@ const zh = {
 };
 
 export const STRINGS = { en, fr, es, ja, zh };
-let current = "en";
+let current = "zh";
 
 export function currentLanguage() { return current; }
 
+function updateBranding() {
+  const chinese = current === "zh";
+  const source = chinese ? "logoZh" : "logoEn";
+  const label = chinese ? "梦之书" : "DreamBook";
+  document.documentElement.dataset.logoLanguage = current;
+  for (const img of document.querySelectorAll(".logo-wordmark[data-logo-en][data-logo-zh]")) {
+    const next = img.dataset[source];
+    if (next && img.getAttribute("src") !== next) img.setAttribute("src", next);
+    img.alt = label;
+  }
+  for (const el of document.querySelectorAll(".storycomet-logo[role='img']")) {
+    el.setAttribute("aria-label", label);
+  }
+  for (const el of document.querySelectorAll(".brand.storycomet-logo[aria-label]")) {
+    el.setAttribute("aria-label", chinese ? "梦之书主页" : "DreamBook home");
+  }
+}
+
 /** Switch the interface language (books switch their own text through applyLanguage in main.js). */
 export function setLanguage(code) {
-  current = STRINGS[code] ? code : "en";
+  current = STRINGS[code] ? code : "zh";
   document.documentElement.lang = current;
+  updateBranding();
   applyStatic();
 }
 

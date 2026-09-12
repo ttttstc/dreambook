@@ -28,7 +28,7 @@ export const DEFAULT_SETTINGS = {
   textSize: "normal",
   reducedMotion: false,
   muted: false,
-  language: "en",
+  language: "zh",
 };
 
 /** The languages a book can be read in (books/<id>/lang/<code>.json + lang/<code>/voice). */
@@ -393,7 +393,7 @@ export class UI {
         <header class="folio-head">
           <div class="portrait">${story.portrait ? `<img src="${assetUrl(`${base}/${story.portrait}`)}" alt="" />` : ""}</div>
           <div>
-            <span class="eyebrow">STORYCOMET · ${t("wordsOf", { language: langName }).toUpperCase()}</span>
+            <span class="eyebrow">${t("brand")} · ${t("wordsOf", { language: langName }).toUpperCase()}</span>
             <h2>${t("phrasebook")}</h2>
             <p class="panel-description">${t("phrasebookBlurb", { title: story.title, language: langName })}</p>
             <p class="phrase-count">${t("wordsHeard", { count: `<b>${count}</b>`, total })}</p>
@@ -647,7 +647,7 @@ export class UI {
         <header class="folio-head">
           <div class="portrait${this.story && this.story.portrait ? "" : " medallion"}">${this.story && this.story.portrait ? `<img src="${assetUrl(`${this.bookBase}/${this.story.portrait}`)}" alt="" />` : `<i class="icon icon-gear"></i>`}</div>
           <div>
-            <span class="eyebrow">STORYCOMET${this.story && this.story.title ? ` · ${this.story.title.toUpperCase()}` : ""}</span>
+            <span class="eyebrow">${t("brand")}${this.story && this.story.title ? ` · ${this.story.title.toUpperCase()}` : ""}</span>
             <h2>${t("settings")}</h2>
             <p class="panel-description">${t("settingsBlurb")}</p>
           </div>
@@ -805,7 +805,7 @@ export class UI {
         <header class="folio-head">
           <div class="portrait">${active ? `<img src="${assetUrl(`${avatarUrl(active)}`)}" alt="" />` : ""}</div>
           <div>
-            <span class="eyebrow">STORYCOMET · ${t("profilesEyebrow")}</span>
+            <span class="eyebrow">${t("brand")} · ${t("profilesEyebrow")}</span>
             <h2>${t("profiles")}</h2>
             <p class="panel-description">${t("profilesBlurb")}</p>
           </div>
