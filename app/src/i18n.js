@@ -351,6 +351,7 @@ function updateBranding() {
   const chinese = current === "zh";
   const source = chinese ? "logoZh" : "logoEn";
   const label = chinese ? "梦之书" : "DreamBook";
+  document.documentElement.dataset.logoLanguage = current;
   for (const img of document.querySelectorAll(".logo-wordmark[data-logo-en][data-logo-zh]")) {
     const next = img.dataset[source];
     if (next && img.getAttribute("src") !== next) img.setAttribute("src", next);

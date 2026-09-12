@@ -14,6 +14,7 @@
 
 .storycomet-logo > .logo-symbol { width: 20%; }
 .storycomet-logo > .logo-wordmark { width: 76%; }
+html[data-logo-language="zh"] .storycomet-logo > .logo-wordmark[data-logo-zh] { width: 56%; }
 
 .loading-brand {
   width: min(360px, 64vw);

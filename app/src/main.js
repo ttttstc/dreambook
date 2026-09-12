@@ -1525,28 +1525,28 @@ async function applyLanguage(code, { announce = true } = {}) {
   else await loadPublicAssets({scope:'book',book:story.id,language:code||'en'});
   if(story!==currentStory||request!==languageApplyRequest)return false;
   const base = story.base;
-  const t = code && code !== "en" ? await optionalJson(`${BOOK_BASE}/lang/${code}.json`) : null;
+  const translation = code && code !== "en" ? await optionalJson(`${BOOK_BASE}/lang/${code}.json`) : null;
   if(story!==currentStory||request!==languageApplyRequest)return false;
-  const have = !!(t && t.pages && t.pages.length === base.pages.length);
+  const have = !!(translation && translation.pages && translation.pages.length === base.pages.length);
   story.lang = have ? code : "en";
-  story.title = have && t.title ? t.title : base.title;
+  story.title = have && translation.title ? translation.title : base.title;
   document.title = `${story.title} · ${t("brand")}`;
-  story.pages = base.pages.map((p, i) => (have ? { ...p, heading: t.pages[i].heading || p.heading, text: t.pages[i].text || p.text, hint: t.pages[i].hint ?? p.hint } : { ...p }));
-  story.end = have && t.end ? { ...base.end, ...t.end } : { ...base.end };
-  story.magic = have && t.magic ? { ...base.magic, ...t.magic } : base.magic;
+  story.pages = base.pages.map((p, i) => (have ? { ...p, heading: translation.pages[i].heading || p.heading, text: translation.pages[i].text || p.text, hint: translation.pages[i].hint ?? p.hint } : { ...p }));
+  story.end = have && translation.end ? { ...base.end, ...translation.end } : { ...base.end };
+  story.magic = have && translation.magic ? { ...base.magic, ...translation.magic } : base.magic;
   // the card's blurb follows too once a language file carries one (`blurb`, `subtitle`)
-  story.blurb = have && t.blurb ? t.blurb : base.blurb;
+  story.blurb = have && translation.blurb ? translation.blurb : base.blurb;
   // the names of the things in the scenes (the tag on the bed says "lit"), by label then by object name
-  story.labels = have && t.labels ? t.labels : null;
-  story.subtitle = have && t.subtitle ? t.subtitle : base.subtitle;
+  story.labels = have && translation.labels ? translation.labels : null;
+  story.subtitle = have && translation.subtitle ? translation.subtitle : base.subtitle;
   // localised art, when the book folder has it (art/logo.<code>.png, art/cover.<code>.jpg; see tools/i18n_assets.py)
   const meta = library && library.books.find((b) => b.id === story.id);
   const art = (have && meta && meta.art && meta.art[code]) || {};
   story.logo = art.logo || base.logo;
   story.cover = art.cover || base.cover;
-  if (base.vocab) story.vocab = Object.fromEntries(Object.entries(base.vocab).map(([k, v]) => [k, { ...v, ...((have && t.vocab && t.vocab[k]) || {}) }]));
+  if (base.vocab) story.vocab = Object.fromEntries(Object.entries(base.vocab).map(([k, v]) => [k, { ...v, ...((have && translation.vocab && translation.vocab[k]) || {}) }]));
   if (base.quiz) {
-    const tq = have && t.quiz && t.quiz.questions;
+    const tq = have && translation.quiz && translation.quiz.questions;
     story.quiz = {
       ...base.quiz,
       folder: have ? `lang/${code}/quiz` : (base.quiz.folder || "quiz"),
