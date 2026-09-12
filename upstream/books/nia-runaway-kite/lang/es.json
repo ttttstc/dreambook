@@ -1,0 +1,148 @@
+{
+  "language": "es",
+  "title": "Nia y la cometa fugitiva",
+  "blurb": "Nia persigue su cometa sobre el río, colina arriba y hasta las nubes.",
+  "pages": [
+    {
+      "heading": "La mañana de viento",
+      "hint": "Desliza el dedo por la página para soplar el viento. Toca a Nia.",
+      "text": "{Nia} tenía una {cometa:kite} {roja:kite}. «¡{Fuuu:wind/blow}!», sopló el {viento:wind/gust}. La {cometa:kite} se le {escapó:kite/away} de las {patas:nia/oh}. «¡Oh {no:nia/oh}!», dijo {Nia}. «¿Adónde se {fue:nia/look}?»"
+    },
+    {
+      "heading": "¿Por dónde?",
+      "hint": "Desliza para soplar el viento. Toca la hierba.",
+      "text": "{Nia} {corrió:nia/run} al {prado:grass/lean}. «¿Por dónde?», dijo. La {hierba:grass/lean} se {inclinó:grass/lean} hacia la {derecha:grass/lean}. «{Sigue:wind/blow} al {viento:wind/blow}», {susurró:wind/soft} el {viento:wind}."
+    },
+    {
+      "heading": "¡Una pista!",
+      "hint": "Toca el lacito en la puerta. Toca la cerca.",
+      "text": "En la {cerca:fence/rattle}, {Nia} encontró una {pista:bow/glow}. ¡Un {lacito:bow/glow} {rojo:bow/glow} de la {cola:bow/glow} de la {cometa:bow/glow}! «¡Por aquí!», dijo {Nia}, y {saltó:nia/hop} la {puerta:fence/rattle}."
+    },
+    {
+      "heading": "Los patos la vieron",
+      "hint": "Toca los patos. Toca las piedras para saltar.",
+      "text": "«¡{Cuac:ducks/quack}!», dijeron los {patos:ducks/quack}. «¡La {vimos:ducks/quack}! ¡{Voló:kite/away} sobre el {río:river/splash}!» {Nia} {saltó:nia/hop} por las {piedras:stones/hop}. ¡{Splash:river/splash}!"
+    },
+    {
+      "heading": "Las ovejas la vieron",
+      "hint": "Toca las ovejas. Toca la colina para subir.",
+      "text": "«¡{Beee:sheep/baa}!», dijeron las {ovejas:sheep/baa}. «¡La {vimos:sheep/baa}! ¡Subió {alto:kite/high}, {alto:kite/high}, {alto:kite/high}!» Así que {Nia} {subió:nia/climb} la {alta:hill/climb} {colina:hill}."
+    },
+    {
+      "heading": "La nube estornudona",
+      "hint": "Toca la nube para hacerla estornudar.",
+      "text": "Una {nube:cloud/tickle} {olfateó:cloud/tickle}. «Algo me hace {cosquillas:cloud/tickle}. Ah, ah, ¡{ACHÍS:cloud/sneeze}!» {Salió:kite/pop} una {cometa:kite}. ¡Una {azul:kite/pop}! «Esa no es {mía:nia/look}», dijo {Nia}."
+    },
+    {
+      "heading": "Sígueme",
+      "hint": "Toca el cuervo. Toca el roble.",
+      "text": "La {cometa:kite} {azul:kite/away} {voló:kite/away} hasta el {viejo:oak} {roble:oak/shake}. «¡{Cra:crow/caw}!», dijo el {cuervo:crow/caw}. «¡{Sígueme:crow/hop}!» Y el {cuervo:crow} {voló:crow/push} arriba, arriba por la {colina:oak/shake}."
+    },
+    {
+      "heading": "Cien cometas",
+      "hint": "Toca el cielo para que bailen las cometas. Desliza para el viento.",
+      "text": "En lo {alto:sky/bright} de la {colina:sky/bright}, {Nia} se {detuvo:nia/look}. ¡{Cometas:kites/dance}! {Rojas:kites/dance}, {azules:kites/dance}, {grandes:kites/dance}, {pequeñas:kites/dance}. ¡{Cien:kites/dance} {cometas:kites} {bailaban:kites/dance} en el {cielo:sky/bright}!"
+    },
+    {
+      "heading": "¡Vuela, cometa, vuela!",
+      "hint": "Toca la cometa roja. Toca a Nia.",
+      "text": "Y allí estaba su {cometa:kite} {roja:kite/dance}, {bailando:kite/dance} con la {azul:kite2/dance}. {Nia} podía {tirar:nia/hold} de ella hacia {abajo:kite/down}. Pero {sonrió:nia/wave}. «¡{Vuela:kite/up}, {cometa:kite}, {vuela:kite/up}!», dijo."
+    },
+    {
+      "heading": "A casa",
+      "hint": "Toca las dos cometas de la pared. Toca la lámpara.",
+      "text": "Al {atardecer:window/sunset}, {Nia} {volvió:nia/walk} a {casa:wall/glow}. ¡Y allí, en la {pared:wall/glow}, {colgaba:kite/hang} su {cometa:kite} {roja:kite/hang}, con la {azul:kite2/hang} al lado! «{Volviste:kite/hang}», {bostezó:nia/yawn}."
+    }
+  ],
+  "end": {
+    "heading": "Fin",
+    "text": "{Leíste:read} toda la {historia:story}. {Nia} está en {casa:nia/home}, y {dos:kite2/hang} {cometas:kite/hang} descansan a salvo en la {pared:wall/glow}.",
+    "prompt": "¿Dejarías volar libre a tu cometa?"
+  },
+  "magic": {
+    "clue": "¡Una pista! Un lacito rojo de la cola de la cometa.",
+    "achoo": "¡ACHÍS! Salió una cometa. ¡Una azul!",
+    "festival": "¡Cien cometas bailando en el cielo!",
+    "free": "¡Vuela, cometa, vuela!",
+    "sleep": "Buenas noches, Nia. Buenas noches, cometas."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "q": "¿Quién es el personaje principal de la historia?",
+        "options": [
+          "Nia",
+          "los patos",
+          "las ovejas"
+        ],
+        "right": "¡Sí! Nia, la conejita, es el personaje principal.",
+        "wrong": "No exactamente. Los patos y las ovejas son amigos que Nia encuentra. El personaje principal es Nia, la conejita de la cometa roja."
+      },
+      {
+        "q": "¿Qué se le escapó volando a Nia?",
+        "options": [
+          "la cometa",
+          "el sombrero",
+          "la nube"
+        ],
+        "right": "¡Eso es! ¡Fuuu! Su cometa roja tiró y se fue volando.",
+        "wrong": "Mmm, esa no. Fue la cometa roja de Nia la que se escapó de sus patas y se fue volando."
+      },
+      {
+        "q": "¿Quién estornudó y sacó la cometa azul?",
+        "options": [
+          "la nube",
+          "el cuervo",
+          "las ovejas"
+        ],
+        "right": "¡Sí! ¡Achís! La nube dormilona estornudó, y salió la cometa azul.",
+        "wrong": "No exactamente. Fue la nube dormilona. ¡Achís! Y salió la cometa azul."
+      },
+      {
+        "q": "¿Qué pista encontró Nia en la cerca?",
+        "options": [
+          "un lacito rojo",
+          "un sombrero",
+          "unas piedras"
+        ],
+        "right": "¡Sí! Un lacito rojo de la cola de la cometa.",
+        "wrong": "No exactamente. Nia encontró un lacito rojo de la cola de la cometa."
+      },
+      {
+        "q": "¿Quién dijo «¡Sígueme!» y voló colina arriba?",
+        "options": [
+          "el cuervo",
+          "los patos",
+          "las ovejas"
+        ],
+        "right": "¡Eso es! El cuervo dijo «¡Cra! ¡Sígueme!»",
+        "wrong": "No exactamente. Los patos y las ovejas habían visto la cometa, pero fue el cuervo quien dijo «¡Sígueme!»"
+      }
+    ]
+  },
+  "labels": {
+    "Nia": "Nia",
+    "bed": "cama",
+    "blue kite": "cometa azul",
+    "bow": "lacito",
+    "cloud": "nube",
+    "cottage": "casa",
+    "crow": "cuervo",
+    "door": "puerta",
+    "ducks": "patos",
+    "fence": "cerca",
+    "grass": "hierba",
+    "hill": "colina",
+    "kite2": "cometa",
+    "kites": "cometas",
+    "lamp": "lámpara",
+    "meadow": "prado",
+    "oak": "roble",
+    "river": "río",
+    "sheep": "ovejas",
+    "stones": "piedras",
+    "wall": "pared",
+    "wind": "viento",
+    "window": "ventana"
+  }
+}

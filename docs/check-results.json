@@ -1,0 +1,124 @@
+{
+  "downloaded": 1902,
+  "bytes": 289074923,
+  "httpStatuses": {
+    "200": 1902,
+    "404": 13
+  },
+  "catalogResources": 1742,
+  "catalogScopes": 25,
+  "fileTypes": {
+    ".jpg": 384,
+    ".webp": 343,
+    ".png": 227,
+    ".json": 39,
+    ".mp3": 722,
+    ".m4a": 3,
+    ".glb": 54,
+    ".js": 50,
+    "(no extension)": 44,
+    ".html": 16,
+    ".css": 8,
+    ".md": 1,
+    ".txt": 1,
+    ".xml": 1,
+    ".svg": 1,
+    ".woff2": 8
+  },
+  "books": [
+    {
+      "id": "otto-shy-moon",
+      "pages": 10,
+      "languages": {
+        "en": {
+          "pages": 10,
+          "narration": 10
+        },
+        "fr": {
+          "pages": 10,
+          "narration": 10
+        },
+        "es": {
+          "pages": 10,
+          "narration": 10
+        },
+        "ja": {
+          "pages": 10,
+          "narration": 10
+        },
+        "zh": {
+          "pages": 10,
+          "narration": 10
+        }
+      }
+    },
+    {
+      "id": "nia-runaway-kite",
+      "pages": 10,
+      "languages": {
+        "en": {
+          "pages": 10,
+          "narration": 10
+        },
+        "fr": {
+          "pages": 10,
+          "narration": 10
+        },
+        "es": {
+          "pages": 10,
+          "narration": 10
+        },
+        "ja": {
+          "pages": 10,
+          "narration": 10
+        },
+        "zh": {
+          "pages": 10,
+          "narration": 10
+        }
+      }
+    },
+    {
+      "id": "fin-glowing-sea",
+      "pages": 10,
+      "languages": {
+        "en": {
+          "pages": 10,
+          "narration": 10
+        },
+        "fr": {
+          "pages": 10,
+          "narration": 10
+        },
+        "es": {
+          "pages": 10,
+          "narration": 10
+        },
+        "ja": {
+          "pages": 10,
+          "narration": 10
+        },
+        "zh": {
+          "pages": 10,
+          "narration": 10
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    "Not downloaded (404): https://storycomet.app/public/audio/music.m4a",
+    "Not downloaded (404): https://storycomet.app/public/models/lock.glb",
+    "Not downloaded (404): https://storycomet.app/public/textures/cloth-neutral.jpg",
+    "Not downloaded (404): https://storycomet.app/public/textures/page-edges.jpg",
+    "Not downloaded (404): https://storycomet.app/public/textures/paper-normal.jpg",
+    "Not downloaded (404): https://storycomet.app/public/textures/paper.jpg",
+    "Not downloaded (404): https://storycomet.app/public/textures/town-strip.png",
+    "Not downloaded (404): https://storycomet.app/public/textures/wall-nursery.jpg",
+    "Not downloaded (404): https://storycomet.app/public/textures/wood-planks-normal.jpg",
+    "Not downloaded (404): https://storycomet.app/public/textures/wood-planks.jpg",
+    "Not downloaded (404): https://storycomet.app/public/textures/wood.jpg",
+    "Not downloaded (404): https://storycomet.app/public/ui/moon.webp",
+    "Not downloaded (404): https://storycomet.app/public/ui/sky.jpg"
+  ]
+}

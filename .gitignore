@@ -1,0 +1,12 @@
+# Generated runtime/cache files
+node_modules/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.part
+*.part.*
+.pytest_cache/
+
+# Local browser/runtime noise
+.DS_Store
+Thumbs.db
