@@ -87,6 +87,57 @@ books/<id>/
 
 必须先去重，同一背景/物体不要因多页引用被重复生成。
 
+计划必须形成显式依赖图，不能把后续 11 个阶段理解成必须全部串行。
+
+## 并行执行策略
+
+`produce-assets` 由一个协调 Agent 管理 `asset-manifest`，生成类子 Agent 只处理独立资产组并返回结果。
+
+推荐任务图：
+
+```text
+素材计划
+  ↓
+  ├─ 主角参考 ─→ 主角派生图 ─────────┐
+  ├─ 无主角场景背景 / cutout ────────┤
+  ├─ 旁白 en ─→ 对齐 en ─────────────┤
+  ├─ 旁白 zh ─→ 对齐 zh ─────────────┤
+  ├─ 旁白 ja ─→ 对齐 ja ─────────────┤
+  ├─ 词卡 ───────────────────────────┤
+  └─ 音乐/环境音 Prompt ─────────────┤
+                                        ↓
+                      单资产加工 + 验收 + ready
+                                        ↓
+                      封面/Pin 等依赖复用资产派生
+```
+
+### 子 Agent 分组
+
+推荐最多同时启动 4 个逻辑子 Agent：
+
+- `visual-hero`：主角参考和主角派生图。
+- `visual-scenes`：背景和 cutout；数量较多时按 2–4 页一组继续分片。
+- `voice`：en/zh/ja 语音任务。
+- `supporting-assets`：词卡、Prompt、封面/Pin 派生。
+
+实际模型调用必须遵守资源槽位：本地 CosyVoice/Whisper 若共用一块 GPU，逻辑上可以有多个待执行子任务，但同一时刻只允许一个 `local-gpu` 推理任务。远程图片生成也应受并发上限保护。
+
+### 流水处理
+
+不要等“全部图片生成完”再统一加工。每个资产生成完成后立即：
+
+```text
+生成 → 格式加工 → 单资产 QA → 返回 asset-result → 协调 Agent 更新 manifest
+```
+
+旁白同理：
+
+```text
+page-N TTS 完成 → 立即进入 Whisper/时间对齐队列
+```
+
+这样能缩短尾部等待，并更早暴露局部失败。
+
 ## 阶段 2：角色视觉锁定
 
 先生成角色标准参考图，再生成派生资产。
@@ -127,6 +178,8 @@ hero-body-alt.png
 禁止为每个动作都生一张状态图。
 
 所有派生资产必须使用角色参考作为一致性锚点。
+
+角色参考未锁定时，只阻塞依赖角色视觉的任务；无主角背景、语音、词卡计划和声音 Prompt 可以继续并行。
 
 ## 阶段 3：场景美术
 
@@ -339,6 +392,8 @@ audio/ambience-prompt.json
 任何 required 素材失败都不能把整个 manifest 标为 ready。
 
 ## `asset-manifest`
+
+只有 `produce-assets` 协调 Agent 可以写 `asset-manifest`。子 Agent 必须返回结构化 `asset-result`，至少包含 `id/status/output/provider/processing/validation/hash`，由协调 Agent 原子合并，避免并行写冲突。
 
 必须记录：
 
