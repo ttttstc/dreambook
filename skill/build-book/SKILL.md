@@ -28,14 +28,53 @@ books/index.json 注册项
 
 `build-book` 是“编译器”，不是“设计师”和“素材生成器”。
 
-## 前置门禁
+## 并行构建策略
 
-开始前检查：
+`book-spec` 冻结后即可启动 `prepare`，与 `produce-assets` 同时执行。
+
+推荐拆分：
+
+```text
+父 Agent
+  ├─ story/lang/semantic skeleton
+  ├─ Paper Hero Runtime 适配
+  ├─ 页面场景子 Agent 1（2–4 页）
+  ├─ 页面场景子 Agent 2（2–4 页）
+  └─ 页面场景子 Agent 3（剩余页）
+```
+
+页面子 Agent 不允许直接写共享 `scenes.js`。它们只返回 scene fragment、对象注册表、动作注册表和依赖资产 ID；父 Agent 负责统一合并和去重。
+
+当某页依赖资产全部 ready 时，父 Agent 可立即 finalize 该页并运行页面级静态检查，无需等待其他页面。
+
+以下共享文件保持单写者：
+
+- `scenes.js`：build 父 Agent 合并。
+- `books/index.json`：最终阶段单独写入。
+- 公共 Paper Hero Runtime：若允许修改共享运行时，只能由一个 Agent 负责。
+
+## 执行模式与前置门禁
+
+`build-book` 支持两种模式，以便和素材生产并行。
+
+### `prepare` 模式
+
+只要求：
 
 - `book-spec` 存在且版本固定。
-- 所有 required 素材在 `asset-manifest` 中为 `ready`。
+- 已有素材计划或逻辑资产 ID。
+
+允许在 `produce-assets` 尚未完成时执行。可以生成运行时骨架、`story.json` 草案、多语言结构、语义索引、Paper Hero 逻辑、页面 scene fragment、Quiz/Pin 逻辑绑定等，但不得声称最终构建已完成，也不得把不存在的媒体当作 ready。
+
+### `finalize` 模式
+
+要求：
+
+- 所有当前 finalize 范围内的 required 素材在 `asset-manifest` 中为 `ready`。
 - 语音资产只期待 en/zh/ja。
 - 音乐/环境音 Prompt 不应被当成可播放音频。
+
+可按页面/模块逐步 finalize；只有全书 required 素材 ready 后才能执行最终链接、索引注册和 READY 前静态校验。
 
 缺素材时返回 `ownerStage: assets`，不要临时调用生图/TTS。
 
@@ -273,6 +312,17 @@ ambience-prompt.json
 则不得生成运行时音频引用。
 
 只有目标音频文件真实存在且 manifest 标记 ready 时才注册播放。
+
+## 页面级增量收口
+
+每当某个页面的 `background/cutout/hero/voice` 等必需依赖都 ready 后，可以立即完成该页 scene fragment 绑定并执行：
+
+- page.scene / builder 对应检查。
+- target/action 注册检查。
+- 该页素材路径检查。
+- 该页语言和旁白引用检查。
+
+页面级 PASS 可以缓存；后续若其输入 hash 未变化，最终验收不重复做相同静态工作。
 
 ## 阶段 12：静态构建校验
 
