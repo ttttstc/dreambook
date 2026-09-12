@@ -12,27 +12,33 @@ description: |
 
 ## 目标
 
-把一个创作意图稳定转换为：
+把一个创作意图稳定转换为一条依赖驱动的生产图。只有真正存在语义依赖的节点串行，其余工作通过子 Agent 并行：
 
 ```text
 用户意图
   ↓
 design-book
   ↓
-book-spec
+冻结 book-spec
   ↓
-produce-assets
-  ↓
-asset-manifest + 媒体资产
-  ↓
-build-book
-  ↓
-Dreambook 运行时内容
-  ↓
-verify-book
-  ├─ PASS → READY
-  └─ FAIL → 精确路由至责任阶段后再验收
+verify-book preflight
+  ↓ PASS
+  ├──────────────────────────────┐
+  │                              │
+produce-assets               build-book prepare
+  │                              │
+  │  素材逐项 ready ───────────→ 页面/模块 finalize
+  │                              │
+  └──────── required ready ──────┘
+                 ↓
+          build-book finalize
+                 ↓
+          verify-book final
+          ├─ PASS → READY
+          └─ FAIL → 精确路由后局部重跑
 ```
+
+不要为了形式上的并行启动互相依赖的任务；并行的依据是产物合同和依赖图。
 
 ## 不可违反的边界
 
@@ -89,12 +95,16 @@ reviewPolicy: design-and-final
 ```yaml
 schemaVersion: dreambook-create/v1
 bookId: null
-phase: intake | design | assets | build | verify | ready | blocked
+phase: intake | design | production | finalize | verify | ready | blocked
 reviewPolicy: design-and-final
 bookSpecVersion: null
 assetManifestVersion: null
 buildRevision: null
 verifyRevision: null
+parallel:
+  maxAgents: 4
+  activeTasks: []
+  completedTasks: []
 attempts:
   design: 0
   assets: 0
@@ -104,6 +114,31 @@ lastFailure: null
 ```
 
 中断后优先从状态和已存在产物恢复，不重复执行已通过阶段。
+
+## 子 Agent 并行规则
+
+默认允许启动子 Agent，但必须遵守以下规则：
+
+1. 父 Agent 是唯一编排者，负责版本、依赖、共享状态和最终合并。
+2. 每个子 Agent 必须拿到固定的 `bookSpecVersion`、明确任务范围、只读输入和独占输出路径。
+3. 子 Agent 不得自行修改冻结后的故事语义，也不得修改不属于自己的文件。
+4. 多个子 Agent 不得同时写 `book-spec`、`asset-manifest`、`scenes.js`、`books/index.json` 等共享文件；它们只返回结构化结果或独立片段，由父 Agent 合并。
+5. 默认最多并行 4 个子 Agent。外部生成服务、本地 GPU 等稀缺资源按资源槽位限流，不因为 Agent 数量增加而并发轰炸同一模型。
+6. 某个并行任务失败，只阻塞依赖它的节点；不取消无依赖且已在执行的任务。
+7. 若运行环境不支持子 Agent，按同一依赖图串行执行，产物合同保持不变。
+
+推荐资源槽位：
+
+```yaml
+parallelPolicy:
+  maxAgents: 4
+  lanes:
+    local-gpu: 1
+    remote-image: 2
+    cpu-io: 4
+```
+
+这些是保守默认值；运行环境明确支持更高并发时可以调整。
 
 ## 阶段 1：设计
 
@@ -119,37 +154,48 @@ lastFailure: null
 
 若审核策略需要，在此展示高密度设计摘要，不要求用户逐字段检查。
 
-## 阶段 2：素材生产
+## 阶段 2：生产预检
 
-调用 `produce-assets`，输入冻结版本的 `book-spec`。
+`book-spec` 冻结后，先调用一次 `verify-book` 的 `preflight` 模式。这里只做便宜的合同检查：页面闭合、语义动作可实现性、素材依赖完整性、主角资产预算、语言/语音范围等。
 
-允许并行的素材生产：
+存在 blocker 时先修设计，避免在错误设计上并行消耗生图和语音成本。
 
-- 场景背景与 cutout。
-- 封面体系。
-- Pin。
-- 词卡。
-- 旁白和 Quiz 语音。
-- 音乐/环境音 Prompt。
+## 阶段 3：并行生产波次
 
-角色视觉参考必须先锁定，再生成该角色其他派生图。
+预检 PASS 后同时启动：
 
-成功条件：所有 `required` 资产在 `asset-manifest` 中为 `ready`。
+```text
+子 Agent A：produce-assets
+子 Agent B：build-book prepare
+```
 
-## 阶段 3：构建
+`produce-assets` 内部继续按依赖图并行；`build-book prepare` 不等待最终素材，只根据 `book-spec` 和素材逻辑 ID 生成运行时骨架、语义索引、页面场景片段和多语言结构。
 
-调用 `build-book`。
+当某一页或某一模块依赖的素材已经 ready 时，可以立即触发该页/模块的 `build-book finalize` 和增量静态验收，不需要等待整本书所有素材完成。
 
-构建只消费：
+角色视觉参考只阻塞依赖主角视觉的图像任务，不应阻塞语音、音乐 Prompt、无主角背景等独立任务。
 
-- `book-spec`
-- `asset-manifest`
-- 已生成素材
-- Dreambook 现有运行时能力
+### 推荐并行波次
 
-成功条件：运行时文件完整，静态检查通过，可启动并进入目标书籍。
+```text
+Wave 1  book-spec preflight
+  ↓
+Wave 2  素材计划 + 构建 prepare
+  ↓
+Wave 3  图像类 / 语音类 / 词卡 / Prompt 并行
+  ↓      每个产物完成即加工、验收、写回结果
+Wave 4  页面级 finalize + 增量验证（可流水触发）
+  ↓
+Wave 5  全量 required ready → build finalize
+```
 
-## 阶段 4：验收
+成功条件：
+
+- 所有 required 资产在 `asset-manifest` 中为 `ready`。
+- 所有页面/模块已 finalize。
+- 运行时文件完整，静态检查通过，可启动并进入目标书籍。
+
+## 阶段 4：最终验收
 
 调用 `verify-book`。
 
