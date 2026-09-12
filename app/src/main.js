@@ -1530,6 +1530,7 @@ async function applyLanguage(code, { announce = true } = {}) {
   const have = !!(t && t.pages && t.pages.length === base.pages.length);
   story.lang = have ? code : "en";
   story.title = have && t.title ? t.title : base.title;
+  document.title = `${story.title} · StoryComet`;
   story.pages = base.pages.map((p, i) => (have ? { ...p, heading: t.pages[i].heading || p.heading, text: t.pages[i].text || p.text, hint: t.pages[i].hint ?? p.hint } : { ...p }));
   story.end = have && t.end ? { ...base.end, ...t.end } : { ...base.end };
   story.magic = have && t.magic ? { ...base.magic, ...t.magic } : base.magic;

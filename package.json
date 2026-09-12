@@ -5,6 +5,13 @@
   "scripts": {
     "prepare": "python scripts/prepare_local.py",
     "dev": "python scripts/serve.py",
-    "check": "python scripts/prepare_local.py --check && python scripts/check_project.py"
+    "check": "python scripts/prepare_local.py --check && python scripts/check_project.py",
+    "deploy": "wrangler deploy",
+    "preview": "wrangler dev",
+    "check:live": "node scripts/check_deployment.mjs",
+    "check:live:hash": "node scripts/check_deployment.mjs --hash"
+  },
+  "devDependencies": {
+    "wrangler": "^4.131.1"
   }
 }

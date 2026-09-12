@@ -1,80 +1,45 @@
-# Cloudflare Pages 部署
+# Cloudflare Workers 部署
 
-把 `app/` 这一层部署到 Pages 子域 `dreambook.pages.dev`，与本地 `scripts/serve.py` 行为一致。
+`wrangler.jsonc` 把 `app/` 作为 Workers Static Assets 发布。Worker 没有后端脚本；账号、支付、分析和云同步仍由本地模式停用。
 
-## 一次性配置（在 Cloudflare Dashboard 完成）
+## 部署
 
-1. 打开 https://dash.cloudflare.com/ → **Workers & Pages** → **Create application** → **Pages** → **Connect to Git**
-2. 选择仓库 `ttttstc/dreambook`，授权 GitHub 访问（Pages + GitHub 集成必须在 Dashboard 完成 OAuth，wrangler 代做不了）
-3. **Project name**：填 `dreambook`（决定 `dreambook.pages.dev` 子域）
-4. **Production branch**：`feat/storycomet-local-copy`
-5. **Build settings**（关键）：
-   - Framework preset：**None**
-   - Build command：（留空，无构建）
-   - Build output directory：（留空）
-   - Root directory（**Advanced** 下拉展开）：填 `app` —— 把 290 MB 的 `upstream/` 原始下载目录隔离在外，只部署可编辑副本
-6. **Environment variables**：无（OpenAI key 等运行时配置不在本次范围内）
-7. 点 **Save and Deploy**，第一次部署通常 1-3 分钟
-
-## 部署后验收清单
-
-访问 `https://dreambook.pages.dev`，跑下面 7 条：
-
-| # | 项 | 期望 |
-| --- | --- | --- |
-| 1 | 首页加载 | HTML/CSS/importmap 全 200，无 console error |
-| 2 | CSP 生效 | DevTools → Network → 任一响应头有 `Content-Security-Policy` |
-| 3 | `/api/status` | 直接访问 `https://dreambook.pages.dev/api/status`，返回 33 字节 JSON `{...}` |
-| 4 | 3D 场景 | 进任一本书阅读页，Three.js 加载 `.glb` 模型无 CSP 报错 |
-| 5 | 本地旁白 | 进 `otto-shy-moon` / `nia-runaway-kite` / `fin-glowing-sea`，点播放预录 mp3 应正常 |
-| 6 | OpenAI 兜底 | 设置里选 `openai` 语音 → 检测到 `openai:false` 后回落到 bundled，不白屏 |
-| 7 | 故事页 | 直接访问 `/stories/otto-shy-moon/`（带 trailing slash）应返回该故事的 `index.html` |
-
-## 文件映射说明
-
-| 本地文件 | Pages 上的角色 |
-| --- | --- |
-| `app/api/status.json` | 提供 `/api/status`，前端 `narration.js:213` 在启动时 fetch 它判断 OpenAI 可用性 |
-| `app/_redirects` | 把 `/api/status` 重写到 `/api/status.json`（Pages 不像 `serve.py` 那样动态拦截该路径，必须显式 rewrite） |
-| `app/_headers` | 把 `scripts/serve.py:39` 的 CSP 头迁过来，Pages 读取后注入到每个响应 |
-| `app/stories/<book>/index.html` | 14 个故事详情页，`sitemap.xml` 引用的 `/stories/<book>/` 直接由 Pages 自动 serve |
-| `app/books/*/audio/page-N.mp3` | 预录旁白，bundled provider 直接 fetch |
-| `app/vendor/...` | 本地 Three.js（importmap 解析为 `/vendor/...`） |
-| `app/public/models/toys/*.glb` | 3D 模型，最大 3.4 MB，远低于 Pages 单文件 25 MB 上限 |
-
-`/api/tts` 在本地模式**不会**被调用：`/api/status` 返回 `openai:false`，`provider()` 走 bundled/browser 兜底（见 `app/src/narration.js:226-232`）。故本次不写 Pages Functions，避免引入假后端错觉。
-
-## 后续修改流程
-
-任何对 `app/` 的改动：
-
-```bash
-git add app/
-git commit -m "..."
-git push origin feat/storycomet-local-copy
+```powershell
+npm ci
+npm run check
+npx wrangler deploy --config wrangler.jsonc
 ```
 
-Pages 监听到 push 自动重新部署，无需手动操作。
+部署前可运行 `npx wrangler deploy --config wrangler.jsonc --dry-run`，确认 Wrangler 读取完整 `app/` 目录。部署后运行：
 
-## 本地预览（无需 Pages）
-
-```bash
-python -m http.server 5173 --directory app
-# 浏览器打开 http://127.0.0.1:5173/
+```powershell
+npm run check:live
+npm run check:live -- https://目标地址/
+npm run check:live:hash
 ```
 
-注意：Python 静态服务器不会应用 `_headers` 的 CSP，需要部署后用 Pages 域名验证 CSP。
+检查器会逐个请求 `app/` 中的文件，并额外检查 `/`、`/api/status` 及所有 `index.html` 的目录路由；下载残留 `.part` 文件不计入发布。
+默认模式用 `HEAD` 快速检查状态；`check:live:hash` 会下载并逐个比较线上与本地文件的 SHA-256。
 
-## 域名与 HTTPS
+## 地址规则
 
-Pages 自动提供 `https://dreambook.pages.dev` 与 Let's Encrypt 证书。如要绑自有域名，在 Pages 项目 → **Custom domains** 添加并按提示配置 DNS。
+配置中的 `name` 是 Worker 名称，当前为 `ni-dreambook`。Cloudflare 的 workers.dev 地址按“Worker 名称 + 账号 workers.dev 子域”组成；当前账号子域为 `ncz1993107`，因此部署地址是：
 
-## 故障排查
+`https://ni-dreambook.ncz1993107.workers.dev/`
 
-| 现象 | 排查 |
-| --- | --- |
-| 部署后首页空白 | 检查 `_headers` 的 CSP 是否意外切断 inline script |
-| Three.js 加载失败 | 浏览器 console 应提示 CSP `worker-src` / `script-src` 违规 |
-| `/api/status` 404 | 确认 Root directory 设为 `app`，文件路径为 `app/api/status.json` |
-| 故事详情 404 | 直接访问 URL 必须带 trailing slash（`/stories/otto-shy-moon/`） |
-| 首次部署超 10 分钟 | Pages 单次部署上传有 25k 文件上限（本次约 6k 文件，正常应在 3 分钟内） |
+`https://ni-dreambook.workers.dev/` 不是当前账号的 Worker 路由。它解析到非当前 Worker 的地址并未完成可用的 TLS/Worker 响应。要使用这个精确主机名，需要在 Cloudflare 控制台配置一个自己拥有的自定义域名，或先变更账号的 workers.dev 子域，再按 Cloudflare 生成的完整 Worker 地址访问；不能通过把 `name` 改成同名来省略账号子域。
+
+## 资源与缓存
+
+静态资源随 Worker 一起发布。语言切换依赖 `books/index.json`、`books/<id>/lang/<code>.json`、对应语音和封面；`npm run check` 校验本地目录闭包，`npm run check:live` 校验线上逐文件返回。
+
+如果旧边缘缓存仍显示旧页面，先用带当前部署的地址重新加载，再检查 `src/main.js`、`src/i18n.js`、`books/index.json` 和目标语言 JSON 的响应。线上资源返回 200 但页签标题未变时，确认已部署包含 `applyLanguage()` 中的 `document.title` 更新。
+
+## 路由与安全
+
+- `html_handling: auto-trailing-slash` 保证 `/stories/<id>/` 目录页落到对应 `index.html`。
+- `not_found_handling: none` 保持缺失资源为 404，避免把资源错误伪装成首页成功。
+- `app/_headers` 保留本地 CSP；模型纹理需要 `blob:` 和 `data:`，远程源仍被禁止。
+- `app/_redirects` 将 `/api/status` 指向本地状态 JSON。
+
+Cloudflare 文档：[workers.dev](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/)、[Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/)。
