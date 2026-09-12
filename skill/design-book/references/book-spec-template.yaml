@@ -1,0 +1,44 @@
+schemaVersion: dreambook/v1
+book:
+  id: example-book
+  workingTitle: ""
+  defaultLanguage: en
+  supportedTextLanguages: [en, zh, ja, fr, es]
+  voiceLanguages: [en, zh, ja]
+  ageRange: ""
+  readingLevel: ""
+  theme: ""
+  learningGoals: []
+  pageTarget: 10
+
+artDirection:
+  baseStyle: dreambook-paper-pop-up
+  mood: []
+  palette: []
+  illustration:
+    medium: gouache-picture-book
+    texture: tactile-paper
+    detail: medium
+    lighting: warm-soft
+  composition:
+    depthLayers: 3
+    whitespace: balanced
+  references: []
+
+characters: []
+story: {}
+pages: []
+quiz:
+  enabled: true
+  questions: []
+collectibles:
+  pins: []
+narration:
+  languages: [en, zh, ja]
+  narratorDirection: ""
+  perLanguage: {}
+soundDesign:
+  musicPrompt: {}
+  ambiencePrompt: {}
+acceptance:
+  requiredScenarios: []

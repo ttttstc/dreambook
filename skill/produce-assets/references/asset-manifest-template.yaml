@@ -1,0 +1,18 @@
+schemaVersion: dreambook-assets/v1
+bookId: example-book
+generatedAt: null
+providers:
+  image:
+    name: openai
+    model: runtime-gpt-image-2.5
+  tts:
+    preferred: local-cosyvoice3
+    fallback: openai
+  alignment:
+    preferred: local-whisper
+assets: []
+summary:
+  required: 0
+  ready: 0
+  failed: 0
+  skipped: 0
