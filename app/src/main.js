@@ -179,7 +179,7 @@ async function loadBook(id, progress = (p, copy) => ui.setLoading(p, copy)) {
   story.id = story.id || id;
   story.base = { title: story.title, blurb: story.blurb, subtitle: story.subtitle, logo: story.logo, cover: story.cover, pages: story.pages, end: story.end, magic: story.magic, quiz: story.quiz, vocab: story.vocab, folder: (story.narrator && story.narrator.bundled && story.narrator.bundled.folder) || "voice" };
   await applyLanguage(settings.language || "en", { announce: false });
-  document.title = `${story.title} · StoryComet`;
+  document.title = `${story.title} · ${t("brand")}`;
   let artList = [];
   try {
     const manifest = await (await fetch(assetUrl(`${BOOK_BASE}/art/manifest.json`))).json();
@@ -1530,7 +1530,7 @@ async function applyLanguage(code, { announce = true } = {}) {
   const have = !!(t && t.pages && t.pages.length === base.pages.length);
   story.lang = have ? code : "en";
   story.title = have && t.title ? t.title : base.title;
-  document.title = `${story.title} · StoryComet`;
+  document.title = `${story.title} · ${t("brand")}`;
   story.pages = base.pages.map((p, i) => (have ? { ...p, heading: t.pages[i].heading || p.heading, text: t.pages[i].text || p.text, hint: t.pages[i].hint ?? p.hint } : { ...p }));
   story.end = have && t.end ? { ...base.end, ...t.end } : { ...base.end };
   story.magic = have && t.magic ? { ...base.magic, ...t.magic } : base.magic;
@@ -1861,7 +1861,7 @@ function cancelPick() {
   narrator.stop();
   ui.hideBookCard();
   clearBookToys();
-  document.title = "StoryComet";
+  document.title = t("brand");
   sound.whoosh(false);
   if (id) shelf.flyHome(id, 0.9);
   showShelf();
