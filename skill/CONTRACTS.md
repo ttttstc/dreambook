@@ -70,6 +70,8 @@ Git 只保留产品事实、最终运行时产物和最小可追溯元数据：�
 
 `design-book` 的唯一权威输出。它描述“做什么”和“为什么”，不描述 Three.js 坐标、压缩参数、弹簧常数、最终文件路径等构建细节。
 
+页面设计源只保留故事节拍、关键视觉变化、角色状态、场景构图、素材需求和连续性意图。`book-spec.pages[*].text.en` 是默认语言的干净设计正文；本地化正文保存在 `lang/*.json`，运行时语义标记只由构建阶段写入 `story.json`/语言输出，不能回写设计源。任何 `target`、`action`、`trigger`、`durationMs` 或调度计划都只属于 `scenes.js`。
+
 最小结构：
 
 ```yaml
@@ -193,19 +195,7 @@ pages:
       colorPhase: string
       motionIntent: string
       primaryFocus: string|null
-      textBeatMap:
-        - cue: string
-          focus: word|object|camera|scene
-          visualChange: string
-          before: string
-          after: string
-      environmentEffects:
-        - cue: string
-          channel: lighting|shadow|tint|material|particle|atmosphere|depth|camera|path
-          before: string
-          peak: string
-          after: string
-          visualChange: string
+      changes: []
     continuity:
       startsFrom: string
       immediateGoal: string
@@ -213,32 +203,21 @@ pages:
       leadsTo: string
     text:
       en: string
-      zh: string
-      ja: string
-      fr: string
-      es: string
     scene:
       background: string
-      foregroundObjects: []
-      heroPresence: true
       depthIntent: string
       richnessPlan:
         backgroundDetail: string
         focalObject: string|null
         supportingObjects: []
         depthLayers: []
-      backgroundConstraints:
-        aspectRatio: 1.34
-        safeZones: []
-        bakedInteractiveObjects: []
+      backgroundConstraints: {aspectRatio: 1.34, safeZones: [], bakedInteractiveObjects: []}
       characterVisualFit: []
     heroIntent:
       idle: []
       storyBeats:
         - id: string
           visualChange: string
-      environmentResponses: []
-      interactions: []
     assetNeeds: []
 
 quiz:
@@ -408,7 +387,7 @@ relation:
 
 每页最终语音必须与去除语义标记后的目标语言正文一致；不得漏读、增读、错读提示词、控制前缀或其他语言内容。默认要求目标语言的清晰、标准发音，无明显方言化、含混、吞音或错误重音；除非用户另有指定，旁白声音保持轻柔、稳定、适合儿童听读。
 
-正文中的 `{可见词:objectId/action}` 是不可见的运行时控制数据，不是给读者看的文字。阅读卡、点击角色后的单词、朗读输入和词级高亮必须共用同一套标记解析结果；解析器必须全局处理一个空白词内的多个标记及其相邻标点（例如 `}。{`），不得只匹配每个空白词的第一个标记。生成后必须静态检查所有语言正文与结尾：标记完整、objectId/action 可解析，界面可见文本和 TTS 输入中不得残留 `{`、`}` 或控制 payload。
+正文中的 `{可见词:objectId/action}` 是不可见的运行时控制数据，不是给读者看的文字。`book-spec` 的设计正文保持干净，不写这些标记；构建阶段才把已注册的运行时映射编译进 `story.json` 和语言输出。阅读卡、点击角色后的单词、朗读输入和词级高亮必须共用同一套标记解析结果；解析器必须全局处理一个空白词内的多个标记及其相邻标点（例如 `}。{`），不得只匹配每个空白词的第一个标记。生成后必须静态检查所有语言正文与结尾：标记完整、objectId/action 可解析，界面可见文本和 TTS 输入中不得残留 `{`、`}` 或控制 payload。
 
 内容一致性可用 ASR 或规范化文本比对确认；规范化只能忽略标点、空白和明确允许的语言书写差异，不能忽略词语、词序或语义内容。标准发音和轻柔声音必须通过每种语言的人工听读抽检或等价的可靠声音质量检查确认。没有这类证据时，语音场景只能标记 `DEGRADED`，不能作为完整 PASS。
 
@@ -676,6 +655,8 @@ sleep / wake
 kick(x,y,z)
 ```
 
+共享 `paperHero` 必须由调用方提供 `assetId`（并可覆盖 `name`/`label`）；共享层不得把某一本书的主角 ID 或显示名写死。
+
 底层如何组合图片和 Three.js 动效属于构建实现，不写回 `book-spec`。
 
 ## 10. 验收合同
@@ -692,7 +673,7 @@ kick(x,y,z)
 - 主角视觉身份跨页面一致。
 - 主角每个剧情页必须有至少一个与文字或页面 beat 对应的可见动作，动作符合剧情、情绪和环境，不机械重复。
 - 选定艺术方向能解释故事主题和情绪；整书媒材、光影、纹理、色彩阶段和动效语言没有无原因漂移。
-- 配角只在参与当前剧情推进、被正文语义标记或被页面 `environmentResponses` 声明时要求动作；不要求所有配角每页都动。
+- 配角只在参与当前剧情推进、被正文语义标记或被页面视觉变化意图声明时要求动作；不要求所有配角每页都动。
 - 已声明的语义动作必须造成可观察的视觉变化；只有音效或无关的统一 bounce 不能作为剧情动作 PASS。
 - 主角存在基础生命感，且不过度堆效果。
 - 每页 `heroIntent.storyBeats` 都必须在运行时有对应的可见动作；触发点、动作函数、精确 `objectId` 和 `durationMs` 只写在 `scenes.js`，不在设计事实源重复维护。真实旁白结束必须使用 Narrator 事件，不能用固定时长冒充音频事件。
@@ -712,6 +693,8 @@ kick(x,y,z)
 
 ## 11. 高还原生成与证据边界
 
+各阶段按 [检视执行指南](verify-book/references/inspection-playbook.md) 将本节约束落实为参考选择、代表页、复测操作和证据记录；指南不另设质量阈值。
+
 要求前三本质量时读取 [设计基因](design-book/references/reference-design-genes.md)，用原图、场景动作和实测音频建立本书的参考约束；既有用户约束优先。共性、个书差异和本书特殊要求分开记录。
 
 - 进度书签是 `app/public/bookmarks/<book-id>.png` 的细长主题布带；收藏 Pin 是 `pins/*` 的珐琅徽章。两类资产分别生产与验收，不共用一种视觉规格。
@@ -723,7 +706,7 @@ kick(x,y,z)
 - ASR 差异逐条保留原转写与复核依据，禁止为了 PASS 调低阈值、扩大规范化或添加静音掩盖快读。听读缺失为 NOT VERIFIED；标准发音、轻柔声音无法由相似度证明。
 - 自动脚本只签发静态范围的 PASS；整书 READY 需要当前修订下故事、原图/实际视口、动作前后态、各语言听读、点击词、Quiz、书签与 Pin 的真实证据。不存在通过平均分抵消关键失败的规则。
 - 发布前必须按 production brief 的有效 `maxRuntimeBytes` 计算去重后的实际运行时依赖闭包；未覆盖时默认小于等于 `10,000,000` bytes。闭包至少包含全部支持语言的正文/语音/Quiz、书籍专属 `app/public` 资源、页面运行时和已登记输出，不能只加总一个语言或只读取 manifest 汇总。`source/` 下的母版、原始生成物和验证证据不属于运行时闭包；它们按版本化与归档边界留在工作区或外部 Artifact，并在报告中明确列为排除项。
-- 每页的 `textBeatMap` 只记录正文节拍、聚焦方式、可观察变化和前后状态；运行时用同一页的代码把这些设计意图接到动作与对象。朗读、点击和自读复用同一运行时映射，单纯给词加亮、播放音效或统一 bounce 不算文字—动效联动。
+- 每页的 `visual.changes` 只记录关键正文节拍、聚焦方式和可观察变化；运行时用同一页的代码把这些设计意图接到动作与对象。朗读、点击和自读复用同一运行时映射，单纯给词加亮、播放音效或统一 bounce 不算文字—动效联动。旧书可继续用 `textBeatMap`/`environmentEffects` 作为兼容输入，但新 `book-spec` 不再重复维护它们。
 - 每页必须有一个主焦点和有限的次焦点。聚焦顺序跟随文字叙事，镜头、文字高亮和对象状态不能互相争夺；聚焦结束后要留下可观察结果。没有焦点计划的页面不得进入正式素材生产。
 - “场景生动”按剧情角色覆盖验收：背景空间 + 主角 + 当前剧情对象 + 至少一个有意义的支撑/深度层；关键页另需一个可触发的环境或配角响应。没有这些角色的页面必须在 design 中解释原因，不能用粒子数量替代。
 - 搜索/选择类故事要在 `story.arc` 或页面 beat 中安排不同类型的推进（线索、尝试、阻碍或误导、帮助者、揭示/选择、结果）；连续两页不能只是换背景重复“看/听/等待”。每个新增信息必须改变目标、位置、关系或下一页问题。

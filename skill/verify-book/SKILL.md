@@ -6,6 +6,8 @@ description: |
 
 # verify-book
 
+制书前按 [检视执行指南](../verify-book/references/inspection-playbook.md) 第 1–2 节确定参考与阶段出口；本阶段自检使用第 3–4 节的对应案例及证据规则。维护本 Skill 时执行第 5 节反例演练。
+
 开始前读取 `../CONTRACTS.md`。
 
 先读取 `.dreambook/production-brief.yaml`，确认本轮 `acceptanceScope`、有效 `maxRuntimeBytes`、语言和 hard requirements。状态等级、候选/运行时哈希仲裁、素材类别、真实渲染/听读证据和 READY 门禁统一按共享合同第 0 节执行；本文件只定义验收范围与 finding 输出。
@@ -135,8 +137,8 @@ D：语音 + 本地化 + Quiz + Pin
 - 场景对象满足设计意图。
 - 关键剧情对象确实可见或可触发。
 - 每页 `continuity.observableChange` 在画面或交互中真实发生，且 `leadsTo` 能解释下一页；没有“说选中了但看不出候选/依据”的跳步。
-- 每页有 `visual.primaryFocus` 和完整 `textBeatMap`；正文主要节拍按顺序驱动文字高亮、镜头/对象聚焦和可观察后态。文字与画面不匹配、只高亮无变化、先动后说或焦点争抢均为 blocker。
-- 每个关键节拍还检查 `environmentEffects`：光照、阴影/遮挡、材质、色调、粒子、空气、深度、镜头或路径至少有与剧情匹配的可见效果；必须观察 before/peak/after，不能把统一发光当作环境叙事。
+- 每页有 `visual.primaryFocus` 和至少一条 `visual.changes`；正文主要节拍按顺序驱动文字高亮、镜头/对象聚焦和可观察后态。文字与画面不匹配、只高亮无变化、先动后说或焦点争抢均为 blocker；旧书可兼容 `textBeatMap`。
+- `visual.changes` 描述关键环境/剧情后态，实际对象、动作、触发和时序只从 `scenes.js` 验证；旧书的 `environmentEffects` 继续按自身 `before/peak/after` 规则检查。
 - 每页 `scene.richnessPlan` 闭合：背景、主焦点、主角、剧情支撑对象/配角和深度层有实际素材或已批准的程序化实现；关键页面不能由空背景、单一主角和无语义粒子组成。
 - 每个出场角色的实际姿态、表情、道具与 `characterVisualFit` 和 `plotUse` 一致。
 - 主角每个剧情页至少有一个与文字或 beat 对应的可见动作；配角只在承担当前剧情职责时要求少量动作。
@@ -179,7 +181,7 @@ D：语音 + 本地化 + Quiz + Pin
 - 点击/朗读触发时调用正确对象。
 - 目标使用同一精确 `objectId`，不可通过未声明别名、空对象或原点回退蒙混通过。
 - 已声明的动作必须有可观察的视觉变化；纯音效或与剧情无关的统一 bounce 不能作为 PASS。
-- `textBeatMap` 每条映射的 cue、focus、visualChange、before/after 都能在当前页面找到对应的运行时聚焦与动作结果；对象 target、action 和执行点只从 `scenes.js` 验证，不在 YAML 重复维护；找不到或只记录在 YAML 没有执行，按 blocker 路由回 build。
+- `visual.changes` 每条意图都能在当前页面找到对应的运行时聚焦与动作结果；对象 target、action 和执行点只从 `scenes.js` 验证，不在 YAML 重复维护；找不到或只记录在 YAML 没有执行，按 blocker 路由回 build。旧书的 `textBeatMap` 作为兼容格式检查。
 - 动作不会使场景进入不可恢复坏状态。
 - `lookAt/watch/hold` 不会把角色移动到目标上造成重叠；关系线、路径和光束能随注册对象移动并落到可见锚点。
 
@@ -275,47 +277,47 @@ en / zh / ja
 ```yaml
 scenarios:
   - id: full-reading-flow
-    result: PASS|FAIL
+    result: PASS|FAIL|NOT VERIFIED|DEGRADED
   - id: art-direction-story-fit
-    result: PASS|FAIL
+    result: PASS|FAIL|NOT VERIFIED|DEGRADED
   - id: art-direction-consistency
-    result: PASS|FAIL
+    result: PASS|FAIL|NOT VERIFIED|DEGRADED
   - id: page-scene-integrity
-    result: PASS|FAIL
+    result: PASS|FAIL|NOT VERIFIED|DEGRADED
   - id: hero-aliveness
-    result: PASS|FAIL
+    result: PASS|FAIL|NOT VERIFIED|DEGRADED
   - id: semantic-actions
-    result: PASS|FAIL
+    result: PASS|FAIL|NOT VERIFIED|DEGRADED
   - id: asset-completeness
-    result: PASS|FAIL
+    result: PASS|FAIL|NOT VERIFIED|DEGRADED
   - id: voice-en-zh-ja
-    result: PASS|FAIL
+    result: PASS|FAIL|NOT VERIFIED|DEGRADED
   - id: localization-nonvoice-fr-es
-    result: PASS|FAIL
+    result: PASS|FAIL|NOT VERIFIED|DEGRADED
   - id: quiz-flow
-    result: PASS|FAIL
+    result: PASS|FAIL|NOT VERIFIED|DEGRADED
   - id: pin-flow
-    result: PASS|FAIL
+    result: PASS|FAIL|NOT VERIFIED|DEGRADED
   - id: story-continuity
-    result: PASS|FAIL
+    result: PASS|FAIL|NOT VERIFIED|DEGRADED
   - id: text-focus-motion-coherence
-    result: PASS|FAIL
+    result: PASS|FAIL|NOT VERIFIED|DEGRADED
   - id: story-beat-quality
-    result: PASS|FAIL
+    result: PASS|FAIL|NOT VERIFIED|DEGRADED
   - id: scene-richness-and-asset-coverage
-    result: PASS|FAIL
+    result: PASS|FAIL|NOT VERIFIED|DEGRADED
   - id: asset-style-and-plot-fit
-    result: PASS|FAIL
+    result: PASS|FAIL|NOT VERIFIED|DEGRADED
   - id: book-shell-and-wall
-    result: PASS|FAIL
+    result: PASS|FAIL|NOT VERIFIED|DEGRADED
   - id: voice-language-pace-and-leakage
-    result: PASS|FAIL|DEGRADED
+    result: PASS|FAIL|NOT VERIFIED|DEGRADED
   - id: voice-text-pronunciation-and-softness
-    result: PASS|FAIL|DEGRADED
+    result: PASS|FAIL|NOT VERIFIED|DEGRADED
   - id: core-word-cards
-    result: PASS|FAIL
+    result: PASS|FAIL|NOT VERIFIED|DEGRADED
   - id: generation-self-check-and-repair
-    result: PASS|FAIL
+    result: PASS|FAIL|NOT VERIFIED|DEGRADED
 ```
 
 ## Finding 格式

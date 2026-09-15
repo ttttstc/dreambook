@@ -6,6 +6,8 @@ description: |
 
 # design-book
 
+制书前按 [检视执行指南](../verify-book/references/inspection-playbook.md) 第 1–2 节确定参考与阶段出口；本阶段自检使用第 3–4 节的对应案例及证据规则。维护本 Skill 时执行第 5 节反例演练。
+
 开始前读取 `../CONTRACTS.md`。
 
 先读取/建立 `.dreambook/production-brief.yaml`：把用户硬要求、可调整偏好、实际参考文件及用途、语言、有效 `maxRuntimeBytes` 和 `acceptanceScope` 固定下来。默认值与生命周期/候选 handoff 规则统一按共享合同第 0 节执行，本文件不另设预算或状态枚举。
@@ -218,7 +220,7 @@ C：学习目标落点 + Quiz + Pin
 - 互动是否需要新增素材。
 - Quiz/Pin 是否复用已有视觉。
 
-英文正文冻结后，`zh/ja/fr/es` 可按语言并行本地化；每个语言子 Agent 必须基于同一冻结正文和语义映射，最终仍由父 Agent 统一写回 `book-spec`。
+英文正文冻结后，`zh/ja/fr/es` 可按语言并行本地化；每个语言子 Agent 必须基于同一冻结正文和语义映射，最终写入对应的 `lang/*.json` 运行时语言源。`book-spec` 只保留默认语言的干净设计正文，不写语义 marker；marker 由 build 阶段根据 `scenes.js` 的注册结果编译。
 
 不要在故事大纲尚未稳定时按页并行自由创作，否则会加剧角色弧线、伏笔和节奏漂移。
 
@@ -228,16 +230,15 @@ C：学习目标落点 + Quiz + Pin
 
 1. `beat`：这一页推动什么故事。
 2. `emotion`：主角当前情绪。
-3. `text`：页面正文。
+3. `text.en`：默认语言的干净页面正文；多语言运行时文本留在 `lang/*.json`。
 4. `scene`：背景、纸片前景、主角、深度关系。
 5. `heroIntent`：生命层、剧情意图和反馈意图。
-6. 运行时 `scenes.js`：把正文标记和设计意图绑定到对象与动作，不在 book-spec 重复维护。
+6. 运行时 `scenes.js`：把运行时正文标记和设计意图绑定到对象与动作，不在 book-spec 重复维护。
 7. `assetNeeds`：真正需要生产的素材。
 8. `continuity`：上一页结果、本页目标、可观察变化、下一页动机。
 9. `scene.characterVisualFit`：每个出场角色采用哪一组形象、姿态和道具。
-10. `visual.textBeatMap`：正文主要节拍如何驱动文字高亮、镜头焦点和前后可观察状态；对象与动作绑定留在运行时。
-11. `visual.environmentEffects`：光照、阴影、色调、材质、粒子、空气、景深、镜头或路径如何响应剧情节拍。
-12. `scene.richnessPlan`：本页的背景细节、主焦点、支撑对象和深度层如何共同承载剧情。
+10. `visual.changes`：关键正文节拍和可观察的视觉变化；对象与动作绑定留在运行时。
+11. `scene.richnessPlan`：本页的背景细节、主焦点、支撑对象和深度层如何共同承载剧情。
 
 最后一页必须设计有意义的、符合当前语言的收束标题或句子，不能只写单独的“完”；结尾同样要经过语义标记清理、旁白和浏览器可见文本检查。
 
@@ -252,19 +253,9 @@ C：学习目标落点 + Quiz + Pin
     colorPhase: uncertainty-to-courage
     motionIntent: wind-led paper sway, then one clear forward move
     primaryFocus: kite
-    textBeatMap:
-      - cue: "风筝"
-        focus: object-and-camera
-        visualChange: "风筝从手边拉到右上方，主角转身追看"
-        before: "风筝还在主角手里"
-        after: "风筝飞向草地，下一页需要追踪落点"
-    environmentEffects:
-      - cue: "风吹起来"
-        channel: atmosphere
-        before: "草叶静止，天空明亮"
-        peak: "草叶同向倾斜，纸屑掠过前景，风筝线拉紧"
-        after: "风势减弱，但风筝的新位置留下线索"
-        visualChange: "环境风向从静止过渡到右上方"
+    changes:
+      - "风筝从手边拉到右上方，主角转身追看"
+      - "草叶同向倾斜，风势减弱后留下新的落点线索"
   continuity:
     startsFrom: 风筝刚刚被风吹走
     immediateGoal: 找到风筝下一次落点
@@ -272,29 +263,17 @@ C：学习目标落点 + Quiz + Pin
     leadsTo: 草地倾斜方向提供下一条线索
   text:
     en: "..."
-    zh: "..."
-    ja: "..."
-    fr: "..."
-    es: "..."
   scene:
     background: meadow-sky
-    foregroundObjects: [grass, fence, kite]
-    heroPresence: true
     depthIntent: "hero front; grass mid; sky back"
     richnessPlan:
       backgroundDetail: "草地、远山、风向留下大面积可活动天空"
       focalObject: kite
       supportingObjects: [grass, fence]
       depthLayers: [background, grass-mid, hero-front, kite-far]
-    backgroundConstraints:
-      aspectRatio: 1.34
-      safeZones: [hero-left, text-right]
-      bakedInteractiveObjects: []
+    backgroundConstraints: {aspectRatio: 1.34, safeZones: [hero-left, text-right], bakedInteractiveObjects: []}
     characterVisualFit:
-      - characterId: hero
-        visualGroup: base-running
-        pose: leaning-forward
-        props: []
+      - {characterId: hero, visualGroup: base-running, pose: leaning-forward, props: []}
   heroIntent:
     idle: [soft-breath, blink, tail-sway]
     storyBeats:
@@ -304,12 +283,6 @@ C：学习目标落点 + Quiz + Pin
         visualChange: "主角身体前倾，准备追上风筝"
       - id: small-step
         visualChange: "主角从原地迈向草地"
-    environmentResponses:
-      - wind:body-lean
-      - wind:tail-follow
-    interactions:
-      - tap:small-hop
-      - tap:look-at-kite
   assetNeeds:
     - meadow-sky
     - grass
@@ -469,7 +442,7 @@ acceptance:
 
 `explore` 模式完成后，自检每套候选是否有故事依据、至少三项真实视觉差异、概念板生产请求和明确风险；不通过就只修候选，不进入选择阶段。
 
-`lock` 模式完成后，自检唯一艺术方向是否完整、每页是否有 `visual.colorPhase`、`visual.motionIntent`、`primaryFocus`、`textBeatMap` 和 `environmentEffects`、场景 `richnessPlan`、旁白正文/发音/轻柔要求是否明确、角色/场景/互动/资产需求是否闭合。发现问题时进入 `repair`，修复后重新自检；未通过不得声明 `book-spec` 已冻结。
+`lock` 模式完成后，自检唯一艺术方向是否完整、每页是否有 `visual.colorPhase`、`visual.motionIntent`、`primaryFocus`、`changes`、场景 `richnessPlan`、旁白正文/发音/轻柔要求是否明确、角色/场景/互动/资产需求是否闭合。发现问题时进入 `repair`，修复后重新自检；未通过不得声明 `book-spec` 已冻结。
 
 ## 输出
 

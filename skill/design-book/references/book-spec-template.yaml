@@ -107,18 +107,14 @@ story:
     beats: []
     turningPoints: []
 pages: []
-# Each page should include:
-#   visual:
-#     colorPhase: ""
-#     motionIntent: ""
-#     primaryFocus: null
-#     textBeatMap: [{cue: "", focus: object, visualChange: "", before: "", after: ""}]
-#     environmentEffects: [{cue: "", channel: lighting, before: "", peak: "", after: "", visualChange: ""}]
+# Each page should include clean design intent only:
+#   visual: colorPhase / motionIntent / primaryFocus / changes
+#   text.en: canonical default-language prose; localized runtime text lives in lang/*.json
 #   continuity: startsFrom / immediateGoal / observableChange / leadsTo
-#   scene.identityAnchors: stable IDs for repeated houses, celestial objects and props
-#   scene.proceduralObjects: only approved Three.js layers with visible purpose and target anchors
-#   scene.layoutAnchors: safe relative positions and non-overlap constraints
+#   scene: background / depthIntent / layout constraints / characterVisualFit
 #   scene.richnessPlan: backgroundDetail / focalObject / supportingObjects / depthLayers
+#   heroIntent: idle / storyBeats with visualChange only
+# Runtime object IDs, semantic markers, actions, triggers and timings belong in scenes.js.
 quiz:
   enabled: true
 # Each question must keep q/options/answer/right/wrong as renderable values.

@@ -563,7 +563,7 @@ def audit(args: argparse.Namespace) -> dict[str, Any]:
     if len(beats) < 5 or len(turning_points) < 2:
         add_finding(findings, 'design', 'story.beatPlan', 'blocker',
                     '故事缺少足够的节拍与转折证据，无法证明内容有线索、行动、阻碍和结果变化',
-                    '补充至少五个可复述 beat 和两个 turningPoints，并让页面 continuity/textBeatMap 逐项承接',
+                    '补充至少五个可复述 beat 和两个 turningPoints，并让页面 continuity/visual.changes 逐项承接',
                     ['story-beat-quality', 'story-continuity'])
     scene_asset_ids = referenced_scene_asset_ids(scenes_source)
     declared_scene_ids = {str(asset_id) for asset_id in raster_scene_assets}
@@ -601,10 +601,18 @@ def audit(args: argparse.Namespace) -> dict[str, Any]:
         scene = page.get("scene") or {}
         visual = page.get('visual') or {}
         text_map = visual.get('textBeatMap') or []
-        if not visual.get('primaryFocus') or not text_map:
+        effects = visual.get('environmentEffects') or []
+        changes = visual.get('changes') or []
+        if not changes:
+            changes = [
+                item.get('visualChange')
+                for item in [*text_map, *effects]
+                if isinstance(item, dict) and item.get('visualChange')
+            ]
+        if not visual.get('primaryFocus') or not changes:
             add_finding(findings, 'design', f'pages[{number}].visual', 'blocker',
-                        '页面没有主焦点或文字—焦点—动效映射',
-                        '补充 primaryFocus 和每个主要叙事节拍的 textBeatMap，写明 cue、focus、before、after 和 visualChange',
+                        '页面没有主焦点或关键视觉变化意图',
+                        '补充 primaryFocus 和至少一条可观察的 visual.changes；旧书可继续使用 textBeatMap/environmentEffects',
                         ['text-focus-motion-coherence'])
         for map_index, beat in enumerate(text_map, start=1):
             if not isinstance(beat, dict) or not all(beat.get(key) for key in ('cue', 'focus', 'visualChange', 'before', 'after')):
@@ -612,11 +620,6 @@ def audit(args: argparse.Namespace) -> dict[str, Any]:
                             '文字节拍映射缺少 cue/focus/visualChange/before/after',
                             '补齐文字读到时的焦点、动作和前后状态', ['text-focus-motion-coherence'])
                 continue
-        effects = visual.get('environmentEffects') or []
-        if not effects:
-            add_finding(findings, 'design', f'pages[{number}].visual.environmentEffects', 'blocker',
-                        '页面没有光照/阴影/材质/环境/深度/镜头等环境效果计划',
-                        '至少声明一个服务当前 beat 的环境效果，并记录 before/peak/after/visualChange', ['text-focus-motion-coherence', 'scene-richness-and-asset-coverage'])
         allowed_channels = {'lighting', 'shadow', 'tint', 'material', 'particle', 'atmosphere', 'depth', 'camera', 'path'}
         for effect_index, effect in enumerate(effects, start=1):
             if not isinstance(effect, dict) or not all(effect.get(key) for key in ('cue', 'channel', 'before', 'peak', 'after', 'visualChange')):

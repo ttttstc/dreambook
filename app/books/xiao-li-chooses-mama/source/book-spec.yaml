@@ -264,6 +264,7 @@ story:
       - 第三座小屋用名字回应、狐狸尾巴和黄色小毯子形成可验证证据
 
 pages:
+# Page text is canonical design prose; localized runtime text and semantic markers live in lang/*.json.
   - number: 1
     sceneId: sky-nursery
     beat: 小栗知道今天要去地上选择妈妈，并拿起写着自己名字的星星牌。
@@ -272,49 +273,27 @@ pages:
       colorPhase: midnight-to-amber
       motionIntent: star house glows, Xiaoli crosses the cloud platform, then lifts the name star
       primaryFocus: star-house
-      textBeatMap:
-        - cue: "星星牌"
-          focus: object-and-camera
-          visualChange: 星星牌抬起并点亮小栗周围的暖光
-          before: 星星牌垂在身侧，星星小屋的窗光安静地亮着
-          after: 星星牌成为出发信号，小栗站到云台中央准备出发
-      environmentEffects:
-        - cue: "准备好去找了"
-          channel: lighting
-          before: 星星小屋窗光安静，云台仍在深蓝夜色里
-          peak: 星星小屋的暖窗光扩散到小栗和云台边缘
-          after: 暖光稳定在小栗身后，画面保留远处三座小屋的预示
-          visualChange: 星星小屋成为出发的空间锚点，暖光把视线带向云台
+      changes:
+        - 星星牌从身侧抬起并点亮小栗周围的暖光
+        - 暖光把视线从星星小屋带到云台，三座远处小屋仍作为预示
     continuity:
       startsFrom: 故事开始，小栗还在天上的星星小屋旁
       immediateGoal: 明白今天的任务并准备出发
       observableChange: 小栗从小屋门边走到云台中央，举起写着“小栗”的星星牌
       leadsTo: 月弯需要向小栗说明怎样找到合适的家
     text:
-      en: '{Xiaoli:xiaoli/look} lived in a little {star house:star-house/glow} above the clouds. Today he would go down and choose his mama. He picked up his {name star:badge/hold}. “I am ready to look.”'
-      zh: '{小栗:xiaoli/look} 住在云朵上面的 {星星小屋:star-house/glow} 里。今天，他要到地上选择自己的 妈妈。他拿起写着自己名字的 {星星牌:badge/hold}。“我准备好去找了。”'
-      ja: '{小栗:xiaoli/look}は くもの うえの {ほしの いえ:star-house/glow}に すんでいました。きょうは ちじょうの おかあさんを えらぶ ひです。なまえの {ほしの ふだ:badge/hold}を もちました。「さがす じゅんびは できたよ」'
-      fr: '{Xiaoli:xiaoli/look} vivait dans une petite {maison-étoile:star-house/glow} au-dessus des nuages. Aujourd’hui, il allait choisir sa maman sur la Terre. Il prit son {étoile-nom:badge/hold}. « Je suis prêt à chercher. »'
-      es: '{Xiaoli:xiaoli/look} vivía en una pequeña {casa estrella:star-house/glow} sobre las nubes. Hoy bajaría a elegir a su mamá en la Tierra. Tomó su {estrella con su nombre:badge/hold}. « Estoy listo para buscar. »'
+      en: 'Xiaoli lived in a little star house above the clouds. Today he would go down and choose his mama. He picked up his name star. “I am ready to look.”'
     scene:
       background: sky-nursery
-      foregroundObjects: [cloud-platform, star-house, name-star]
-      heroPresence: true
-      depthIntent: hero-front-left; name star-front; sky-back
+      depthIntent: hero-front-left; name-star-front; sky-back
       richnessPlan:
         backgroundDetail: 深蓝纸纹天空、厚薄相间的云海和远处三盏小屋窗灯
         focalObject: cloud-platform
         supportingObjects: [star-house, name-star]
         depthLayers: [sky-back, cloud-platform-mid, star-house-mid, hero-front, badge-front]
-      backgroundConstraints:
-        aspectRatio: 1.34
-        safeZones: [hero-left, text-right, platform-center]
-        bakedInteractiveObjects: []
+      backgroundConstraints: {aspectRatio: 1.34, safeZones: [hero-left, text-right, platform-center], bakedInteractiveObjects: []}
       characterVisualFit:
-        - characterId: xiaoli
-          visualGroup: sky-ready
-          pose: standing-on-cloud-platform
-          props: [blue-satchel, name-star]
+        - {characterId: xiaoli, visualGroup: sky-ready, pose: standing-on-cloud-platform, props: [blue-satchel, name-star]}
     heroIntent:
       idle: [soft-breath, blink, ear-lift]
       storyBeats:
@@ -324,10 +303,7 @@ pages:
           visualChange: 小栗从小屋门边走到宽阔的云台中央，准备出发
         - id: lift-name-star
           visualChange: 小栗把写着自己名字的星星牌举到胸前，星星牌闪亮
-    environmentResponses: [star-house:warm-window-glow, name-star:soft-glow, cloud-platform:soft-bob]
-    interactions: [tap:name-star-hold, tap:cloud-platform-bounce, tap:star-house-glow]
     assetNeeds: [sky-nursery, xiaoli, cloud-platform, star-house, name-star]
-
   - number: 2
     sceneId: window-map
     beat: 月弯说明寻找规则：给三座地上的小屋送出名字，能回应名字的小屋才是候选家。
@@ -336,53 +312,28 @@ pages:
       colorPhase: amber-reveal
       motionIntent: gate opens, three homes reveal, window lights blink in sequence
       primaryFocus: candidate-windows
-      textBeatMap:
-        - cue: "三座小屋"
-          focus: scene-and-camera
-          visualChange: 三座小屋按左中右依次亮起并形成可比较的候选组
-          before: 云门下方被云雾遮住，只能看见暗色地面
-          after: 三座小屋清楚可数，选择规则有视觉对象承载
-      environmentEffects:
-        - cue: "窗灯一闪一闪"
-          channel: lighting
-          before: 三座小屋亮度相同且低
-          peak: 三盏窗灯依次闪烁，云门边缘投下暖色光
-          after: 三座小屋保持不同的微光，等待逐个验证
-          visualChange: 窗灯闪烁把视线从规则说明引向候选集合
+      changes:
+        - 云门打开，三座小屋按左中右依次亮起并形成可比较的候选组
+        - 窗灯闪烁把规则说明落到三个可见对象上
     continuity:
       startsFrom: 小栗已经准备好，但还不知道如何判断哪座小屋属于他的家
       immediateGoal: 听懂选择妈妈的简单规则
       observableChange: 月弯打开云门，三座不同的地上小屋出现在云门下方
       leadsTo: 小栗需要乘云船靠近每一座小屋逐个问候
     text:
-      en: '{Moonwan:moonwan/explain} opened the {cloud gate:gate/open}. Three little {homes:windows/reveal} glowed below. “Send your name to the window of each home,” said Moonwan. “The home whose window answers ‘Xiaoli’ can be yours.”'
-      zh: '{月弯:moonwan/explain} 打开了 {云门:gate/open}。云门下面，三座 {小屋:windows/reveal} 的窗灯一闪一闪。月弯说：“把你的名字送到每座小屋的窗前。会回应‘小栗’的那一座，才可能成为你的家。”'
-      ja: '{月弯:moonwan/explain}が {くもん:gate/open}を あけました。したに みっつの {おうち:windows/reveal}が ぴかぴか しています。「それぞれの おうちの まどに なまえを おくろう」と 月弯。「小栗に こたえる おうちが、きみの おうちに なれるよ」'
-      fr: '{Moonwan:moonwan/explain} ouvrit la {porte de nuage:gate/open}. Trois petites {maisons:windows/reveal} brillaient en bas. « Envoie ton nom à la fenêtre de chaque maison, dit Moonwan. Celle qui répond “Xiaoli” pourra être la tienne. »'
-      es: '{Moonwan:moonwan/explain} abrió la {puerta de nubes:gate/open}. Abajo brillaban tres {casitas:windows/reveal}. « Envía tu nombre a la ventana de cada casa —dijo Moonwan—. La casa cuya ventana responda “Xiaoli” puede ser la tuya. »'
+      en: 'Moonwan opened the cloud gate. Three little homes glowed below. “Send your name to the window of each home,” said Moonwan. “The home whose window answers ‘Xiaoli’ can be yours.”'
     scene:
       background: window-map
-      foregroundObjects: [cloud-gate, candidate-window-a, candidate-window-b, candidate-window-c]
-      heroPresence: true
       depthIntent: hero-left; three-homes-mid; earth-back
       richnessPlan:
         backgroundDetail: 云门下的地面、三座有差异的房屋和远处地平线
         focalObject: candidate-windows
         supportingObjects: [cloud-gate, moonwan, badge]
         depthLayers: [earth-back, homes-mid, gate-front, moonwan-front]
-      backgroundConstraints:
-        aspectRatio: 1.34
-        safeZones: [hero-left, homes-center-right, text-top]
-        bakedInteractiveObjects: []
+      backgroundConstraints: {aspectRatio: 1.34, safeZones: [hero-left, homes-center-right, text-top], bakedInteractiveObjects: []}
       characterVisualFit:
-        - characterId: xiaoli
-          visualGroup: sky-ready
-          pose: leaning-through-gate
-          props: [name-star]
-        - characterId: moonwan
-          visualGroup: guide
-          pose: pointing-to-three-homes
-          props: [cloud-gate]
+        - {characterId: xiaoli, visualGroup: sky-ready, pose: leaning-through-gate, props: [name-star]}
+        - {characterId: moonwan, visualGroup: guide, pose: pointing-to-three-homes, props: [cloud-gate]}
     heroIntent:
       idle: [soft-breath, blink, look-between-targets]
       storyBeats:
@@ -390,10 +341,7 @@ pages:
           visualChange: 小栗转身看向云门下方出现的三座地上小屋
         - id: ask-name-rule
           visualChange: 小栗举起名字牌，三座小屋的窗灯同时回应并轻轻闪烁
-    environmentResponses: [cloud-gate:hinge-open, candidate-windows:gentle-blink]
-    interactions: [tap:cloud-gate-open, tap:candidate-windows-reveal]
     assetNeeds: [window-map, xiaoli, moonwan, cloud-gate, candidate-window-a, candidate-window-b, candidate-window-c]
-
   - number: 3
     sceneId: cloud-boat
     beat: 团团做好云船，小栗主动上船，开始靠近第一座小屋。
@@ -402,53 +350,28 @@ pages:
       colorPhase: amber-to-lavender
       motionIntent: cloud boat puffs into form, then travels toward first home
       primaryFocus: boat
-      textBeatMap:
-        - cue: "云船"
-          focus: object-and-camera
-          visualChange: 云船由三团云气聚拢成形，小栗跳上去并向第一座小屋移动
-          before: 云朵散开，无法承载小栗
-          after: 云船形成航线，第一座小屋变成下一页焦点
-      environmentEffects:
-        - cue: "飘向第一座小屋"
-          channel: atmosphere
-          before: 云层静止，星星牌微光
-          peak: 云船留下短暂云尾，远处第一座小屋亮度增强
-          after: 云尾消散，船停在第一座小屋前
-          visualChange: 运动方向和远近变化明确地把空间连接起来
+      changes:
+        - 三团云气聚成可承载小栗的云船
+        - 云船向第一座小屋漂近并留下清晰的空间方向
     continuity:
       startsFrom: 小栗已经知道要逐座小屋送出自己的名字
       immediateGoal: 到达第一座小屋并开始问候
       observableChange: 团团把云吹成船，小栗从门边跳到船上，船驶向第一座小屋
       leadsTo: 第一座小屋会给出第一个可判断的回应
     text:
-      en: '{Tuantuan:tuantuan/build} puffed a little {cloud boat:boat/float}. Xiaoli climbed in and held up his name star. The boat drifted toward the first {home:candidate-window-a/listen}. “Hello. I am Xiaoli.”'
-      zh: '{团团:tuantuan/build} 把云朵吹成一只 {云船:boat/float}。小栗跳上船，举起星星牌。云船向第一座 {小屋:candidate-window-a/listen} 飘去。“你好，我是小栗。”'
-      ja: '{团团:tuantuan/build}が くもを {くもの ふね:boat/float}に ふくらませました。小栗は のりこみ、なまえの ほしを かかげます。ふねは ひとつめの {おうち:candidate-window-a/listen}へ。「こんにちは。ぼくは 小栗だよ」'
-      fr: '{Tuantuan:tuantuan/build} souffla un petit {bateau de nuage:boat/float}. Xiaoli monta à bord et leva son étoile-nom. Le bateau glissa vers la première {maison:candidate-window-a/listen}. « Bonjour. Je m’appelle Xiaoli. »'
-      es: '{Tuantuan:tuantuan/build} infló una pequeña {barca de nube:boat/float}. Xiaoli subió y levantó su estrella con su nombre. La barca flotó hacia la primera {casita:candidate-window-a/listen}. « Hola. Me llamo Xiaoli. »'
+      en: 'Tuantuan puffed a little cloud boat. Xiaoli climbed in and held up his name star. The boat drifted toward the first home. “Hello. I am Xiaoli.”'
     scene:
       background: cloud-boat
-      foregroundObjects: [cloud-boat, name-star, candidate-window-a]
-      heroPresence: true
       depthIntent: boat-front; hero-on-boat; first-home-back
       richnessPlan:
         backgroundDetail: 分层云海、远处地面和第一座小屋的暖窗
         focalObject: boat
         supportingObjects: [tuantuan, badge, candidate-window-a]
         depthLayers: [sky-back, home-far, boat-mid, hero-front]
-      backgroundConstraints:
-        aspectRatio: 1.34
-        safeZones: [hero-center, boat-bottom, home-right]
-        bakedInteractiveObjects: []
+      backgroundConstraints: {aspectRatio: 1.34, safeZones: [hero-center, boat-bottom, home-right], bakedInteractiveObjects: []}
       characterVisualFit:
-        - characterId: xiaoli
-          visualGroup: sky-ready
-          pose: stepping-onto-boat
-          props: [name-star]
-        - characterId: tuantuan
-          visualGroup: cloud-boat
-          pose: puffing-boat
-          props: [cloud-boat, tiny-bell]
+        - {characterId: xiaoli, visualGroup: sky-ready, pose: stepping-onto-boat, props: [name-star]}
+        - {characterId: tuantuan, visualGroup: cloud-boat, pose: puffing-boat, props: [cloud-boat, tiny-bell]}
     heroIntent:
       idle: [soft-breath, satchel-sway, tail-sway]
       storyBeats:
@@ -456,10 +379,7 @@ pages:
           visualChange: 小栗跳上团团吹出的云船，云船向上轻轻弹起
         - id: drift-to-first-window
           visualChange: 小栗乘云船向第一座小屋漂近
-    environmentResponses: [cloud-boat:soft-bob, name-star:small-glow]
-    interactions: [tap:cloud-boat-float, tap:name-star-hold]
     assetNeeds: [cloud-boat, xiaoli, tuantuan, name-star, candidate-window-a]
-
   - number: 4
     sceneId: first-window
     beat: 第一座小屋回应了餐具声，却没有回应小栗的名字。
@@ -468,70 +388,36 @@ pages:
       colorPhase: curious-to-muted
       motionIntent: spoon sound creates a small warm pulse, then name star stays dark
       primaryFocus: candidate-window-a
-      textBeatMap:
-        - cue: "勺子"
-          focus: object
-          visualChange: 勺子在窗内轻敲三次，第一座小屋短暂变亮
-          before: 第一座小屋只是普通暖窗
-          after: 这是忙碌家庭的线索，但不是回应小栗名字的证据
-        - cue: "没有回应"
-          focus: word-and-object
-          visualChange: 小栗的星星牌保持暗色，小栗退半步
-          before: 小栗期待星星牌亮起
-          after: 小栗接受第一个否定结果，转向下一座小屋
-      environmentEffects:
-        - cue: "星星牌没有亮"
-          channel: shadow
-          before: 名字牌有柔和暖光
-          peak: 勺子声停止后名字牌周围的光收回，窗边阴影变深
-          after: 第一座小屋保留生活灯光但不再成为主焦点
-          visualChange: 用亮度反差区分“有人生活”和“回应小栗”
+      changes:
+        - 勺子敲击使第一座窗灯短暂变亮，但名字牌保持暗色
+        - 小栗退半步，第一座小屋从候选焦点降为生活线索
     continuity:
       startsFrom: 云船已经来到第一座小屋前
       immediateGoal: 给第一座小屋送出名字，听清回应
       observableChange: 小栗靠近小屋窗灯，屋里响起勺子碰碗的叮当声，名字牌没有发光
       leadsTo: 小栗知道第一座小屋不是回应他的家，需要去听下一座
     text:
-      en: 'Xiaoli sent his name to the first {home:candidate-window-a/listen}. Inside came a bright clink-clink of a {spoon:spoon/chime}. It was a busy home, but the name star stayed quiet. “Not this home,” said {Jiujiu:jiujiu/listen}.'
-      zh: '小栗把名字送到第一座 {小屋:candidate-window-a/listen} 前。屋里传来 {勺子:spoon/chime} 碰碗的叮叮当当声。那是一个忙碌的家，可星星牌没有亮。{啾啾:jiujiu/listen} 说：“这座小屋没有回应你。”'
-      ja: '小栗は ひとつめの {おうち:candidate-window-a/listen}へ なまえを おくりました。なかから {スプーン:spoon/chime}の ちんちんという おと。いそがしい おうちですが、なまえの ほしは しずかなまま。「この おうちじゃ ないよ」と {啾啾:jiujiu/listen}。'
-      fr: 'Xiaoli envoya son nom à la première {maison:candidate-window-a/listen}. À l’intérieur, une {cuillère:spoon/chime} faisait cling-cling. La maison était bien occupée, mais l’étoile-nom resta silencieuse. « Ce n’est pas cette maison », dit {Jiujiu:jiujiu/listen}.'
-      es: 'Xiaoli envió su nombre a la primera {casita:candidate-window-a/listen}. Dentro, una {cuchara:spoon/chime} hacía clin-clin. Era una casa ocupada, pero la estrella con su nombre permaneció quieta. « No es esta casita », dijo {Jiujiu:jiujiu/listen}.'
+      en: 'Xiaoli sent his name to the first home. Inside came a bright clink-clink of a spoon. It was a busy home, but the name star stayed quiet. “Not this home,” said Jiujiu.'
     scene:
       background: first-window
-      foregroundObjects: [cloud-boat, candidate-window-a, spoon-signal]
-      heroPresence: true
       depthIntent: hero-front-left; home-front-right; earth-room-back
       richnessPlan:
         backgroundDetail: 窗内餐桌剪影、暖墙、云船和远处夜色
         focalObject: candidate-window-a
         supportingObjects: [spoon, jiujiu, badge, cloud-boat]
         depthLayers: [room-back, window-mid, spoon-front, hero-front]
-      backgroundConstraints:
-        aspectRatio: 1.34
-        safeZones: [hero-left, home-right, text-top]
-        bakedInteractiveObjects: []
+      backgroundConstraints: {aspectRatio: 1.34, safeZones: [hero-left, home-right, text-top], bakedInteractiveObjects: []}
       characterVisualFit:
-        - characterId: xiaoli
-          visualGroup: listening-choice
-          pose: leaning-to-window
-          props: [name-star]
-        - characterId: jiujiu
-          visualGroup: window-scout
-          pose: wing-point-to-quiet-star
-          props: [star-feather]
+        - {characterId: xiaoli, visualGroup: listening-choice, pose: leaning-to-window, props: [name-star]}
+        - {characterId: jiujiu, visualGroup: window-scout, pose: wing-point-to-quiet-star, props: [star-feather]}
     heroIntent:
       idle: [soft-breath, ears-listen, small-uncertain-step]
       storyBeats:
         - id: lean-to-first-window
           visualChange: 小栗转身看向第一座小屋，耳朵竖起
         - id: small-step-back
-          state: unsure
           visualChange: 第一盏灯没有回应，小栗退半步并露出疑惑表情
-    environmentResponses: [spoon-signal:three-chimes, name-star:stay-dim]
-    interactions: [tap:window-listen, tap:spoon-signal-chime]
     assetNeeds: [first-window, xiaoli, jiujiu, cloud-boat, candidate-window-a, spoon-signal]
-
   - number: 5
     sceneId: second-window
     beat: 第二座小屋有风铃声，仍然没有回应小栗的名字；团团吹开挡住第三座小屋的云。
@@ -540,58 +426,28 @@ pages:
       colorPhase: muted-to-clearing
       motionIntent: bells ring without name response, then cloud blocker clears to reveal final home
       primaryFocus: candidate-window-b
-      textBeatMap:
-        - cue: "风铃"
-          focus: object
-          visualChange: 第二座小屋的风铃摆动并发出清脆光点，但名字牌不亮
-          before: 第二座小屋被薄云和冷色包围
-          after: 小栗确认第二个声音也不是自己的回应
-        - cue: "吹开"
-          focus: object-and-camera
-          visualChange: 团团吹散遮挡第三座小屋的云，视野从局部变为完整候选
-          before: 第三座小屋被厚云遮住
-          after: 第三座小屋清楚露出，下一页可以发生揭示
-      environmentEffects:
-        - cue: "云被吹开"
-          channel: atmosphere
-          before: 云团压在画面右侧，第三座小屋只有模糊暖点
-          peak: 云团分成两股向外散开，纸屑和冷雾被吹走
-          after: 右侧暖窗完整显现，环境色温由灰紫转暖金
-          visualChange: 遮挡的解除本身成为剧情转折
+      changes:
+        - 风铃亮点回应但名字牌不亮，第二座小屋只留下生活线索
+        - 云团向两侧散开，第三座小屋从遮挡中完整露出
     continuity:
       startsFrom: 第一座小屋没有回应，小栗还剩两座小屋要听
       immediateGoal: 检查第二座小屋并看清最后一座小屋
       observableChange: 第二座小屋的风铃响起但名字牌仍不亮，团团吹走云团露出第三座暖屋
       leadsTo: 第三座小屋终于清楚可见，小栗需要认真听最后一次
     text:
-      en: 'The second {home:candidate-window-b/listen} answered with tinkly {bells:bells/chime}, not Xiaoli’s name. Xiaoli took a slow breath. A cloud covered the last home. “I can wait,” he said. {Tuantuan:tuantuan/clear} puffed the cloud away.'
-      zh: '第二座 {小屋:candidate-window-b/listen} 回应的是清脆的 {风铃:bells/chime} 声，也不是小栗的名字。小栗慢慢吸了一口气。“我可以再等一等。”挡住第三座小屋的云来了。{团团:tuantuan/clear} 鼓起脸颊，把云吹开。'
-      ja: 'ふたつめの {おうち:candidate-window-b/listen}から きこえたのは、ちりんちりんという {ベル:bells/chime}の おと。小栗の なまえでは ありません。小栗は ゆっくり いきを すいました。「もう ひとつ、まとう」さいごの おうちを かくす くもを、{团团:tuantuan/clear}が ふうっと ふきとばしました。'
-      fr: 'La deuxième {maison:candidate-window-b/listen} répondit par le tintement de {clochettes:bells/chime}, pas par le nom de Xiaoli. Xiaoli inspira doucement. Un nuage cachait la dernière maison. « Je peux attendre », dit-il. {Tuantuan:tuantuan/clear} souffla le nuage.'
-      es: 'La segunda {casita:candidate-window-b/listen} respondió con el tintineo de unas {campanillas:bells/chime}, no con el nombre de Xiaoli. Xiaoli respiró despacio. Una nube tapaba la última casita. « Puedo esperar », dijo. {Tuantuan:tuantuan/clear} sopló y apartó la nube.'
+      en: 'The second home answered with tinkly bells, not Xiaoli’s name. Xiaoli took a slow breath. A cloud covered the last home. “I can wait,” he said. Tuantuan puffed the cloud away.'
     scene:
       background: second-window
-      foregroundObjects: [candidate-window-b, candidate-window-c, cloud-blocker, cloud-puffs]
-      heroPresence: true
       depthIntent: hero-center; second-home-left; covered-third-home-right
       richnessPlan:
         backgroundDetail: 第二座小屋、遮挡云、远处第三座暖窗和云船
         focalObject: clouds
         supportingObjects: [candidate-window-b, candidate-window-c, bells, tuantuan]
         depthLayers: [sky-back, homes-back, cloud-mid, hero-front, bells-front]
-      backgroundConstraints:
-        aspectRatio: 1.34
-        safeZones: [hero-center, candidate-homes, text-top]
-        bakedInteractiveObjects: []
+      backgroundConstraints: {aspectRatio: 1.34, safeZones: [hero-center, homes-left-right, text-top], bakedInteractiveObjects: []}
       characterVisualFit:
-        - characterId: xiaoli
-          visualGroup: listening-choice
-          pose: patient-paw-on-satchel
-          props: [name-star]
-        - characterId: tuantuan
-          visualGroup: cloud-path
-          pose: puffing-cloud-away
-          props: [cloud-puffs]
+        - {characterId: xiaoli, visualGroup: listening-choice, pose: patient-paw-on-satchel, props: [name-star]}
+        - {characterId: tuantuan, visualGroup: cloud-path, pose: puffing-cloud-away, props: [cloud-puffs]}
     heroIntent:
       idle: [soft-breath, blink, wait-sway]
       storyBeats:
@@ -599,10 +455,7 @@ pages:
           visualChange: 小栗转向第二座小屋，耐心等待风铃声
         - id: turn-to-covered-light
           visualChange: 云被吹开，第三座小屋从遮挡后露出来
-    environmentResponses: [bells:three-chimes, cloud-blocker:soft-puff-away]
-    interactions: [tap:second-window-listen, tap:cloud-puffs-clear]
     assetNeeds: [second-window, xiaoli, tuantuan, candidate-window-b, candidate-window-c, cloud-blocker, cloud-puffs]
-
   - number: 6
     sceneId: third-window
     beat: 第三座小屋回应小栗的名字，并露出狐狸妈妈、狐狸尾巴和黄色小毯子。
@@ -611,62 +464,29 @@ pages:
       colorPhase: warm-reveal
       motionIntent: final window brightens, mama clues reveal, name star and room light synchronize
       primaryFocus: mama
-      textBeatMap:
-        - cue: "回家吧，小栗"
-          focus: camera-and-character
-          visualChange: 妈妈从窗边露出，黄色小毯子抬起，脸朝向小栗
-          before: 第三座小屋只有一盏暖窗
-          after: 妈妈、狐狸尾巴和小毯子组成可验证的照顾线索
-        - cue: "星星牌亮了"
-          focus: object
-          visualChange: 名字牌与第三座窗灯同步亮起，其他候选保持低亮
-          before: 名字牌还在等待回应
-          after: 小栗有足够证据做出选择
-      environmentEffects:
-        - cue: "最后一座小屋亮了起来"
-          channel: lighting
-          before: 第三座小屋被云遮后只剩微弱光点
-          peak: 暖光扩散到窗框、妈妈和黄色小毯子，周围阴影变软
-          after: 光线稳定在妈妈和小栗之间，形成回家方向
-          visualChange: 光照把“声音回应”和“照顾线索”连成一件事
+      changes:
+        - 妈妈、狐狸尾巴和黄色小毯子从暖窗中显现
+        - 名字牌与第三座窗灯同步变亮，把声音回应和照顾线索连成证据
     continuity:
       startsFrom: 团团吹开云，第三座小屋终于清楚可见
       immediateGoal: 听清第三座小屋的回应并确认画面里的照顾线索
       observableChange: 屋里传来“回家吧，小栗”，狐狸妈妈举起黄色小毯子，名字牌亮起来
       leadsTo: 证据已经足够，小栗可以做出自己的选择
     text:
-      en: 'The last {home:candidate-window-c/listen} glowed. A warm voice called, “Come home, Xiaoli.” {Jiujiu:jiujiu/point} saw a fox {tail:tail/reveal} and a yellow {blanket:blanket/warm} by the window. Xiaoli’s {name star:badge/glow} shone. “This home knows me.”'
-      zh: '最后一座 {小屋:candidate-window-c/listen} 亮了起来。一个温暖的声音说：“小栗，回家吧。”{啾啾:jiujiu/point} 看见窗边露出一条狐狸 {尾巴:tail/reveal}，还有一条黄色的 {小毯子:blanket/warm}。小栗的 {名字星星牌:badge/glow} 亮了。“这座小屋认识我。”'
-      ja: 'さいごの {おうち:candidate-window-c/listen}が ひかりました。あたたかい こえが「小栗、おうちへ おいで」と よびます。{啾啾:jiujiu/point}が きつねの {しっぽ:tail/reveal}と きいろい {もうふ:blanket/warm}を みつけました。なまえの {ほし:badge/glow}が ひかります。「この おうちは ぼくを しってる」'
-      fr: 'La dernière {maison:candidate-window-c/listen} s’alluma. Une voix douce appela : « Rentre chez toi, Xiaoli. » {Jiujiu:jiujiu/point} aperçut une {queue:tail/reveal} de renard et une {couverture:blanket/warm} jaune près de la fenêtre. L’{étoile-nom:badge/glow} de Xiaoli brilla. « Cette maison me connaît. »'
-      es: 'La última {casita:candidate-window-c/listen} se iluminó. Una voz cálida llamó: « Ven a casa, Xiaoli ». {Jiujiu:jiujiu/point} vio una {cola:tail/reveal} de zorro y una {manta:blanket/warm} amarilla junto a la ventana. La {estrella con su nombre:badge/glow} de Xiaoli brilló. « Esta casita me conoce. »'
+      en: 'The last home glowed. A warm voice called, “Come home, Xiaoli.” Jiujiu saw a fox tail and a yellow blanket by the window. Xiaoli’s name star shone. “This home knows me.”'
     scene:
       background: third-window
-      foregroundObjects: [candidate-window-c, mama-window, yellow-blanket, name-star]
-      heroPresence: true
       depthIntent: hero-left; chosen-home-right; mama-silhouette-mid
       richnessPlan:
         backgroundDetail: 暖屋窗框、室内软影、云层边缘和地面夜色
         focalObject: mama
         supportingObjects: [candidate-window-c, blanket, tail, jiujiu, badge]
         depthLayers: [room-back, window-mid, mama-mid, clues-front, hero-front]
-      backgroundConstraints:
-        aspectRatio: 1.34
-        safeZones: [hero-left, chosen-home-right, text-top]
-        bakedInteractiveObjects: []
+      backgroundConstraints: {aspectRatio: 1.34, safeZones: [hero-left, mama-right, text-top], bakedInteractiveObjects: []}
       characterVisualFit:
-        - characterId: xiaoli
-          visualGroup: listening-choice
-          pose: leaning-forward-with-lifted-ears
-          props: [name-star]
-        - characterId: jiujiu
-          visualGroup: window-scout
-          pose: pointing-to-fox-clues
-          props: [star-feather]
-        - characterId: mama
-          visualGroup: waiting-window
-          pose: beside-window-with-blanket
-          props: [yellow-blanket]
+        - {characterId: xiaoli, visualGroup: listening-choice, pose: leaning-forward-with-lifted-ears, props: [name-star]}
+        - {characterId: jiujiu, visualGroup: window-scout, pose: pointing-to-fox-clues, props: [star-feather]}
+        - {characterId: mama, visualGroup: waiting-window, pose: beside-window-with-blanket, props: [yellow-blanket]}
     heroIntent:
       idle: [soft-breath, ears-lift, tail-curl]
       storyBeats:
@@ -674,10 +494,7 @@ pages:
           visualChange: 小栗转向窗里的狐狸妈妈，耳朵和尾巴一起抬起
         - id: reach-with-paw
           visualChange: 小栗伸爪靠近名字牌，星星牌与第三盏灯同时变亮
-    environmentResponses: [name-star:bright-glow, mama-window:warm-pulse, yellow-blanket:soft-wave]
-    interactions: [tap:mama-window-listen, tap:name-star-glow, tap:yellow-blanket-warm]
     assetNeeds: [third-window, xiaoli, jiujiu, mama, candidate-window-c, mama-window, yellow-blanket, name-star]
-
   - number: 7
     sceneId: choice-board
     beat: 小栗根据回应名字、狐狸尾巴和黄色小毯子三个线索，亲口选择第三座小屋；月弯才系上金线。
@@ -686,62 +503,29 @@ pages:
       colorPhase: comparison-to-gold
       motionIntent: three clues replay as focused pulses, then chosen home warms and thread rises
       primaryFocus: candidate-window-c
-      textBeatMap:
-        - cue: "三座小屋"
-          focus: scene-and-camera
-          visualChange: 画面依次强调勺子、风铃和第三座小屋的名字/狐狸线索
-          before: 三座小屋亮度接近
-          after: 前两座退暗，第三座成为唯一主焦点
-        - cue: "金线"
-          focus: path-and-camera
-          visualChange: 金线从月弯手中亮起并连接第三座小屋
-          before: 小栗还在候选之间
-          after: 选择成为一条可走的回家路线
-      environmentEffects:
-        - cue: "我选择这位狐狸妈妈"
-          channel: tint
-          before: 三个窗口处于平衡的紫蓝色夜光
-          peak: 第三座窗口转为暖金，前两座转为安静的蓝紫
-          after: 金线沿暖色窗口延伸到天空
-          visualChange: 色温直接显示选择结果，不只靠旁白宣布
+      changes:
+        - 勺子、风铃和第三座小屋的线索依次回放，选择依据清楚可见
+        - 前两座降暗，第三座转暖，金线从选择的家向天空升起
     continuity:
       startsFrom: 第三座小屋已经给出名字回应和狐狸妈妈的照顾线索
       immediateGoal: 对照三座小屋，亲口说出自己的选择
       observableChange: 两座未回应的小屋变暗，第三座小屋变暖，小栗把爪子放到第三座小屋的光里
       leadsTo: 选择完成，月弯可以把天上的路系到这个家
     text:
-      en: 'Xiaoli looked at the three homes. The first had a spoon. The second had bells. The third knew his name, showed a fox tail, and kept a blanket warm. He put his paw on the third {home:candidate-window-c/choose}. “I choose this fox Mama.” {Moonwan:moonwan/tie} tied the {golden thread:thread/tie}.'
-      zh: '小栗回头看看三座小屋：第一座有勺子声，第二座有风铃声，第三座会叫他的名字，还有狐狸尾巴和暖暖的小毯子。他把爪子放进第三座 {小屋:candidate-window-c/choose} 的光里。“我选择这位狐狸妈妈。”{月弯:moonwan/tie} 系上了 {金线:thread/tie}。'
-      ja: '小栗は みっつの おうちを くらべました。ひとつめは スプーン、ふたつめは ベル。みっつめは なまえを よび、きつねの しっぽと あたたかい もうふが ありました。みっつめの {おうち:candidate-window-c/choose}の ひかりに てを おいて、「この きつねの おかあさんを えらぶよ」。{月弯:moonwan/tie}が {きんいろの いと:thread/tie}を むすびました。'
-      fr: 'Xiaoli regarda les trois maisons. La première avait une cuillère. La deuxième avait des clochettes. La troisième connaissait son nom, montrait une queue de renard et gardait une couverture au chaud. Il posa sa patte sur la troisième {maison:candidate-window-c/choose}. « Je choisis cette maman renard. » {Moonwan:moonwan/tie} noua le {fil doré:thread/tie}.'
-      es: 'Xiaoli miró las tres casitas. La primera tenía una cuchara. La segunda, campanillas. La tercera conocía su nombre, mostraba una cola de zorro y guardaba una manta calentita. Puso la pata sobre la tercera {casita:candidate-window-c/choose}. « Elijo a esta mamá zorro ». {Moonwan:moonwan/tie} ató el {hilo dorado:thread/tie}.'
+      en: 'Xiaoli listened again: the first home had a spoon sound, and the second had bells. He lifted his name star; the third home’s warm light brightened. “Xiaoli, come here!” Xiaoli reached out and touched the beam. “I choose this fox Mama!” Moonwan linked the name star to the third home with the golden thread, and the thread stretched all the way down through the clouds.'
     scene:
       background: choice-board
-      foregroundObjects: [candidate-window-a, candidate-window-b, candidate-window-c, golden-thread]
-      heroPresence: true
       depthIntent: hero-center-front; three-home-board-mid; thread-back-to-home
       richnessPlan:
         backgroundDetail: 三座可比较的小屋、线索图标、天空留白
         focalObject: candidate-window-c
         supportingObjects: [candidate-window-a, candidate-window-b, thread, moonwan, mama]
         depthLayers: [sky-back, homes-mid, thread-mid, hero-front, moonwan-front]
-      backgroundConstraints:
-        aspectRatio: 1.34
-        safeZones: [hero-center, three-homes, text-top]
-        bakedInteractiveObjects: []
+      backgroundConstraints: {aspectRatio: 1.34, safeZones: [hero-center, board-wide, text-top], bakedInteractiveObjects: []}
       characterVisualFit:
-        - characterId: xiaoli
-          visualGroup: listening-choice
-          pose: paw-on-third-light
-          props: [name-star]
-        - characterId: moonwan
-          visualGroup: thread-maker
-          pose: drawing-thread-down
-          props: [golden-thread]
-        - characterId: mama
-          visualGroup: waiting-window
-          pose: warm-window-signal
-          props: [yellow-blanket]
+        - {characterId: xiaoli, visualGroup: listening-choice, pose: paw-on-third-light, props: [name-star]}
+        - {characterId: moonwan, visualGroup: thread-maker, pose: drawing-thread-down, props: [golden-thread]}
+        - {characterId: mama, visualGroup: waiting-window, pose: warm-window-signal, props: [yellow-blanket]}
     heroIntent:
       idle: [soft-breath, look-between-candidates, tail-curl]
       storyBeats:
@@ -749,10 +533,7 @@ pages:
           visualChange: 小栗依次回头比较三座小屋和它们留下的线索
         - id: place-paw-on-third
           visualChange: 小栗把爪子放进第三座小屋的光里，前两座变暗，金线被系起
-    environmentResponses: [candidate-window-c:chosen-glow, candidate-window-a:dim, candidate-window-b:dim, golden-thread:tie-and-rise]
-    interactions: [tap:candidate-window-c-choose, tap:golden-thread-tie]
     assetNeeds: [choice-board, xiaoli, moonwan, mama, candidate-window-a, candidate-window-b, candidate-window-c, golden-thread]
-
   - number: 8
     sceneId: golden-path
     beat: 选择后的结果出现：团团吹出云阶，月弯把星星车票交给小栗。
@@ -761,62 +542,29 @@ pages:
       colorPhase: gold-route
       motionIntent: three cloud steps appear sequentially, ticket catches light, thread becomes a living route
       primaryFocus: path
-      textBeatMap:
-        - cue: "云阶"
-          focus: path-and-camera
-          visualChange: 三节云阶从上到下逐节出现，小栗走向第一节
-          before: 金线悬在空中，没有可走的脚下路径
-          after: 云阶和金线共同形成下降路线
-        - cue: "星星车票"
-          focus: object
-          visualChange: 车票在小栗爪中发出暖光，照亮金线上的下一段
-          before: 车票在月弯手中
-          after: 小栗获得出发凭证并准备下行
-      environmentEffects:
-        - cue: "金线记得你选择的家"
-          channel: path
-          before: 金线只有静态亮度
-          peak: 金色光流沿线向地面移动并在云阶边缘留下光晕
-          after: 光流稳定指向远处暖屋
-          visualChange: 选择的记忆变成可跟随的环境路径
+      changes:
+        - 三节云阶逐节出现，星星车票在小栗爪中发光
+        - 金线从天空通向暖屋，成为可跟随的回家路径
     continuity:
       startsFrom: 金线已经系到被选中的第三座小屋
       immediateGoal: 准备沿金线去地上的家
       observableChange: 云阶一节一节出现，星星车票落到小栗手里，金线从天空通向暖屋
       leadsTo: 小栗可以顺着金线开始下降
     text:
-      en: 'Because Xiaoli had chosen, {Tuantuan:tuantuan/build} puffed three soft {cloud steps:path/build}. {Moonwan:moonwan/hold} gave him a {star ticket:ticket/hold}. “The golden thread remembers the home you chose.” Xiaoli took one brave step down.'
-      zh: '小栗做出选择后，{团团:tuantuan/build} 吹出三节软软的 {云阶:path/build}。 {月弯:moonwan/hold} 把一张 {星星车票:ticket/hold} 交给他。“金线记得你选择的家。”小栗勇敢地向下迈出一步。'
-      ja: '小栗が えらぶと、{团团:tuantuan/build}が みっつの やわらかな {くもの かいだん:path/build}を ふきだしました。 {月弯:moonwan/hold}は {ほしの きっぷ:ticket/hold}を わたします。「きんいろの いとは、きみが えらんだ おうちを おぼえているよ」。小栗は ゆうきを だして、したへ いっぽ すすみました。'
-      fr: 'Parce que Xiaoli avait choisi, {Tuantuan:tuantuan/build} souffla trois {marches de nuage:path/build} toutes douces. {Moonwan:moonwan/hold} lui donna un {billet-étoile:ticket/hold}. « Le fil doré se souvient de la maison que tu as choisie. » Xiaoli fit un pas courageux vers le bas.'
-      es: 'Como Xiaoli ya había elegido, {Tuantuan:tuantuan/build} sopló tres suaves {escalones de nube:path/build}. {Moonwan:moonwan/hold} le entregó un {billete estrella:ticket/hold}. « El hilo dorado recuerda el hogar que elegiste ». Xiaoli dio un paso valiente hacia abajo.'
+      en: 'Because Xiaoli had chosen, Tuantuan puffed three soft cloud steps. Moonwan gave him a star ticket. “The golden thread remembers the home you chose.” Xiaoli took one brave step down.'
     scene:
       background: golden-path
-      foregroundObjects: [golden-thread, cloud-steps, star-ticket]
-      heroPresence: true
       depthIntent: hero-front; ticket-mid; thread-and-earth-back
       richnessPlan:
         backgroundDetail: 天空纵深、远处暖屋、弯曲金线和云阶留白
         focalObject: path
         supportingObjects: [thread, ticket, tuantuan, moonwan]
         depthLayers: [earth-far, thread-back, steps-mid, ticket-front, hero-front]
-      backgroundConstraints:
-        aspectRatio: 1.34
-        safeZones: [hero-left, steps-center, warm-home-right]
-        bakedInteractiveObjects: []
+      backgroundConstraints: {aspectRatio: 1.34, safeZones: [hero-front, path-center, text-top], bakedInteractiveObjects: []}
       characterVisualFit:
-        - characterId: xiaoli
-          visualGroup: homecoming
-          pose: first-step-down
-          props: [star-ticket]
-        - characterId: tuantuan
-          visualGroup: cloud-path
-          pose: puffing-three-steps
-          props: [cloud-steps]
-        - characterId: moonwan
-          visualGroup: guide
-          pose: handing-ticket
-          props: [star-ticket, golden-thread]
+        - {characterId: xiaoli, visualGroup: homecoming, pose: first-step-down, props: [star-ticket]}
+        - {characterId: tuantuan, visualGroup: cloud-path, pose: puffing-three-steps, props: [cloud-steps]}
+        - {characterId: moonwan, visualGroup: guide, pose: handing-ticket, props: [star-ticket, golden-thread]}
     heroIntent:
       idle: [soft-breath, ticket-sway, hopeful-look-down]
       storyBeats:
@@ -824,10 +572,7 @@ pages:
           visualChange: 小栗接住月弯递来的星星车票并低头确认路线
         - id: take-first-step-down
           visualChange: 小栗走到逐级出现的云阶前，准备向下迈步
-    environmentResponses: [cloud-steps:appear-one-by-one, star-ticket:small-glow, golden-thread:steady-glow]
-    interactions: [tap:star-ticket-hold, tap:cloud-steps-build]
     assetNeeds: [golden-path, xiaoli, tuantuan, moonwan, golden-thread, cloud-steps, star-ticket]
-
   - number: 9
     sceneId: descent
     beat: 啾啾带路，小栗顺着金线从天上滑到妈妈的窗前；妈妈张开双臂。
@@ -836,62 +581,29 @@ pages:
       colorPhase: dawn-descent
       motionIntent: camera follows the thread downward, dawn tint warms, mama shadow opens into arms
       primaryFocus: thread
-      textBeatMap:
-        - cue: "顺着金线"
-          focus: path-and-camera
-          visualChange: 镜头沿金线方向轻推，小栗滑过前后错落的粉色云层
-          before: 小栗停在天上，地面遥远
-          after: 妈妈和窗户进入清晰可接触的距离
-        - cue: "张开双臂"
-          focus: character-and-shadow
-          visualChange: 妈妈从窗前阴影走到晨光里，双臂形成清楚的接触空间
-          before: 妈妈只是远处轮廓
-          after: 妈妈成为小栗即将抵达的安全落点
-      environmentEffects:
-        - cue: "晨光"
-          channel: tint
-          before: 天空偏蓝紫，窗前阴影较深
-          peak: 粉色晨光从下方扩散，妈妈脚边和窗框出现暖色反光
-          after: 金线、妈妈和窗户处在同一暖色范围
-          visualChange: 时间和空间同时从天上过渡到地上
+      changes:
+        - 镜头沿金线向下穿过粉色云层和晨光，小栗的下降方向清楚可见
+        - 妈妈从窗前阴影走到光里，张开清晰的拥抱空间
     continuity:
       startsFrom: 云阶和金线已经连到地上的狐狸家
       immediateGoal: 顺着自己选中的路安全到达妈妈身边
       observableChange: 小栗沿金线向下滑过朝霞，啾啾在前面带路，妈妈走到窗前张开双臂
       leadsTo: 小栗已经来到妈妈面前，下一页兑现拥抱和回家
     text:
-      en: '{Jiujiu:jiujiu/lead} flew ahead. Xiaoli slid down the {golden thread:thread/slide}, past pink clouds and morning light. Below, his fox {Mama:mama/open} stepped forward and opened her arms. “Welcome, Xiaoli.”'
-      zh: '{啾啾:jiujiu/lead} 飞在前面。小栗顺着 {金线:thread/slide} 向下滑过粉色的云和晨光。下面，狐狸 {妈妈:mama/open} 走到窗前，张开双臂。“欢迎你，小栗。”'
-      ja: '{啾啾:jiujiu/lead}が まえを とびます。小栗は {きんいろの いと:thread/slide}を すべり、ももいろの くもと あさの ひかりを こえました。したで きつねの {おかあさん:mama/open}が まえへ でて、うでを ひろげます。「おかえり、小栗」'
-      fr: '{Jiujiu:jiujiu/lead} vola devant. Xiaoli glissa le long du {fil doré:thread/slide}, entre les nuages roses et la lumière du matin. En bas, sa {maman:mama/open} renard s’avança et ouvrit les bras. « Bienvenue, Xiaoli. »'
-      es: '{Jiujiu:jiujiu/lead} voló delante. Xiaoli se deslizó por el {hilo dorado:thread/slide}, entre nubes rosas y luz de mañana. Abajo, su {mamá:mama/open} zorro se acercó y abrió los brazos. « Bienvenido, Xiaoli ». '
+      en: 'Jiujiu flew ahead. Xiaoli slid down the golden thread, past pink clouds and morning light. Below, his fox Mama stepped forward and opened her arms. “Welcome, Xiaoli.”'
     scene:
       background: descent
-      foregroundObjects: [golden-thread, dawn-clouds, mama-open]
-      heroPresence: true
       depthIntent: hero-on-thread-front; jiujiu-mid; mama-home-back
       richnessPlan:
         backgroundDetail: 粉色云海、晨光渐变、地面窗户和金线弧线
         focalObject: thread
         supportingObjects: [jiujiu, mama, dawn-clouds, window]
         depthLayers: [dawn-back, clouds-mid, thread-front, mama-mid, hero-front]
-      backgroundConstraints:
-        aspectRatio: 1.34
-        safeZones: [hero-center, thread-diagonal, mama-right]
-        bakedInteractiveObjects: []
+      backgroundConstraints: {aspectRatio: 1.34, safeZones: [hero-thread, mama-window, text-top], bakedInteractiveObjects: []}
       characterVisualFit:
-        - characterId: xiaoli
-          visualGroup: homecoming
-          pose: sliding-down-thread
-          props: [star-ticket]
-        - characterId: jiujiu
-          visualGroup: thread-leader
-          pose: leading-gentle-dive
-          props: [star-feather]
-        - characterId: mama
-          visualGroup: open-arms
-          pose: arms-open-at-home
-          props: []
+        - {characterId: xiaoli, visualGroup: homecoming, pose: sliding-down-thread, props: [star-ticket]}
+        - {characterId: jiujiu, visualGroup: thread-leader, pose: leading-gentle-dive, props: [star-feather]}
+        - {characterId: mama, visualGroup: open-arms, pose: arms-open-at-home, props: []}
     heroIntent:
       idle: [soft-breath, glide-sway, look-down]
       storyBeats:
@@ -899,10 +611,7 @@ pages:
           visualChange: 小栗沿金线的曲线向下滑行，啾啾在前方带路
         - id: look-to-open-arms
           visualChange: 狐狸妈妈走到窗前张开双臂，小栗停在她面前
-    environmentResponses: [golden-thread:guide-down, dawn-clouds:drift, mama-open:open-and-glow]
-    interactions: [tap:golden-thread-slide, tap:mama-open-welcome]
     assetNeeds: [descent, xiaoli, jiujiu, mama-open, golden-thread, dawn-clouds]
-
   - number: 10
     sceneId: homecoming
     beat: 妈妈用黄色小毯子抱住小栗，小栗说出“我选择了你”，家被真正兑现。
@@ -911,58 +620,28 @@ pages:
       colorPhase: warm-home
       motionIntent: embrace compresses space, blanket softens the light, thread resolves into a star outside
       primaryFocus: mama
-      textBeatMap:
-        - cue: "黄色小毯子"
-          focus: object-and-character
-          visualChange: 小毯子从妈妈手边展开，包住小栗并形成柔软的遮挡边缘
-          before: 妈妈和小栗仍有一小段距离
-          after: 两个角色进入稳定的怀抱构图
-        - cue: "金线变成一颗小星星"
-          focus: background-and-light
-          visualChange: 窗外金线收束成一颗星，室内光线变得安静柔暖
-          before: 金线仍连接天空和窗户
-          after: 故事的路线变成家门外的守护标记
-      environmentEffects:
-        - cue: "妈妈笑了"
-          channel: lighting
-          before: 房间保持均匀暖光
-          peak: 妈妈和毯子周围出现柔和的局部光晕，背景阴影变软
-          after: 光晕收束为稳定的床边暖光，避免持续闪烁
-          visualChange: 安全感来自光线变柔和，而不是强烈发光
+      changes:
+        - 黄色小毯子展开并包住小栗，室内光线变柔和安静
+        - 金线在窗外收束成小星星，选择兑现为安全的家
     continuity:
       startsFrom: 小栗已经到达妈妈张开的双臂前
       immediateGoal: 进入妈妈怀里，确认自己选择的家
       observableChange: 妈妈坐下来把小栗裹进黄色小毯子，小栗靠在她的胸口，金线变成窗外的小星光
       leadsTo: 故事完成，小栗在自己选择的家里安稳睡着
     text:
-      en: '{Mama:mama/hold} wrapped Xiaoli in the {yellow blanket:blanket/warm}. He tucked his nose into her fur. “I chose you,” he said. Mama smiled. “And I was ready for you.” The golden thread became a little star outside their window.'
-      zh: '{妈妈:mama/hold} 用 {黄色小毯子:blanket/warm} 裹住小栗。他把鼻尖埋进妈妈的毛毛里。“我选择了你。”他说。妈妈笑了。“我也一直准备好迎接你。”窗外的金线变成了一颗小星星。'
-      ja: '{おかあさん:mama/hold}は {きいろい もうふ:blanket/warm}で 小栗を つつみました。小栗は ははの けに はなを うずめます。「きみを えらんだよ」。おかあさんは ほほえみました。「あなたを むかえる じゅんびを していたのよ」。まどの そとで きんいろの いとは ちいさな ほしに なりました。'
-      fr: '{Maman:mama/hold} enveloppa Xiaoli dans la {couverture jaune:blanket/warm}. Il blottit son nez dans sa fourrure. « Je t’ai choisie », dit-il. Maman sourit. « Et j’étais prête pour toi. » Dehors, le fil doré devint une petite étoile.'
-      es: '{Mamá:mama/hold} envolvió a Xiaoli con la {manta amarilla:blanket/warm}. Él escondió la nariz en su pelaje. « Te elegí », dijo. Mamá sonrió. « Y yo estaba lista para ti ». Fuera de la ventana, el hilo dorado se convirtió en una estrellita.'
+      en: 'Mama wrapped Xiaoli in the yellow blanket. He tucked his nose into her fur. “I chose you,” he said. Mama smiled. “And I was ready for you.” The golden thread became a little star outside their window.'
     scene:
       background: homecoming
-      foregroundObjects: [mama-holding, xiaoli-home, yellow-blanket, home-star]
-      heroPresence: true
       depthIntent: mama-and-hero-front; blanket-wrap-mid; warm-room-back
       richnessPlan:
         backgroundDetail: 温暖房间、窗外星光、床/毯子和软质前景
         focalObject: mama
         supportingObjects: [xiaoli, blanket, home-star, window]
         depthLayers: [room-back, window-mid, embrace-front, blanket-front, star-far]
-      backgroundConstraints:
-        aspectRatio: 1.34
-        safeZones: [embrace-center, window-right, text-top]
-        bakedInteractiveObjects: []
+      backgroundConstraints: {aspectRatio: 1.34, safeZones: [embrace-center, blanket-front, text-top], bakedInteractiveObjects: []}
       characterVisualFit:
-        - characterId: xiaoli
-          visualGroup: homecoming
-          pose: curled-nuzzle-in-arms
-          props: [yellow-blanket]
-        - characterId: mama
-          visualGroup: holding-home
-          pose: seated-hold-and-nuzzle
-          props: [yellow-blanket]
+        - {characterId: xiaoli, visualGroup: homecoming, pose: curled-nuzzle-in-arms, props: [yellow-blanket]}
+        - {characterId: mama, visualGroup: holding-home, pose: seated-hold-and-nuzzle, props: [yellow-blanket]}
     heroIntent:
       idle: [slow-breath, tiny-nuzzle, tail-curl]
       storyBeats:
@@ -970,8 +649,6 @@ pages:
           visualChange: 小栗从妈妈身前靠近她的怀抱，妈妈低头迎接
         - id: settle-under-blanket
           visualChange: 黄色小毯子合拢，小栗埋进妈妈的毛毛里，窗外星光亮起
-    environmentResponses: [yellow-blanket:wrap, home-star:soft-twinkle]
-    interactions: [tap:yellow-blanket-warm, tap:mama-holding-hug]
     assetNeeds: [homecoming, mama-holding, xiaoli-home, yellow-blanket, home-star]
 
 quiz:
@@ -1116,3 +793,4 @@ acceptance:
       expected: PASS
     - id: quiz-and-pins-complete
       expected: PASS
+

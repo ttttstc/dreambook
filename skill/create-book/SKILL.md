@@ -12,6 +12,8 @@ description: |
 
 同系列高还原任务须读取 [三本设计基因](../design-book/references/reference-design-genes.md)，按本阶段对应章节实施；进度书签（主题布带）与收藏 Pin（珐琅徽章）分别验收。
 
+制书前按 [检视执行指南](../verify-book/references/inspection-playbook.md) 第 1–2 节确定参考与阶段出口；本阶段自检使用第 3–4 节的对应案例及证据规则。维护本 Skill 时执行第 5 节反例演练。
+
 并行粒度、写入所有权和局部失效传播见 [references/orchestration.md](references/orchestration.md)。
 先按共享合同第 0 节建立 production brief、有效预算、验收范围和证据状态，再按阶段验收。共享合同是预算、状态、候选 handoff、素材类别、标记解析和返工次数的唯一来源；本文件只补充编排职责。
 
@@ -211,7 +213,7 @@ parallelPolicy:
 
 ## 阶段 3：生产预检
 
-`book-spec` 冻结后，先调用一次 `verify-book` 的 `preflight` 模式。这里只做便宜的合同检查：唯一艺术方向和选择证据、页面色彩/动效字段、儿童可理解的因果链、页面闭合、`textBeatMap` 和 `richnessPlan`、语义动作可实现性、主角每页可见动作、配角按需动作、跨页对象身份锚点、角色比例/关系线安全区、素材依赖完整性、外壳资产计划、角色视觉组的必要性、语言/语音范围、正文一致/标准发音/轻柔声音要求等。
+`book-spec` 冻结后，先调用一次 `verify-book` 的 `preflight` 模式。这里只做便宜的合同检查：唯一艺术方向和选择证据、页面色彩/动效字段、儿童可理解的因果链、页面闭合、`visual.changes` 和 `richnessPlan`、语义动作可实现性、主角每页可见动作、配角按需动作、跨页对象身份锚点、角色比例/关系线安全区、素材依赖完整性、外壳资产计划、角色视觉组的必要性、语言/语音范围、正文一致/标准发音/轻柔声音要求等。旧书可兼容 `textBeatMap`/`environmentEffects`。
 
 只要内容—焦点—动效或场景资产覆盖出现 blocker，就停止后续素材生产并按 finding 回到 design/assets/build；不能带着缺陷进入并行生产。
 

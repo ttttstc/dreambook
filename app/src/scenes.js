@@ -230,8 +230,8 @@ export function runStorySequence(d, hero, sequence) {
   d.storySequenceExecuted = true;
 }
 
-export function paperHero(d, position, { scale = 0.88, width = 0.28, name = "xiaoli", label = "Xiaoli", turn = 0 } = {}) {
-  const source = art(d, "xiaoli");
+export function paperHero(d, position, { assetId = "xiaoli", scale = 0.88, width = 0.28, name = assetId, label = name, turn = 0 } = {}) {
+  const source = art(d, assetId);
   if (!source) return null;
   const group = new THREE.Group();
   group.position.copy(position);

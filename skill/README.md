@@ -45,3 +45,7 @@ create-book
 ```
 
 不要继续拆出 `generate-image`、`generate-voice`、`generate-pin`、`generate-word-card` 等微型 Skill；这些都是 `produce-assets` 内部阶段或工具调用。新的资产约束应优先更新 `CONTRACTS.md` 及五个阶段 Skill，避免只在某一本书的脚本里硬编码。迟到 handoff 必须经过 revision/哈希和实际加载核对；静态生成结果、同名文件或网页能打开都不能直接升级为 `PASS`/`READY`。
+
+## 检视经验如何进入下一本书
+
+五个入口共同使用 [检视执行指南](verify-book/references/inspection-playbook.md)：先建立可比较的参考，再通过代表页复制生产方法；逐项复测透明图、动作语义、旁白同步、语言和真实加载版本。最终按当前修订与验收范围判定，未验证项不会被静态 PASS 抵消。维护 Skill 后执行指南中的反例演练。
