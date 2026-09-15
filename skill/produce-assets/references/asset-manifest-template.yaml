@@ -1,18 +1,32 @@
 schemaVersion: dreambook-assets/v1
 bookId: example-book
 generatedAt: null
-providers:
+productionBrief:
+  path: .dreambook/production-brief.yaml
+  maxRuntimeBytes: 10000000
+generation:
   image:
-    name: openai
-    model: runtime-gpt-image-2.5
+    provider: openai
+    model: GPT Image 2.5
+    promptRefs: []
   tts:
-    preferred: local-cosyvoice3
-    fallback: openai
+    provider: local-cosyvoice3
+    model: null
+    promptRef: null
   alignment:
-    preferred: local-whisper
+    provider: local-whisper
+    actual: null
+  soundDesign:
+    musicPrompt: source/book-spec.yaml#soundDesign.musicPrompt
+    ambiencePrompt: source/book-spec.yaml#soundDesign.ambiencePrompt
+provenance:
+  artifactRoot: artifact://dreambook/example-book/
+  external:
+    generation: artifact://dreambook/example-book/generation/
+    verification: artifact://dreambook/example-book/verification/
+    reports: artifact://dreambook/example-book/reports/
+  notes: Source masters, candidates, screenshots and full reports stay in the worktree or external Artifact.
 assets: []
-summary:
-  required: 0
-  ready: 0
-  failed: 0
-  skipped: 0
+# Keep only final runtime outputs here. Each entry carries a top-level path and
+# SHA256; complete provider, processing and verification records stay external.
+# Supported lifecycle values: integrated | verified.

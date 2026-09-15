@@ -1,0 +1,364 @@
+{
+  "id": "xiao-li-chooses-mama",
+  "title": "I Chose My Mama from the Sky",
+  "subtitle": "A story about finding home",
+  "author": "Dreambook",
+  "ageRange": "4 to 6",
+  "readingLevel": "Preschool read-aloud",
+  "voiceLanguages": [
+    "en",
+    "zh",
+    "ja"
+  ],
+  "framing": {
+    "scale": 0.88
+  },
+  "blurb": "A little fox cub in the sky listens to three homes, then chooses the fox mama whose window knows his name.",
+  "cover": "art/cover.webp",
+  "logo": "art/logo.webp",
+  "portrait": "art/xiaoli-page1.webp",
+  "scenes": "scenes.js",
+  "sceneAssets": ["window-a", "window-b", "window-c", "cloud-boat", "cloud-gate", "cloud", "spoon", "bells", "star-ticket", "yellow-blanket", "fox-tail"],
+  "colors": {
+    "cloth": "#31466d",
+    "endpaper": {
+      "base": "#fff0cf",
+      "ink": "#d66a45",
+      "pattern": "stars"
+    }
+  },
+  "hero": {
+    "name": "Xiaoli",
+    "clips": [],
+    "felt": "paper"
+  },
+  "magic": {
+    "choose": "Xiaoli chose the light that knew his name.",
+    "thread": "The golden thread remembered the chosen home.",
+    "home": "Mama was waiting below.",
+    "sleep": "Goodnight, Xiaoli. Goodnight, Mama."
+  },
+  "labels": {
+    "Xiaoli": "Xiaoli",
+    "xiaoli": "Xiaoli",
+    "Moonwan": "Moonwan",
+    "moonwan": "Moonwan",
+    "Tuantuan": "Tuantuan",
+    "tuantuan": "Tuantuan",
+    "Jiujiu": "Jiujiu",
+    "jiujiu": "Jiujiu",
+    "Mama": "Mama",
+    "mama": "Mama",
+    "sky": "sky",
+    "star house": "star house",
+    "name star": "name star",
+    "cloud platform": "cloud platform",
+    "cloud gate": "cloud gate",
+    "Earth": "Earth",
+    "earth": "Earth",
+    "window a": "first little house",
+    "window b": "second little house",
+    "window c": "third little house",
+    "window": "home window",
+    "three home lights": "three little homes",
+    "three little homes": "three little homes",
+    "home light": "home window",
+    "cloud boat": "cloud boat",
+    "spoon": "spoon",
+    "bells": "bells",
+    "cloud steps": "cloud steps",
+    "golden thread": "golden thread",
+    "star ticket": "star ticket",
+    "yellow blanket": "yellow blanket",
+    "cloud blocker": "cloud blocker",
+    "home star": "home star",
+    "fox tail clue": "fox tail clue"
+  },
+  "audio": {
+    "music": "audio/music.mp3",
+    "ambience": "audio/ambience.mp3",
+    "musicProfile": "sky-choice"
+  },
+  "narrator": {
+    "openai": {
+      "model": "gpt-4o-mini-tts",
+      "voice": "fable",
+      "speed": 0.88,
+      "instructions": "You are a warm, clear picture-book narrator for a young child. Read slowly with a small breath between short sentences. Keep Xiaoli curious and brave, Moonwan calm, Tuantuan playful, Jiujiu light, and Mama steady. Never read prompts, markers, or instructions."
+    },
+    "bundled": {
+      "folder": "voice",
+      "format": "mp3",
+      "timings": true
+    }
+  },
+  "pages": [
+    {
+      "id": "sky-nursery",
+      "scene": "sky-nursery",
+      "heading": "A choice in the sky",
+      "text": "{Xiaoli:xiaoli/look} lived in a little {star house:star-house/glow} above the clouds. Today he would go down and choose his mama. He picked up his {name star:badge/hold}. “I am ready to look.”",
+      "hint": "Tap the name star. Xiaoli is ready to look.",
+      "words": []
+    },
+    {
+      "id": "window-map",
+      "scene": "window-map",
+      "heading": "Three little homes",
+      "text": "{Moonwan:moonwan/explain} opened the {cloud gate:gate/open}. Three little {homes:windows/reveal} glowed below. “Send your name to the window of each home,” said Moonwan. “The home whose window answers ‘Xiaoli’ can be yours.”",
+      "hint": "Tap the cloud gate. Count the three little homes.",
+      "words": []
+    },
+    {
+      "id": "cloud-boat",
+      "scene": "cloud-boat",
+      "heading": "The cloud boat",
+      "text": "{Tuantuan:tuantuan/build} puffed a little {cloud boat:boat/float}. Xiaoli climbed in and held up his name star. The boat drifted toward the first {home:candidate-window-a/listen}. “Hello. I am Xiaoli.”",
+      "hint": "Tap the cloud boat. Help Xiaoli sail to the first home.",
+      "words": []
+    },
+    {
+      "id": "first-window",
+      "scene": "first-window",
+      "heading": "The first home",
+      "text": "Xiaoli sent his name to the first {home:candidate-window-a/listen}. Inside came a bright clink-clink of a {spoon:spoon/chime}. It was a busy home, but the name star stayed quiet. “Not this home,” said {Jiujiu:jiujiu/listen}.",
+      "hint": "Tap the spoon signal. Did the first home answer?",
+      "words": []
+    },
+    {
+      "id": "second-window",
+      "scene": "second-window",
+      "heading": "The second home",
+      "text": "The second {home:candidate-window-b/listen} answered with tinkly {bells:bells/chime}, not Xiaoli’s name. Xiaoli took a slow breath. A cloud covered the last home. “I can wait,” he said. {Tuantuan:tuantuan/clear} puffed the cloud away.",
+      "hint": "Tap the bells. Help Tuantuan clear the last home.",
+      "words": []
+    },
+    {
+      "id": "third-window",
+      "scene": "third-window",
+      "heading": "The home that knows me",
+      "text": "The last {home:candidate-window-c/listen} glowed. A warm voice called, “Come home, Xiaoli.” {Jiujiu:jiujiu/point} saw a fox {tail:tail/reveal} and a yellow {blanket:blanket/warm} by the window. Xiaoli’s {name star:badge/glow} shone. “This home knows me.”",
+      "hint": "Tap the warm home window. What clues can you see?",
+      "words": []
+    },
+    {
+      "id": "choice-board",
+      "scene": "choice-board",
+      "heading": "Xiaoli chooses",
+      "text": "Xiaoli listened again: the first home had a {spoon:spoon/chime} sound, and the second had {bells:bells/chime}. He lifted his {name:badge/hold} star; the third home’s warm {light:candidate-window-c/reveal} brightened. “Xiaoli, come here!” Xiaoli reached out and touched the beam. “I {choose:candidate-window-c/choose} this fox Mama!” {Moonwan:moonwan/tie} linked the name star to the third home with the golden {thread:thread/tie}, and the thread stretched all the way down through the clouds.",
+      "hint": "Tap the third home's warm light. Xiaoli can make his choice.",
+      "words": []
+    },
+    {
+      "id": "golden-path",
+      "scene": "golden-path",
+      "heading": "The golden path",
+      "text": "Because Xiaoli had chosen, {Tuantuan:tuantuan/build} puffed three soft {cloud steps:path/build}. {Moonwan:moonwan/hold} gave him a {star ticket:ticket/hold}. “The golden thread remembers the home you chose.” Xiaoli took one brave step down.",
+      "hint": "Tap the star ticket. Build the soft cloud steps.",
+      "words": []
+    },
+    {
+      "id": "descent",
+      "scene": "descent",
+      "heading": "Down to Mama",
+      "text": "{Jiujiu:jiujiu/lead} flew ahead. Xiaoli slid down the {golden thread:thread/slide}, past pink clouds and morning light. Below, his fox {Mama:mama/open} stepped forward and opened her arms. “Welcome, Xiaoli.”",
+      "hint": "Follow the golden thread. Tap Mama's open arms.",
+      "words": []
+    },
+    {
+      "id": "homecoming",
+      "scene": "homecoming",
+      "heading": "Home",
+      "text": "{Mama:mama/hold} wrapped Xiaoli in the {yellow blanket:blanket/warm}. He tucked his nose into her fur. “I chose you,” he said. Mama smiled. “And I was ready for you.” The golden thread became a little star outside their window.",
+      "hint": "Tap the yellow blanket. Help Xiaoli settle at home.",
+      "words": []
+    }
+  ],
+  "end": {
+    "heading": "The End",
+    "text": "You {read:story/finish} the whole {story:story/finish}. {Xiaoli:xiaoli/sleep} is home, and Mama is smiling.",
+    "prompt": "What would make a place feel like home to you?"
+  },
+  "quiz": {
+    "folder": "quiz",
+    "questions": [
+      {
+        "q": "Who is the little fox in the story?",
+        "options": [
+          {
+            "word": "Xiaoli",
+            "label": "Xiaoli",
+            "image": "portrait"
+          },
+          {
+            "word": "Moonwan",
+            "label": "Moonwan",
+            "image": "art:moonwan.webp"
+          },
+          {
+            "word": "Jiujiu",
+            "label": "Jiujiu",
+            "image": "art:jiujiu.webp"
+          }
+        ],
+        "answer": 0,
+        "right": "Yes! Xiaoli is the little fox who chooses a mama on Earth.",
+        "wrong": "Not quite. Moonwan and Jiujiu help him, but Xiaoli is the little fox."
+      },
+      {
+        "q": "How does Xiaoli look for Mama?",
+        "options": [
+          {
+            "word": "He sends his name to three homes",
+            "label": "He sends his name to three homes",
+            "image": "art:window-map.webp"
+          },
+          {
+            "word": "He chases a star",
+            "label": "He chases a star",
+            "image": "art:sky-nursery.webp"
+          },
+          {
+            "word": "He only watches cloud colors",
+            "label": "He only watches cloud colors",
+            "image": "art:cloud-sea.webp"
+          }
+        ],
+        "answer": 0,
+        "right": "That’s right! Xiaoli sends his name to three homes.",
+        "wrong": "Not quite. Xiaoli sends his name and listens for the home that knows him."
+      },
+      {
+        "q": "Which home answers Xiaoli’s name?",
+        "options": [
+          {
+            "word": "The first home",
+            "label": "The first home",
+            "image": "art:window-a.webp"
+          },
+          {
+            "word": "The second home",
+            "label": "The second home",
+            "image": "art:window-b.webp"
+          },
+          {
+            "word": "The third home",
+            "label": "The third home",
+            "image": "art:window-c.webp"
+          }
+        ],
+        "answer": 2,
+        "right": "Yes! The third home calls Xiaoli home.",
+        "wrong": "Not quite. The third home knows Xiaoli’s name."
+      },
+      {
+        "q": "Who ties the golden thread?",
+        "options": [
+          {
+            "word": "Moonwan",
+            "label": "Moonwan",
+            "image": "art:moonwan.webp"
+          },
+          {
+            "word": "Tuantuan",
+            "label": "Tuantuan",
+            "image": "art:tuantuan.webp"
+          },
+          {
+            "word": "Jiujiu",
+            "label": "Jiujiu",
+            "image": "art:jiujiu.webp"
+          }
+        ],
+        "answer": 0,
+        "right": "Yes! Moonwan ties the golden thread to the chosen home.",
+        "wrong": "Not quite. Moonwan makes the way after Xiaoli chooses."
+      },
+      {
+        "q": "What does Mama use to hold Xiaoli?",
+        "options": [
+          {
+            "word": "A yellow blanket",
+            "label": "A yellow blanket",
+            "image": "art:mama.webp"
+          },
+          {
+            "word": "A blue satchel",
+            "label": "A blue satchel",
+            "image": "art:xiaoli-page1.webp"
+          },
+          {
+            "word": "A star ticket",
+            "label": "A star ticket",
+            "image": "art:p8-star-ticket-cutout.webp"
+          }
+        ],
+        "answer": 0,
+        "right": "That’s right! Mama wraps Xiaoli in a soft yellow blanket.",
+        "wrong": "Not quite. Mama has a yellow blanket ready for Xiaoli."
+      }
+    ]
+  },
+  "pins": [
+    {
+      "id": "xiaoli",
+      "asset": "xiaoli.webp",
+      "name": "小栗星星牌 Pin",
+      "page": 0,
+      "near": "name-star",
+      "offset": [
+        0.14,
+        0,
+        0.08
+      ]
+    },
+    {
+      "id": "moonwan",
+      "asset": "moonwan.webp",
+      "name": "月弯 Pin",
+      "page": 1,
+      "near": "cloud-gate",
+      "offset": [
+        0.14,
+        0,
+        0.08
+      ]
+    },
+    {
+      "id": "tuantuan",
+      "asset": "tuantuan.webp",
+      "name": "团团云船 Pin",
+      "page": 2,
+      "near": "cloud-boat",
+      "offset": [
+        0.14,
+        0,
+        0.08
+      ]
+    },
+    {
+      "id": "jiujiu",
+      "asset": "jiujiu.webp",
+      "name": "啾啾指路 Pin",
+      "page": 5,
+      "near": "mama-window",
+      "offset": [
+        0.14,
+        0,
+        0.08
+      ]
+    },
+    {
+      "id": "mama",
+      "asset": "mama.webp",
+      "name": "妈妈 Pin",
+      "page": 9,
+      "near": "mama-holding",
+      "offset": [
+        0.14,
+        0,
+        0.08
+      ]
+    }
+  ]
+}

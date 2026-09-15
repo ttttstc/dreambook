@@ -1,4 +1,4 @@
-export const FREE_BOOK_IDS=Object.freeze(['otto-shy-moon','nia-runaway-kite','fin-glowing-sea']);
+export const FREE_BOOK_IDS=Object.freeze(['otto-shy-moon','nia-runaway-kite','fin-glowing-sea','xiao-li-chooses-mama']);
 export const isFreeBook=id=>FREE_BOOK_IDS.includes(id);
 export function isPublicAsset(file) {
   if(file.startsWith('public/'))return true;

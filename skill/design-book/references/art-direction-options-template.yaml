@@ -1,0 +1,55 @@
+schemaVersion: dreambook-art-direction/v1
+bookId: example-book
+storyAnalysis:
+  theme: ""
+  emotionCurve: []
+  world: ""
+  culturalContext: ""
+  protagonist: ""
+  ageRange: ""
+  narrativePace: ""
+  sensoryKeywords: []
+options:
+  - id: direction-a
+    label: ""
+    role: natural-match
+    rationale: ""
+    analysisRefs: []
+    differenceAxes: []
+    tradeoffs: []
+    visual:
+      medium: ""
+      texture: ""
+      edge: ""
+      lighting: ""
+      depth: ""
+      palette: []
+      composition: ""
+    motionLanguage:
+      character: ""
+      environment: ""
+      transition: ""
+      interaction: ""
+      avoid: []
+    typography:
+      fontFamily: ""
+      fallbackFamily: ""
+      weight: ""
+      sizeRange: ""
+      letterSpacing: ""
+      placement: ""
+      decorativeLayer: ""
+    culturalDirection:
+      setting: null
+      anchors: []
+      avoid: []
+      rationale: ""
+    runtime:
+      substrate: layered-2d
+      layerBudget: 4-6
+      primitives: [translate, rotate, scale, sway, path, fold, gradient]
+    conceptBoard:
+      required: true
+      outputPath: null
+      contents: [hero, representative-scene, palette, material, title-layout]
+    risks: []

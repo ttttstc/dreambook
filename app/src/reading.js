@@ -10,16 +10,46 @@ export function vocabKey(text) {
   return String(text || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
 }
 
+const MARKER = /\{([^{}:]+)(?::([^{}]+))?\}/g;
+const LEADING_PUNCTUATION = /^\s*([，。！？；：、）》】』」’”.,!?;:'"]+)/;
+
+/**
+ * Split display text and semantic markers without assuming whitespace around a marker.
+ * In particular, `...{云阶:path/build}。{月弯:moonwan/hold}...` must become two
+ * linked words and never expose the second marker as visible text.
+ */
 export function tokenize(text) {
-  return text.split(/\s+/).filter(Boolean).map((raw, index) => {
-    const m = raw.match(/^([^{]*)\{([^}:]+)(?::([^}]+))?\}(.*)$/);
-    if (m) {
-      const [target, action] = (m[3] || cleanWord(m[2])).split("/");
-      // underscores keep a phrase ("s'il_vous_plaît") as one token; they read as spaces
-      return { index, text: (m[1] + m[2] + m[4]).replace(/_/g, " "), link: target, action: action || null, clean: cleanWord(m[2]), braced: true };
+  const tokens = [];
+  let cursor = 0;
+  let previousMarker = null;
+
+  const appendPlain = (value) => {
+    if (!value) return;
+    let plain = value;
+    if (previousMarker) {
+      const punctuation = plain.match(LEADING_PUNCTUATION);
+      if (punctuation) {
+        previousMarker.text += punctuation[1];
+        plain = plain.slice(punctuation[0].length);
+      }
+      previousMarker = null;
     }
-    return { index, text: raw.replace(/_/g, " "), link: null, clean: cleanWord(raw) };
-  });
+    for (const raw of plain.split(/\s+/).filter(Boolean)) {
+      tokens.push({ text: raw.replace(/_/g, " "), link: null, action: null, clean: cleanWord(raw), braced: false });
+    }
+  };
+
+  for (const match of text.matchAll(MARKER)) {
+    appendPlain(text.slice(cursor, match.index));
+    const label = match[1];
+    const [target, action] = (match[2] || cleanWord(label)).split("/");
+    const token = { text: label.replace(/_/g, " "), link: target, action: action || null, clean: cleanWord(label), braced: true };
+    tokens.push(token);
+    previousMarker = token;
+    cursor = match.index + match[0].length;
+  }
+  appendPlain(text.slice(cursor));
+  return tokens.map((token, index) => ({ index, ...token }));
 }
 
 export class Reading {

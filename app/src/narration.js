@@ -11,6 +11,41 @@ import { assetUrl } from "./assets.js";
 
 const STOP_PUNCT = /[.!?]["”']?$/;
 const PHRASE_PUNCT = /[,.!?;:]["”']?$/;
+const DISPLAY_MARKER = /\{([^{}:]+)(?::([^{}]+))?\}/g;
+
+/* P7 keeps multi-word labels inside one linked reading token. The narrator must use the
+   same index space for that page or a later action can land on the wrong object. */
+function markerAwareWords(text) {
+  const words = [];
+  let cursor = 0;
+  let previousMarker = -1;
+  const appendPlain = (value) => {
+    if (!value) return;
+    let plain = value;
+    if (previousMarker >= 0) {
+      const punctuation = plain.match(/^\s*([，。！？；：、）》】』」’”.,!?;:'"]+)/);
+      if (punctuation) {
+        words[previousMarker] += punctuation[1];
+        plain = plain.slice(punctuation[0].length);
+      }
+      previousMarker = -1;
+    }
+    for (const raw of plain.split(/\s+/).filter(Boolean)) words.push(raw.replace(/_/g, " "));
+  };
+  for (const match of text.matchAll(DISPLAY_MARKER)) {
+    appendPlain(text.slice(cursor, match.index));
+    words.push(match[1].replace(/_/g, " "));
+    previousMarker = words.length - 1;
+    cursor = match.index + match[0].length;
+  }
+  appendPlain(text.slice(cursor));
+  return words;
+}
+
+function languageMatches(voice, language, baseLanguage) {
+  const tag = String(voice?.lang || "").toLowerCase().replace("_", "-");
+  return tag === language.toLowerCase() || tag.startsWith(`${baseLanguage.toLowerCase()}-`) || tag === baseLanguage.toLowerCase();
+}
 
 export function cleanWord(word) {
   return String(word).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9']/g, "");
@@ -241,7 +276,7 @@ export class Narrator {
 
   pageText(pageIndex) {
     const pages = this.story.pages;
-    if (pageIndex < pages.length) return pages[pageIndex].text.replace(/\{([^}:]+)(?::[^}]+)?\}/g, "$1");
+    if (pageIndex < pages.length) return pages[pageIndex].text.replace(/\{([^}:]+)(?::[^}]+)?\}/g, "$1").replace(/_/g, " ");
     const end = this.story.end;
     return `${end.heading}. ${end.text} ${end.prompt}`;
   }
@@ -251,7 +286,7 @@ export class Narrator {
   words(pageIndex) {
     const pages = this.story.pages;
     const text = pageIndex < pages.length ? pages[pageIndex].text : `${this.story.end.text} ${this.story.end.prompt}`;
-    return text.replace(/\{([^}:]+)(?::[^}]+)?\}/g, "$1").split(/\s+/).filter(Boolean);
+    return markerAwareWords(text);
   }
 
   /** Resolve audio + timings for a page with the active provider (falls back down the chain). */
@@ -270,7 +305,7 @@ export class Narrator {
           this.onStatus(t("openaiUnavailable"));
         }
       }
-      if (provider !== "browser") {
+      if (provider !== "browser" && this.story.narrator?.bundled?.enabled !== false) {
         try {
           return await this.prepareBundled(pageIndex, words);
         } catch (error) {
@@ -439,6 +474,7 @@ export class Narrator {
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.rate = 0.86;
     utterance.pitch = 1.05;
+    utterance.lang = this.languageTag();
     const voice = this.browserVoice();
     if (voice) utterance.voice = voice;
     const cur = { page: pageIndex, utterance, words, provider: "browser", position: 0 };
@@ -466,17 +502,32 @@ export class Narrator {
   browserVoice() {
     const voices = speechSynthesis.getVoices();
     if (!voices.length) return null;
+    const language = this.languageTag();
+    const baseLanguage = language.split("-")[0];
     const wanted = this.settings.browserVoice;
     if (wanted) {
       const v = voices.find((x) => x.name === wanted);
-      if (v) return v;
+      if (v && languageMatches(v, language, baseLanguage)) return v;
     }
-    const preferred = ["Samantha", "Karen", "Moira", "Google UK English Female", "Google US English", "Daniel"];
+    const preferred = baseLanguage === "zh"
+      ? ["Microsoft Xiaoxiao Online", "Microsoft Huihui", "Ting-Ting", "Google 普通话", "Google Chinese"]
+      : baseLanguage === "ja"
+        ? ["Microsoft Nanami Online", "Kyoko", "O-Ren", "Google 日本語"]
+        : baseLanguage === "fr"
+          ? ["Amelie", "Thomas", "Google français"]
+          : baseLanguage === "es"
+            ? ["Monica", "Paulina", "Google español"]
+            : ["Samantha", "Karen", "Moira", "Google UK English Female", "Google US English", "Daniel"];
     for (const name of preferred) {
-      const v = voices.find((x) => x.name === name);
+      const v = voices.find((x) => x.name === name && languageMatches(x, language, baseLanguage));
       if (v) return v;
     }
-    return voices.find((v) => v.lang && v.lang.startsWith("en")) || voices[0];
+    return voices.find((v) => languageMatches(v, language, baseLanguage)) || voices[0];
+  }
+
+  languageTag() {
+    const language = this.story?.lang || "en";
+    return ({ zh: "zh-CN", ja: "ja-JP", fr: "fr-FR", es: "es-ES", en: "en-US" })[language] || "en-US";
   }
 
   /* ---------- single words ---------- */
@@ -549,6 +600,13 @@ export class Narrator {
   async say(text, { instructions = "Say this warmly and clearly, like a storyteller introducing a friend to a child. Just the words, no extras.", clip = null } = {}) {
     text = String(text || "").trim();
     if (!text) return;
+    const languageInstructions = {
+      zh: "用标准普通话，轻柔、清楚、慢一点地读给小朋友听。只读这些字，不要读提示词或解释。",
+      ja: "Use clear, gentle standard Japanese for a young child. Say only these words, with no prompt or explanation.",
+      fr: "Use clear, gentle standard French for a young child. Say only these words, with no prompt or explanation.",
+      es: "Use clear, gentle standard Spanish for a young child. Say only these words, with no prompt or explanation.",
+    };
+    instructions = languageInstructions[this.story?.lang] || instructions;
     // a clip made ahead of time (tools/voice_lines.py) plays first; a missing one costs one 404
     if (clip && await this.playClip(clip)) return;
     await this.checkServer().catch(() => null);
@@ -615,6 +673,7 @@ export class Narrator {
     const u = new SpeechSynthesisUtterance(text);
     u.rate = 0.8;
     u.pitch = 1.08;
+    u.lang = this.languageTag();
     const voice = this.browserVoice();
     if (voice) u.voice = voice;
     speechSynthesis.cancel();

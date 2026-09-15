@@ -17,3 +17,25 @@ Thumbs.db
 !.dev.vars.example
 .env*
 !.env.example
+
+# Dreambook worktree and external-artifact outputs
+.tmp-*/
+app/books/*/.dreambook/create-book-state.yaml
+app/books/*/source/generation/
+app/books/*/source/verification/
+app/books/*/source/*-asset-prep.json
+app/books/*/source/*-checkpoint.md
+app/books/*/source/pace-normalization.json
+app/books/*/source/quality-audit.json
+app/books/*/source/verification-report.yaml
+app/books/*/source/voice-validation.json
+app/books/*/audio/*-prompt.json
+app/books/*/words/sheets/
+app/books/xiao-li-chooses-mama/art/sky-nursery-page1.webp
+app/books/xiao-li-chooses-mama/art/xiaoli.webp
+app/books/xiao-li-chooses-mama/art/mama-window-page6.webp
+app/books/xiao-li-chooses-mama/art/window-room-page6.webp
+app/books/xiao-li-chooses-mama/art/third-window-page6.webp
+app/books/xiao-li-chooses-mama/source/prompts/cover-main-v2.md
+skill/verify-book/references/reference-measurements.json
+scripts/*xiaoli*

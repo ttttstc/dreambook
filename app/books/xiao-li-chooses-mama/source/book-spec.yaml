@@ -1,0 +1,796 @@
+schemaVersion: dreambook/v1
+book:
+  id: xiao-li-chooses-mama
+  workingTitle: 我在天上找妈妈
+  defaultLanguage: en
+  supportedTextLanguages: [en, zh, ja, fr, es]
+  voiceLanguages: [en, zh, ja]
+  ageRange: 4-6
+  readingLevel: preschool read-aloud
+  theme: a fox cub in the sky chooses his earthly fox mama
+  learningGoals:
+    - follow a simple rule and use visible clues to make a choice
+    - name feelings of wondering, listening, choosing, and welcome
+    - connect a warm voice and caring actions with the feeling of home
+  pageTarget: 10
+
+artDirection:
+  baseStyle: dreambook-paper-pop-up
+  mood: [tender, hopeful, quietly magical, safe]
+  palette: [midnight blue, lavender, warm amber, fox orange, cream, moss green]
+  illustration:
+    medium: gouache-picture-book
+    texture: tactile-paper
+    detail: medium
+    lighting: warm-soft
+  composition:
+    depthLayers: 3
+    whitespace: balanced
+  references:
+    - app/books/otto-shy-moon/art/stars-sky.jpg
+    - app/books/otto-shy-moon/pins/moon.png
+    - app/books/nia-runaway-kite/art/cover.jpg
+
+bookAppearance:
+  coverConcept: 小栗坐在云上，金色星星和一条通往地面的光线把视线引向远处温暖的小屋；一眼看懂“在天上选择地上的妈妈”。
+  clothColor: '#31466d'
+  spineColor: '#25345f'
+  endpaper:
+    base: '#fff0cf'
+    ink: '#d66a45'
+    pattern: small stars and fox-tail curls
+  hoverWall:
+    concept: low-contrast midnight-blue paper sky with a soft amber path of stars toward a tiny warm window
+    lowContrast: true
+    noText: true
+  assetStyle:
+    referenceBookIds: [otto-shy-moon, nia-runaway-kite, fin-glowing-sea]
+    coverAspectRatio: 0.75
+    backgroundAspectRatio: 1.34
+    pinVisualSystem: paper-enamel-badge
+
+characters:
+  - id: xiaoli
+    displayName: 小栗
+    species: fox
+    role: protagonist
+    relation: null
+    visualIdentity: small russet-orange fox cub with cream muzzle and chest, oversized ears, fluffy cream-tipped tail, and a sky-blue satchel
+    personality: [curious, tender, brave, attentive]
+    silhouette: upright fox cub with oversized ears and one large curled tail
+    signatureFeatures: [cream tail tip, sky-blue satchel, ears that lift when he hears his name]
+    motionProfile:
+      energy: medium
+      movementStyle: soft-and-bouncy with attentive pauses
+      signatureMotions:
+        curious: ear-lift-and-head-tilt
+        unsure: small-step-back-and-look
+        determined: two-step-hop-forward
+        happy: tail-curl-and-nuzzle
+    assetBudget:
+      startingCoreImages: 1
+      expansionRationale: "优先用同一小栗主角图配合 Three.js 位移、倾斜、弹簧和状态变化；只有剧情状态无法通过运行时表达时才增加角色图。"
+    visualGroups:
+      - id: sky-ready
+        plotUse: pages 1-3; introduce the choice and travel toward the three windows
+        pages: [1, 2, 3]
+        pose: upright, satchel close, looking outward
+        expression: curious-and-hopeful
+        props: [blue-satchel, name-star]
+        assetIds: [xiaoli]
+      - id: listening-choice
+        plotUse: pages 4-7; listen to candidate homes, compare clues, and place a paw on the chosen light
+        pages: [4, 5, 6, 7]
+        pose: ears lifted, body leaning toward a window, one paw reaching forward
+        expression: attentive-then-determined
+        props: [blue-satchel, name-star]
+        assetIds: [xiaoli]
+      - id: homecoming
+        plotUse: pages 8-10; follow the golden thread down and settle into Mama's embrace
+        pages: [8, 9, 10]
+        pose: forward glide, then curled nuzzle
+        expression: relieved-and-warm
+        props: [star-ticket, yellow-blanket]
+        assetIds: [xiaoli]
+
+  - id: moonwan
+    displayName: 月弯
+    species: crescent-moon spirit
+    role: sky guide
+    relation: null
+    visualIdentity: small ivory crescent moon with a deep-blue cape and one golden star clasp
+    personality: [patient, observant, reassuring]
+    silhouette: smiling crescent with a floating cape
+    signatureFeatures: [blue cape, golden star clasp]
+    motionProfile:
+      energy: low
+      movementStyle: slow floating arcs
+      signatureMotions:
+        explain: gentle-rise-and-point
+        guide: slow-glide
+        reassure: soft-glow
+    assetBudget:
+      startingCoreImages: 1
+      expansionRationale: "月弯的解释、指引和系线动作优先由同一角色图配合漂浮、指向和发光表达。"
+    visualGroups:
+      - id: guide
+        plotUse: pages 1-2 and 7-8; explain the rule, reveal the choice, and make the route
+        pages: [1, 2, 7, 8]
+        pose: open cape, one point toward Earth or the thread
+        expression: calm-smile
+        props: [cloud-gate, golden-thread, star-ticket]
+        assetIds: [moonwan]
+      - id: thread-maker
+        plotUse: page 7; tie the route only after Xiaoli chooses
+        pages: [7]
+        pose: both hands drawing a golden line downward
+        expression: focused-and-gentle
+        props: [golden-thread]
+        assetIds: [moonwan]
+
+  - id: tuantuan
+    displayName: 团团
+    species: cloud spirit
+    role: sky friend
+    relation: null
+    visualIdentity: lavender-white cloud child with a purple bow and a tiny golden bell
+    personality: [playful, encouraging, warm]
+    silhouette: round layered cloud with two little paper arms
+    signatureFeatures: [purple bow, golden bell]
+    motionProfile:
+      energy: medium
+      movementStyle: puff-and-bob
+      signatureMotions:
+        invite: buoyant-bounce
+        clear: soft-puff
+        build: three-small-puffs
+    assetBudget:
+      startingCoreImages: 1
+      expansionRationale: "团团的鼓腮、吹气和云船/云阶效果优先由 Three.js 程序化云朵表达。"
+    visualGroups:
+      - id: cloud-boat
+        plotUse: page 3; make a safe boat and carry Xiaoli toward the windows
+        pages: [3]
+        pose: puffing cheeks, arms wide
+        expression: playful
+        props: [cloud-boat, tiny-bell]
+        assetIds: [tuantuan]
+      - id: cloud-path
+        plotUse: pages 5 and 8; clear the view and puff stepping clouds after the choice
+        pages: [5, 8]
+        pose: leaning into a puff
+        expression: helpful-and-proud
+        props: [cloud-puffs]
+        assetIds: [tuantuan]
+
+  - id: jiujiu
+    displayName: 啾啾
+    species: swallow
+    role: sky friend
+    relation: null
+    visualIdentity: tiny golden-brown swallow with blue-gray wing tips and a star-feather charm
+    personality: [alert, kind, brave]
+    silhouette: small swallow with open wings and a long forked tail
+    signatureFeatures: [blue-gray wings, star-feather charm]
+    motionProfile:
+      energy: high
+      movementStyle: quick arcs with soft hovering pauses
+      signatureMotions:
+        listen: wing-fold-and-tilt
+        point: short-loop-flight
+        lead: gentle-dive-and-rise
+    assetBudget:
+      startingCoreImages: 1
+      expansionRationale: "啾啾的侦察、盘旋和带路优先由同一燕子图配合路径运动表达。"
+    visualGroups:
+      - id: window-scout
+        plotUse: pages 4-6; scout the three windows and point out the matching fox clues
+        pages: [4, 5, 6]
+        pose: hovering with one wing pointing
+        expression: alert-and-kind
+        props: [star-feather]
+        assetIds: [jiujiu]
+      - id: thread-leader
+        plotUse: page 9; lead Xiaoli along the chosen route
+        pages: [9]
+        pose: wings swept forward in a gentle dive
+        expression: encouraging
+        props: [star-feather]
+        assetIds: [jiujiu]
+
+  - id: mama
+    species: fox
+    role: earthly parent
+    relation:
+      type: mother
+      of: xiaoli
+    visualIdentity: russet-orange adult vixen with cream chest, moss-green shawl, cream-tipped tail, and a yellow blanket prepared for Xiaoli
+    personality: [patient, welcoming, steady]
+    silhouette: upright adult fox with broad soft tail and gentle open arms
+    signatureFeatures: [moss-green shawl, cream tail tip, yellow blanket]
+    motionProfile:
+      energy: low
+      movementStyle: slow open-armed sway
+      signatureMotions:
+        wait: gentle-rock
+        welcome: open-arms-and-step-forward
+        hold: curl-tail-and-nuzzle
+    assetBudget:
+      startingCoreImages: 1
+      expansionRationale: "妈妈的等待、张臂和抱住小栗是不同剧情状态；先用程序化位置/姿态表达，确实无法表达时再增加派生图。"
+    visualGroups:
+      - id: waiting-window
+        plotUse: pages 6-7; be visible at the chosen window with a fox tail and yellow blanket as clues
+        pages: [6, 7]
+        pose: standing beside the warm window, blanket folded on one arm
+        expression: patient-and-hopeful
+        props: [yellow-blanket]
+        assetIds: [mama]
+      - id: open-arms
+        plotUse: page 9; receive Xiaoli at the end of the golden thread
+        pages: [9]
+        pose: both arms open, blanket set aside
+        expression: bright-welcome
+        props: []
+        assetIds: [mama-open]
+      - id: holding-home
+        plotUse: page 10; wrap Xiaoli in the yellow blanket and complete the promise of home
+        pages: [10]
+        pose: seated curl holding Xiaoli close beneath the blanket
+        expression: peaceful
+        props: [yellow-blanket]
+        assetIds: [mama-holding]
+
+story:
+  premise: 小狐狸小栗住在天上，今天要为自己选择地上的狐狸妈妈；他遵守月弯的规则，给三座地上的小屋送出自己的名字，听见并看见回应后做出选择。
+  arc:
+    setup: 小栗知道自己今天要去地上选择妈妈，月弯告诉他寻找回应名字的暖屋。
+    development: 团团带小栗乘云船，啾啾和他一起听三座小屋的不同声音；前两座没有回应小栗的名字。
+    climax: 第三座小屋传来“回家吧，小栗”，窗里露出狐狸妈妈和为他准备的黄色小毯子，小栗据此选择。
+  resolution: 月弯把金线系到被选中的家，团团铺路，啾啾带路，妈妈张开双臂接住小栗。
+  beatPlan:
+    beats:
+      - setup
+      - rule-and-candidates
+      - attempt
+      - first-nonmatch
+      - second-nonmatch-and-obstacle
+      - reveal-and-evidence
+      - choice-and-consequence
+      - route-and-homecoming
+      - embrace-and-resolution
+    turningPoints:
+      - 前两座小屋提供有趣但不匹配的声音，选择不能靠第一印象完成
+      - 第三座小屋用名字回应、狐狸尾巴和黄色小毯子形成可验证证据
+
+pages:
+# Page text is canonical design prose; localized runtime text and semantic markers live in lang/*.json.
+  - number: 1
+    sceneId: sky-nursery
+    beat: 小栗知道今天要去地上选择妈妈，并拿起写着自己名字的星星牌。
+    emotion: curious-and-hopeful
+    visual:
+      colorPhase: midnight-to-amber
+      motionIntent: star house glows, Xiaoli crosses the cloud platform, then lifts the name star
+      primaryFocus: star-house
+      changes:
+        - 星星牌从身侧抬起并点亮小栗周围的暖光
+        - 暖光把视线从星星小屋带到云台，三座远处小屋仍作为预示
+    continuity:
+      startsFrom: 故事开始，小栗还在天上的星星小屋旁
+      immediateGoal: 明白今天的任务并准备出发
+      observableChange: 小栗从小屋门边走到云台中央，举起写着“小栗”的星星牌
+      leadsTo: 月弯需要向小栗说明怎样找到合适的家
+    text:
+      en: 'Xiaoli lived in a little star house above the clouds. Today he would go down and choose his mama. He picked up his name star. “I am ready to look.”'
+    scene:
+      background: sky-nursery
+      depthIntent: hero-front-left; name-star-front; sky-back
+      richnessPlan:
+        backgroundDetail: 深蓝纸纹天空、厚薄相间的云海和远处三盏小屋窗灯
+        focalObject: cloud-platform
+        supportingObjects: [star-house, name-star]
+        depthLayers: [sky-back, cloud-platform-mid, star-house-mid, hero-front, badge-front]
+      backgroundConstraints: {aspectRatio: 1.34, safeZones: [hero-left, text-right, platform-center], bakedInteractiveObjects: []}
+      characterVisualFit:
+        - {characterId: xiaoli, visualGroup: sky-ready, pose: standing-on-cloud-platform, props: [blue-satchel, name-star]}
+    heroIntent:
+      idle: [soft-breath, blink, ear-lift]
+      storyBeats:
+        - id: look-to-star-house
+          visualChange: 小栗留在云台上抬头看向天上的星星小屋，耳朵随窗光抬起
+        - id: step-onto-cloud-platform
+          visualChange: 小栗从小屋门边走到宽阔的云台中央，准备出发
+        - id: lift-name-star
+          visualChange: 小栗把写着自己名字的星星牌举到胸前，星星牌闪亮
+    assetNeeds: [sky-nursery, xiaoli, cloud-platform, star-house, name-star]
+  - number: 2
+    sceneId: window-map
+    beat: 月弯说明寻找规则：给三座地上的小屋送出名字，能回应名字的小屋才是候选家。
+    emotion: attentive
+    visual:
+      colorPhase: amber-reveal
+      motionIntent: gate opens, three homes reveal, window lights blink in sequence
+      primaryFocus: candidate-windows
+      changes:
+        - 云门打开，三座小屋按左中右依次亮起并形成可比较的候选组
+        - 窗灯闪烁把规则说明落到三个可见对象上
+    continuity:
+      startsFrom: 小栗已经准备好，但还不知道如何判断哪座小屋属于他的家
+      immediateGoal: 听懂选择妈妈的简单规则
+      observableChange: 月弯打开云门，三座不同的地上小屋出现在云门下方
+      leadsTo: 小栗需要乘云船靠近每一座小屋逐个问候
+    text:
+      en: 'Moonwan opened the cloud gate. Three little homes glowed below. “Send your name to the window of each home,” said Moonwan. “The home whose window answers ‘Xiaoli’ can be yours.”'
+    scene:
+      background: window-map
+      depthIntent: hero-left; three-homes-mid; earth-back
+      richnessPlan:
+        backgroundDetail: 云门下的地面、三座有差异的房屋和远处地平线
+        focalObject: candidate-windows
+        supportingObjects: [cloud-gate, moonwan, badge]
+        depthLayers: [earth-back, homes-mid, gate-front, moonwan-front]
+      backgroundConstraints: {aspectRatio: 1.34, safeZones: [hero-left, homes-center-right, text-top], bakedInteractiveObjects: []}
+      characterVisualFit:
+        - {characterId: xiaoli, visualGroup: sky-ready, pose: leaning-through-gate, props: [name-star]}
+        - {characterId: moonwan, visualGroup: guide, pose: pointing-to-three-homes, props: [cloud-gate]}
+    heroIntent:
+      idle: [soft-breath, blink, look-between-targets]
+      storyBeats:
+        - id: look-at-three-homes
+          visualChange: 小栗转身看向云门下方出现的三座地上小屋
+        - id: ask-name-rule
+          visualChange: 小栗举起名字牌，三座小屋的窗灯同时回应并轻轻闪烁
+    assetNeeds: [window-map, xiaoli, moonwan, cloud-gate, candidate-window-a, candidate-window-b, candidate-window-c]
+  - number: 3
+    sceneId: cloud-boat
+    beat: 团团做好云船，小栗主动上船，开始靠近第一座小屋。
+    emotion: excited
+    visual:
+      colorPhase: amber-to-lavender
+      motionIntent: cloud boat puffs into form, then travels toward first home
+      primaryFocus: boat
+      changes:
+        - 三团云气聚成可承载小栗的云船
+        - 云船向第一座小屋漂近并留下清晰的空间方向
+    continuity:
+      startsFrom: 小栗已经知道要逐座小屋送出自己的名字
+      immediateGoal: 到达第一座小屋并开始问候
+      observableChange: 团团把云吹成船，小栗从门边跳到船上，船驶向第一座小屋
+      leadsTo: 第一座小屋会给出第一个可判断的回应
+    text:
+      en: 'Tuantuan puffed a little cloud boat. Xiaoli climbed in and held up his name star. The boat drifted toward the first home. “Hello. I am Xiaoli.”'
+    scene:
+      background: cloud-boat
+      depthIntent: boat-front; hero-on-boat; first-home-back
+      richnessPlan:
+        backgroundDetail: 分层云海、远处地面和第一座小屋的暖窗
+        focalObject: boat
+        supportingObjects: [tuantuan, badge, candidate-window-a]
+        depthLayers: [sky-back, home-far, boat-mid, hero-front]
+      backgroundConstraints: {aspectRatio: 1.34, safeZones: [hero-center, boat-bottom, home-right], bakedInteractiveObjects: []}
+      characterVisualFit:
+        - {characterId: xiaoli, visualGroup: sky-ready, pose: stepping-onto-boat, props: [name-star]}
+        - {characterId: tuantuan, visualGroup: cloud-boat, pose: puffing-boat, props: [cloud-boat, tiny-bell]}
+    heroIntent:
+      idle: [soft-breath, satchel-sway, tail-sway]
+      storyBeats:
+        - id: hop-aboard
+          visualChange: 小栗跳上团团吹出的云船，云船向上轻轻弹起
+        - id: drift-to-first-window
+          visualChange: 小栗乘云船向第一座小屋漂近
+    assetNeeds: [cloud-boat, xiaoli, tuantuan, name-star, candidate-window-a]
+  - number: 4
+    sceneId: first-window
+    beat: 第一座小屋回应了餐具声，却没有回应小栗的名字。
+    emotion: curious-then-unsure
+    visual:
+      colorPhase: curious-to-muted
+      motionIntent: spoon sound creates a small warm pulse, then name star stays dark
+      primaryFocus: candidate-window-a
+      changes:
+        - 勺子敲击使第一座窗灯短暂变亮，但名字牌保持暗色
+        - 小栗退半步，第一座小屋从候选焦点降为生活线索
+    continuity:
+      startsFrom: 云船已经来到第一座小屋前
+      immediateGoal: 给第一座小屋送出名字，听清回应
+      observableChange: 小栗靠近小屋窗灯，屋里响起勺子碰碗的叮当声，名字牌没有发光
+      leadsTo: 小栗知道第一座小屋不是回应他的家，需要去听下一座
+    text:
+      en: 'Xiaoli sent his name to the first home. Inside came a bright clink-clink of a spoon. It was a busy home, but the name star stayed quiet. “Not this home,” said Jiujiu.'
+    scene:
+      background: first-window
+      depthIntent: hero-front-left; home-front-right; earth-room-back
+      richnessPlan:
+        backgroundDetail: 窗内餐桌剪影、暖墙、云船和远处夜色
+        focalObject: candidate-window-a
+        supportingObjects: [spoon, jiujiu, badge, cloud-boat]
+        depthLayers: [room-back, window-mid, spoon-front, hero-front]
+      backgroundConstraints: {aspectRatio: 1.34, safeZones: [hero-left, home-right, text-top], bakedInteractiveObjects: []}
+      characterVisualFit:
+        - {characterId: xiaoli, visualGroup: listening-choice, pose: leaning-to-window, props: [name-star]}
+        - {characterId: jiujiu, visualGroup: window-scout, pose: wing-point-to-quiet-star, props: [star-feather]}
+    heroIntent:
+      idle: [soft-breath, ears-listen, small-uncertain-step]
+      storyBeats:
+        - id: lean-to-first-window
+          visualChange: 小栗转身看向第一座小屋，耳朵竖起
+        - id: small-step-back
+          visualChange: 第一盏灯没有回应，小栗退半步并露出疑惑表情
+    assetNeeds: [first-window, xiaoli, jiujiu, cloud-boat, candidate-window-a, spoon-signal]
+  - number: 5
+    sceneId: second-window
+    beat: 第二座小屋有风铃声，仍然没有回应小栗的名字；团团吹开挡住第三座小屋的云。
+    emotion: patient-and-determined
+    visual:
+      colorPhase: muted-to-clearing
+      motionIntent: bells ring without name response, then cloud blocker clears to reveal final home
+      primaryFocus: candidate-window-b
+      changes:
+        - 风铃亮点回应但名字牌不亮，第二座小屋只留下生活线索
+        - 云团向两侧散开，第三座小屋从遮挡中完整露出
+    continuity:
+      startsFrom: 第一座小屋没有回应，小栗还剩两座小屋要听
+      immediateGoal: 检查第二座小屋并看清最后一座小屋
+      observableChange: 第二座小屋的风铃响起但名字牌仍不亮，团团吹走云团露出第三座暖屋
+      leadsTo: 第三座小屋终于清楚可见，小栗需要认真听最后一次
+    text:
+      en: 'The second home answered with tinkly bells, not Xiaoli’s name. Xiaoli took a slow breath. A cloud covered the last home. “I can wait,” he said. Tuantuan puffed the cloud away.'
+    scene:
+      background: second-window
+      depthIntent: hero-center; second-home-left; covered-third-home-right
+      richnessPlan:
+        backgroundDetail: 第二座小屋、遮挡云、远处第三座暖窗和云船
+        focalObject: clouds
+        supportingObjects: [candidate-window-b, candidate-window-c, bells, tuantuan]
+        depthLayers: [sky-back, homes-back, cloud-mid, hero-front, bells-front]
+      backgroundConstraints: {aspectRatio: 1.34, safeZones: [hero-center, homes-left-right, text-top], bakedInteractiveObjects: []}
+      characterVisualFit:
+        - {characterId: xiaoli, visualGroup: listening-choice, pose: patient-paw-on-satchel, props: [name-star]}
+        - {characterId: tuantuan, visualGroup: cloud-path, pose: puffing-cloud-away, props: [cloud-puffs]}
+    heroIntent:
+      idle: [soft-breath, blink, wait-sway]
+      storyBeats:
+        - id: wait-for-second-answer
+          visualChange: 小栗转向第二座小屋，耐心等待风铃声
+        - id: turn-to-covered-light
+          visualChange: 云被吹开，第三座小屋从遮挡后露出来
+    assetNeeds: [second-window, xiaoli, tuantuan, candidate-window-b, candidate-window-c, cloud-blocker, cloud-puffs]
+  - number: 6
+    sceneId: third-window
+    beat: 第三座小屋回应小栗的名字，并露出狐狸妈妈、狐狸尾巴和黄色小毯子。
+    emotion: moved-and-certain
+    visual:
+      colorPhase: warm-reveal
+      motionIntent: final window brightens, mama clues reveal, name star and room light synchronize
+      primaryFocus: mama
+      changes:
+        - 妈妈、狐狸尾巴和黄色小毯子从暖窗中显现
+        - 名字牌与第三座窗灯同步变亮，把声音回应和照顾线索连成证据
+    continuity:
+      startsFrom: 团团吹开云，第三座小屋终于清楚可见
+      immediateGoal: 听清第三座小屋的回应并确认画面里的照顾线索
+      observableChange: 屋里传来“回家吧，小栗”，狐狸妈妈举起黄色小毯子，名字牌亮起来
+      leadsTo: 证据已经足够，小栗可以做出自己的选择
+    text:
+      en: 'The last home glowed. A warm voice called, “Come home, Xiaoli.” Jiujiu saw a fox tail and a yellow blanket by the window. Xiaoli’s name star shone. “This home knows me.”'
+    scene:
+      background: third-window
+      depthIntent: hero-left; chosen-home-right; mama-silhouette-mid
+      richnessPlan:
+        backgroundDetail: 暖屋窗框、室内软影、云层边缘和地面夜色
+        focalObject: mama
+        supportingObjects: [candidate-window-c, blanket, tail, jiujiu, badge]
+        depthLayers: [room-back, window-mid, mama-mid, clues-front, hero-front]
+      backgroundConstraints: {aspectRatio: 1.34, safeZones: [hero-left, mama-right, text-top], bakedInteractiveObjects: []}
+      characterVisualFit:
+        - {characterId: xiaoli, visualGroup: listening-choice, pose: leaning-forward-with-lifted-ears, props: [name-star]}
+        - {characterId: jiujiu, visualGroup: window-scout, pose: pointing-to-fox-clues, props: [star-feather]}
+        - {characterId: mama, visualGroup: waiting-window, pose: beside-window-with-blanket, props: [yellow-blanket]}
+    heroIntent:
+      idle: [soft-breath, ears-lift, tail-curl]
+      storyBeats:
+        - id: turn-to-known-voice
+          visualChange: 小栗转向窗里的狐狸妈妈，耳朵和尾巴一起抬起
+        - id: reach-with-paw
+          visualChange: 小栗伸爪靠近名字牌，星星牌与第三盏灯同时变亮
+    assetNeeds: [third-window, xiaoli, jiujiu, mama, candidate-window-c, mama-window, yellow-blanket, name-star]
+  - number: 7
+    sceneId: choice-board
+    beat: 小栗根据回应名字、狐狸尾巴和黄色小毯子三个线索，亲口选择第三座小屋；月弯才系上金线。
+    emotion: determined-and-joyful
+    visual:
+      colorPhase: comparison-to-gold
+      motionIntent: three clues replay as focused pulses, then chosen home warms and thread rises
+      primaryFocus: candidate-window-c
+      changes:
+        - 勺子、风铃和第三座小屋的线索依次回放，选择依据清楚可见
+        - 前两座降暗，第三座转暖，金线从选择的家向天空升起
+    continuity:
+      startsFrom: 第三座小屋已经给出名字回应和狐狸妈妈的照顾线索
+      immediateGoal: 对照三座小屋，亲口说出自己的选择
+      observableChange: 两座未回应的小屋变暗，第三座小屋变暖，小栗把爪子放到第三座小屋的光里
+      leadsTo: 选择完成，月弯可以把天上的路系到这个家
+    text:
+      en: 'Xiaoli listened again: the first home had a spoon sound, and the second had bells. He lifted his name star; the third home’s warm light brightened. “Xiaoli, come here!” Xiaoli reached out and touched the beam. “I choose this fox Mama!” Moonwan linked the name star to the third home with the golden thread, and the thread stretched all the way down through the clouds.'
+    scene:
+      background: choice-board
+      depthIntent: hero-center-front; three-home-board-mid; thread-back-to-home
+      richnessPlan:
+        backgroundDetail: 三座可比较的小屋、线索图标、天空留白
+        focalObject: candidate-window-c
+        supportingObjects: [candidate-window-a, candidate-window-b, thread, moonwan, mama]
+        depthLayers: [sky-back, homes-mid, thread-mid, hero-front, moonwan-front]
+      backgroundConstraints: {aspectRatio: 1.34, safeZones: [hero-center, board-wide, text-top], bakedInteractiveObjects: []}
+      characterVisualFit:
+        - {characterId: xiaoli, visualGroup: listening-choice, pose: paw-on-third-light, props: [name-star]}
+        - {characterId: moonwan, visualGroup: thread-maker, pose: drawing-thread-down, props: [golden-thread]}
+        - {characterId: mama, visualGroup: waiting-window, pose: warm-window-signal, props: [yellow-blanket]}
+    heroIntent:
+      idle: [soft-breath, look-between-candidates, tail-curl]
+      storyBeats:
+        - id: compare-candidate-lights
+          visualChange: 小栗依次回头比较三座小屋和它们留下的线索
+        - id: place-paw-on-third
+          visualChange: 小栗把爪子放进第三座小屋的光里，前两座变暗，金线被系起
+    assetNeeds: [choice-board, xiaoli, moonwan, mama, candidate-window-a, candidate-window-b, candidate-window-c, golden-thread]
+  - number: 8
+    sceneId: golden-path
+    beat: 选择后的结果出现：团团吹出云阶，月弯把星星车票交给小栗。
+    emotion: ready-and-relieved
+    visual:
+      colorPhase: gold-route
+      motionIntent: three cloud steps appear sequentially, ticket catches light, thread becomes a living route
+      primaryFocus: path
+      changes:
+        - 三节云阶逐节出现，星星车票在小栗爪中发光
+        - 金线从天空通向暖屋，成为可跟随的回家路径
+    continuity:
+      startsFrom: 金线已经系到被选中的第三座小屋
+      immediateGoal: 准备沿金线去地上的家
+      observableChange: 云阶一节一节出现，星星车票落到小栗手里，金线从天空通向暖屋
+      leadsTo: 小栗可以顺着金线开始下降
+    text:
+      en: 'Because Xiaoli had chosen, Tuantuan puffed three soft cloud steps. Moonwan gave him a star ticket. “The golden thread remembers the home you chose.” Xiaoli took one brave step down.'
+    scene:
+      background: golden-path
+      depthIntent: hero-front; ticket-mid; thread-and-earth-back
+      richnessPlan:
+        backgroundDetail: 天空纵深、远处暖屋、弯曲金线和云阶留白
+        focalObject: path
+        supportingObjects: [thread, ticket, tuantuan, moonwan]
+        depthLayers: [earth-far, thread-back, steps-mid, ticket-front, hero-front]
+      backgroundConstraints: {aspectRatio: 1.34, safeZones: [hero-front, path-center, text-top], bakedInteractiveObjects: []}
+      characterVisualFit:
+        - {characterId: xiaoli, visualGroup: homecoming, pose: first-step-down, props: [star-ticket]}
+        - {characterId: tuantuan, visualGroup: cloud-path, pose: puffing-three-steps, props: [cloud-steps]}
+        - {characterId: moonwan, visualGroup: guide, pose: handing-ticket, props: [star-ticket, golden-thread]}
+    heroIntent:
+      idle: [soft-breath, ticket-sway, hopeful-look-down]
+      storyBeats:
+        - id: accept-star-ticket
+          visualChange: 小栗接住月弯递来的星星车票并低头确认路线
+        - id: take-first-step-down
+          visualChange: 小栗走到逐级出现的云阶前，准备向下迈步
+    assetNeeds: [golden-path, xiaoli, tuantuan, moonwan, golden-thread, cloud-steps, star-ticket]
+  - number: 9
+    sceneId: descent
+    beat: 啾啾带路，小栗顺着金线从天上滑到妈妈的窗前；妈妈张开双臂。
+    emotion: brave-and-eager
+    visual:
+      colorPhase: dawn-descent
+      motionIntent: camera follows the thread downward, dawn tint warms, mama shadow opens into arms
+      primaryFocus: thread
+      changes:
+        - 镜头沿金线向下穿过粉色云层和晨光，小栗的下降方向清楚可见
+        - 妈妈从窗前阴影走到光里，张开清晰的拥抱空间
+    continuity:
+      startsFrom: 云阶和金线已经连到地上的狐狸家
+      immediateGoal: 顺着自己选中的路安全到达妈妈身边
+      observableChange: 小栗沿金线向下滑过朝霞，啾啾在前面带路，妈妈走到窗前张开双臂
+      leadsTo: 小栗已经来到妈妈面前，下一页兑现拥抱和回家
+    text:
+      en: 'Jiujiu flew ahead. Xiaoli slid down the golden thread, past pink clouds and morning light. Below, his fox Mama stepped forward and opened her arms. “Welcome, Xiaoli.”'
+    scene:
+      background: descent
+      depthIntent: hero-on-thread-front; jiujiu-mid; mama-home-back
+      richnessPlan:
+        backgroundDetail: 粉色云海、晨光渐变、地面窗户和金线弧线
+        focalObject: thread
+        supportingObjects: [jiujiu, mama, dawn-clouds, window]
+        depthLayers: [dawn-back, clouds-mid, thread-front, mama-mid, hero-front]
+      backgroundConstraints: {aspectRatio: 1.34, safeZones: [hero-thread, mama-window, text-top], bakedInteractiveObjects: []}
+      characterVisualFit:
+        - {characterId: xiaoli, visualGroup: homecoming, pose: sliding-down-thread, props: [star-ticket]}
+        - {characterId: jiujiu, visualGroup: thread-leader, pose: leading-gentle-dive, props: [star-feather]}
+        - {characterId: mama, visualGroup: open-arms, pose: arms-open-at-home, props: []}
+    heroIntent:
+      idle: [soft-breath, glide-sway, look-down]
+      storyBeats:
+        - id: slide-down-thread
+          visualChange: 小栗沿金线的曲线向下滑行，啾啾在前方带路
+        - id: look-to-open-arms
+          visualChange: 狐狸妈妈走到窗前张开双臂，小栗停在她面前
+    assetNeeds: [descent, xiaoli, jiujiu, mama-open, golden-thread, dawn-clouds]
+  - number: 10
+    sceneId: homecoming
+    beat: 妈妈用黄色小毯子抱住小栗，小栗说出“我选择了你”，家被真正兑现。
+    emotion: safe-and-loved
+    visual:
+      colorPhase: warm-home
+      motionIntent: embrace compresses space, blanket softens the light, thread resolves into a star outside
+      primaryFocus: mama
+      changes:
+        - 黄色小毯子展开并包住小栗，室内光线变柔和安静
+        - 金线在窗外收束成小星星，选择兑现为安全的家
+    continuity:
+      startsFrom: 小栗已经到达妈妈张开的双臂前
+      immediateGoal: 进入妈妈怀里，确认自己选择的家
+      observableChange: 妈妈坐下来把小栗裹进黄色小毯子，小栗靠在她的胸口，金线变成窗外的小星光
+      leadsTo: 故事完成，小栗在自己选择的家里安稳睡着
+    text:
+      en: 'Mama wrapped Xiaoli in the yellow blanket. He tucked his nose into her fur. “I chose you,” he said. Mama smiled. “And I was ready for you.” The golden thread became a little star outside their window.'
+    scene:
+      background: homecoming
+      depthIntent: mama-and-hero-front; blanket-wrap-mid; warm-room-back
+      richnessPlan:
+        backgroundDetail: 温暖房间、窗外星光、床/毯子和软质前景
+        focalObject: mama
+        supportingObjects: [xiaoli, blanket, home-star, window]
+        depthLayers: [room-back, window-mid, embrace-front, blanket-front, star-far]
+      backgroundConstraints: {aspectRatio: 1.34, safeZones: [embrace-center, blanket-front, text-top], bakedInteractiveObjects: []}
+      characterVisualFit:
+        - {characterId: xiaoli, visualGroup: homecoming, pose: curled-nuzzle-in-arms, props: [yellow-blanket]}
+        - {characterId: mama, visualGroup: holding-home, pose: seated-hold-and-nuzzle, props: [yellow-blanket]}
+    heroIntent:
+      idle: [slow-breath, tiny-nuzzle, tail-curl]
+      storyBeats:
+        - id: step-into-arms
+          visualChange: 小栗从妈妈身前靠近她的怀抱，妈妈低头迎接
+        - id: settle-under-blanket
+          visualChange: 黄色小毯子合拢，小栗埋进妈妈的毛毛里，窗外星光亮起
+    assetNeeds: [homecoming, mama-holding, xiaoli-home, yellow-blanket, home-star]
+
+quiz:
+  enabled: true
+  questions:
+    - id: hero
+      question: 故事里的小狐狸是谁？
+      options: [小栗, 月弯, 啾啾]
+      answer: 0
+    - id: rule
+      question: 小栗用什么办法找妈妈？
+      options: [把名字送给三座小屋, 追一颗星星, 只看云的颜色]
+      answer: 0
+    - id: clue
+      question: 哪座小屋回应了小栗的名字？
+      options: [第一座, 第二座, 第三座]
+      answer: 2
+    - id: thread
+      question: 谁把金线系到小栗选择的家？
+      options: [月弯, 团团, 啾啾]
+      answer: 0
+    - id: welcome
+      question: 妈妈用什么抱住小栗？
+      options: [黄色小毯子, 蓝色小包, 星星车票]
+      answer: 0
+
+collectibles:
+  pins:
+    - id: xiaoli
+      name: 小栗星星牌 Pin
+      page: 1
+      near: name-star
+      visualGroup: sky-ready
+      state: holding-name-star
+      visualSystem: paper-enamel-badge
+      mainAsset: pins/xiaoli.png
+      stripAsset: pins/xiaoli-strip.webp
+    - id: moonwan
+      name: 月弯 Pin
+      page: 2
+      near: cloud-gate
+      visualGroup: guide
+      state: pointing-to-three-lights
+      visualSystem: paper-enamel-badge
+      mainAsset: pins/moonwan.png
+      stripAsset: pins/moonwan-strip.webp
+    - id: tuantuan
+      name: 团团云船 Pin
+      page: 3
+      near: cloud-boat
+      visualGroup: cloud-boat
+      state: puffing-cloud-boat
+      visualSystem: paper-enamel-badge
+      mainAsset: pins/tuantuan.png
+      stripAsset: pins/tuantuan-strip.webp
+    - id: jiujiu
+      name: 啾啾指路 Pin
+      page: 6
+      near: mama-window
+      visualGroup: window-scout
+      state: pointing-to-fox-clues
+      visualSystem: paper-enamel-badge
+      mainAsset: pins/jiujiu.png
+      stripAsset: pins/jiujiu-strip.webp
+    - id: mama
+      name: 妈妈 Pin
+      page: 10
+      near: mama-holding
+      visualGroup: holding-home
+      state: holding-xiaoli-under-blanket
+      visualSystem: paper-enamel-badge
+      mainAsset: pins/mama.png
+      stripAsset: pins/mama-strip.webp
+
+narration:
+  languages: [en, zh, ja]
+  narratorDirection: warm, unhurried picture-book reading; clear consonants; leave a small breath between short sentences; never perform the prompt or semantic markers
+  pace:
+    referenceBookIds: [otto-shy-moon, nia-runaway-kite, fin-glowing-sea]
+    tolerance: 0.15
+    perLanguage:
+      en:
+        unit: words-per-second
+      zh:
+        unit: han-per-second
+      ja:
+        unit: kana-and-kanji-per-second
+  voiceReference:
+    audio: D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    transcript: 希望你以后能够做的比我还好呦。
+    styleInstruction: 温柔、清楚、适合 4–6 岁儿童共读；句间有自然停顿，语速贴合前三本书，不使用英文腔，不朗读任何提示词、控制前缀或语义标记。
+  perLanguage:
+    en: gentle, clear, softly curious
+    zh: 温柔、清楚、自然停顿、与前三本同节奏
+    ja: やさしく、はっきり、ゆっくりした よみきかせ
+
+soundDesign:
+  musicPrompt:
+    purpose: background-music
+    duration: 60s loopable
+    mood: [tender, curious, hopeful, welcoming]
+    tempo: slow
+    sound: [celesta, felt piano, soft strings, brushed chimes]
+    constraints: [no vocals, no sudden loud transitions, child-friendly, seamless looping]
+    storyUsage: [pages 1-3: floating curiosity, pages 4-6: attentive listening, pages 7-10: gentle homecoming]
+    prompt: A quiet tactile-paper picture-book score that begins with a few celesta notes in a blue sky, pauses while Xiaoli listens to three homes, then resolves into a soft felt-piano welcome; no vocals, no sharp percussion, seamless 60-second loop.
+  ambiencePrompt:
+    purpose: ambience
+    duration: 30s loopable
+    mood: [soft sky, distant home, safe morning]
+    tempo: free
+    sound: [high cloud hush, tiny bell, distant room tone, friendly morning birds]
+    constraints: [no speech, no loud wind, no frightening sounds, seamless looping]
+    storyUsage: [pages 1-3: cloud hush, pages 4-7: distant home signals, pages 8-10: morning birds and warm room tone]
+    prompt: "A gentle loopable soundscape for a child in a sky nursery choosing a home below: soft cloud air, occasional tiny bell, three distant home signals, and friendly morning birds when the golden thread reaches home; no speech, no storm, no sudden peaks."
+
+acceptance:
+  requiredScenarios:
+    - id: story-complete
+      expected: PASS
+    - id: story-continuity
+      expected: PASS
+    - id: hero-alive-on-every-hero-page
+      expected: PASS
+    - id: story-sequence-executes
+      expected: PASS
+    - id: semantic-actions-resolve
+      expected: PASS
+    - id: voice-en-zh-ja-complete
+      expected: PASS
+    - id: voice-language-pace-and-no-leakage
+      expected: PASS
+    - id: localization-fr-es-no-voice
+      expected: PASS
+    - id: book-shell-and-wall
+      expected: PASS
+    - id: plot-matched-character-assets
+      expected: PASS
+    - id: styled-bookmark-pins
+      expected: PASS
+    - id: core-word-cards
+      expected: PASS
+    - id: quiz-and-pins-complete
+      expected: PASS
+
