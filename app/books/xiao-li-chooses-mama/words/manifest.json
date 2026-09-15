@@ -1,0 +1,29 @@
+{
+  "folder": "words/cards",
+  "format": "webp",
+  "mode": "GPT Image 2.5 built-in imagegen, two 3x3 tactile paper-gouache sheets split by clean white gutters",
+  "cards": [
+    "fox",
+    "name-star",
+    "cloud-gate",
+    "cloud-boat",
+    "moonwan",
+    "home-light",
+    "golden-thread",
+    "yellow-blanket",
+    "star-ticket",
+    "spoon",
+    "bells",
+    "fox-tail",
+    "home-window",
+    "listen",
+    "cloud",
+    "choose",
+    "welcome",
+    "hug"
+  ],
+  "sourceSheets": [
+    "words/sheets/sky-objects.png",
+    "words/sheets/signals.png"
+  ]
+}

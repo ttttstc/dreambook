@@ -74,9 +74,21 @@ export class Quiz {
   get available() { return this.questions.length > 0; }
 
   imageFor(option) {
-    if (option.image === "portrait") return `${this.base}/${this.story.portrait}`;
-    if (option.image && option.image.startsWith("art:")) return `${this.base}/art/${option.image.slice(4)}`;
-    return `${this.base}/words/cards/${option.word.toLowerCase()}.jpg`;
+    const value = typeof option === "object" && option !== null ? option : { word: String(option ?? "") };
+    if (value.image === "portrait") return `${this.base}/${this.story.portrait}`;
+    if (value.image && value.image.startsWith("art:")) return `${this.base}/art/${value.image.slice(4)}`;
+    const format = this.story?.id === "xiao-li-chooses-mama" ? "webp" : "jpg";
+    return `${this.base}/words/cards/${String(value.word || "").toLowerCase()}.${format}`;
+  }
+
+  optionText(option) {
+    if (option && typeof option === "object") return String(option.label ?? option.word ?? option.text ?? "");
+    return String(option ?? "");
+  }
+
+  questionText(question) {
+    if (question && typeof question === "object") return String(question.q ?? question.question ?? question.text ?? "");
+    return String(question ?? "");
   }
 
   clip(name) {
@@ -86,6 +98,7 @@ export class Quiz {
 
   /** Play one voice clip; resolves when it ends (or right away if it cannot play). */
   play(url) {
+    if (this.story?.quiz?.audioEnabled === false) return Promise.resolve();
     this.stopVoice();
     this.root.classList.add("speaking");
     return new Promise((resolve) => {
@@ -140,7 +153,8 @@ export class Quiz {
     this.locked = false;
     this.el.eyebrow.textContent = t("questionOf", { n: i + 1, total: this.questions.length });
     // the question comes in one word at a time, like the story text
-    this.el.question.innerHTML = q.q.split(" ").map((w, k) => `<span class="quiz-word" style="--k: ${k}">${w}</span>`).join(" ");
+    const questionText = this.questionText(q.q);
+    this.el.question.innerHTML = questionText.split(" ").map((w, k) => `<span class="quiz-word" style="--k: ${k}">${escapeHtml(w)}</span>`).join(" ");
     retrigger(this.el.card, "arriving");
     this.el.options.innerHTML = "";
     // the answers come in a fresh order every time so the right one is not always first
@@ -151,8 +165,10 @@ export class Quiz {
       b.className = "quiz-option";
       b.style.setProperty("--i", slot);
       b.dataset.index = k;
-      const lang = (this.story.language && this.story.language.code) || "";
-      b.innerHTML = `<span class="quiz-pic"><img alt="" src="${assetUrl(`${this.imageFor(o)}`)}"></span><b>${o.label || o.word}</b>${o.sub ? `<small class="quiz-sub" lang="${lang}">${o.sub}</small>` : ""}<span class="quiz-stamp" aria-hidden="true">★</span><span class="quiz-ripple" aria-hidden="true"></span>`;
+      const value = typeof o === "object" && o !== null ? o : { word: String(o ?? "") };
+      const lang = this.lang || "";
+      const label = this.optionText(value);
+      b.innerHTML = `<span class="quiz-pic"><img alt="" src="${assetUrl(`${this.imageFor(value)}`)}"></span><b>${escapeHtml(label)}</b>${value.sub ? `<small class="quiz-sub" lang="${lang}">${escapeHtml(value.sub)}</small>` : ""}<span class="quiz-stamp" aria-hidden="true">★</span><span class="quiz-ripple" aria-hidden="true"></span>`;
       b.addEventListener("pointerdown", () => { if (!this.locked) { b.classList.add("pressed"); if (this.sound) this.sound.click(); } });
       b.addEventListener("pointerup", () => b.classList.remove("pressed"));
       b.addEventListener("pointerleave", () => b.classList.remove("pressed"));
@@ -247,4 +263,8 @@ function retrigger(el, className) {
   el.classList.remove(className);
   void el.offsetWidth;
   el.classList.add(className);
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
 }

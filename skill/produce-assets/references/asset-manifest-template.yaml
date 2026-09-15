@@ -1,6 +1,15 @@
 schemaVersion: dreambook-assets/v1
 bookId: example-book
 generatedAt: null
+productionBrief:
+  path: .dreambook/production-brief.yaml
+  revision: null
+  maxRuntimeBytes: 10000000
+  acceptanceScope: full-book
+release:
+  lifecycle: candidate # candidate | generated | integrated | verified
+  runtimeRevision: null
+  runtimeHash: null
 providers:
   image:
     name: openai
@@ -10,7 +19,35 @@ providers:
     fallback: openai
   alignment:
     preferred: local-whisper
+  visual:
+    directionId: null
+    directionRevision: null
+    referenceBookIds: [otto-shy-moon, nia-runaway-kite, fin-glowing-sea]
+    coverAspectRatio: 0.75
+    backgroundAspectRatio: 1.34
+    pinVisualSystem: paper-enamel-badge
 assets: []
+# Key characters, backgrounds, covers, pins and static objects needing picture-book texture
+# must use GPT Image 2.5-generated images/textures. Approved Three.js paper geometry,
+# paths/lines, particles, glow and other declared procedural objects are allowed when
+# their book-spec purpose and target anchors are recorded; they are not a low-quality fallback.
+# Each asset entry should also carry lifecycle, revision and runtime hash evidence.
+# A same-named late handoff remains candidate until the current runtime loads the
+# same revision/hash. Each entry should also carry:
+#   referenceAssets: []
+#   visualSystem:
+#     directionId: ""
+#     directionRevision: ""
+#     style: "paper-enamel-badge / dreambook-scene-card / ..."
+#   plotUse:
+#     pages: []
+#     state: ""
+#     pose: ""
+#     props: []
+#   validation:
+#     evidence: []
+#     selfCheck: PASS|FAIL|DEGRADED
+#     repairAttempts: 0
 summary:
   required: 0
   ready: 0

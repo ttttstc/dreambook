@@ -1,0 +1,254 @@
+{
+  "language": "es",
+  "title": "Elegí a mi mamá desde el cielo",
+  "subtitle": "Una historia para encontrar un hogar",
+  "blurb": "En el cielo, el zorrito Xiaoli escucha tres casitas y elige a la mamá zorro que conoce su nombre.",
+  "magic": {
+    "choose": "Xiaoli eligió la luz que conocía su nombre.",
+    "thread": "El hilo dorado recordó la casa elegida.",
+    "home": "Mamá estaba esperando abajo.",
+    "sleep": "Buenas noches, Xiaoli. Buenas noches, mamá."
+  },
+  "labels": {
+    "Xiaoli": "Xiaoli",
+    "xiaoli": "Xiaoli",
+    "Moonwan": "Moonwan",
+    "moonwan": "Moonwan",
+    "Tuantuan": "Tuantuan",
+    "tuantuan": "Tuantuan",
+    "Jiujiu": "Jiujiu",
+    "jiujiu": "Jiujiu",
+    "Mama": "mamá",
+    "mama": "mamá",
+    "sky": "cielo",
+    "star house": "casa estrella",
+    "name star": "estrella-nombre",
+    "cloud platform": "plataforma de nube",
+    "cloud gate": "puerta de nubes",
+    "Earth": "Tierra",
+    "earth": "Tierra",
+    "window a": "primera casita",
+    "window b": "segunda casita",
+    "window c": "tercera casita",
+    "window": "ventana del hogar",
+    "three home lights": "tres casitas",
+    "three little homes": "tres casitas",
+    "home light": "ventana del hogar",
+    "cloud boat": "barca de nube",
+    "spoon": "cuchara",
+    "bells": "campanillas",
+    "cloud steps": "escalones de nube",
+    "golden thread": "hilo dorado",
+    "star ticket": "billete estrella",
+    "yellow blanket": "manta amarilla",
+    "cloud blocker": "nube-barrera",
+    "home star": "estrella de la ventana",
+    "fox tail clue": "pista de cola de zorro"
+  },
+  "pages": [
+    {
+      "id": "sky-nursery",
+      "scene": "sky-nursery",
+      "heading": "Una elección en el cielo",
+      "text": "{Xiaoli:xiaoli/look} vivía en una pequeña {casa estrella:star-house/glow} sobre las nubes. Hoy bajaría a elegir a su mamá en la Tierra. Tomó su {estrella con su nombre:badge/hold}. « Estoy listo para buscar. »",
+      "hint": "Toca la estrella con su nombre. Xiaoli está listo para buscar.",
+      "words": []
+    },
+    {
+      "id": "window-map",
+      "scene": "window-map",
+      "heading": "Tres casitas",
+      "text": "{Moonwan:moonwan/explain} abrió la {puerta de nubes:gate/open}. Abajo brillaban tres {casitas:windows/reveal}. « Envía tu nombre a la ventana de cada casa —dijo Moonwan—. La casa cuya ventana responda “Xiaoli” puede ser la tuya. »",
+      "hint": "Toca la puerta de nubes. Cuenta las tres casitas.",
+      "words": []
+    },
+    {
+      "id": "cloud-boat",
+      "scene": "cloud-boat",
+      "heading": "La barca de nube",
+      "text": "{Tuantuan:tuantuan/build} infló una pequeña {barca de nube:boat/float}. Xiaoli subió y levantó su estrella con su nombre. La barca flotó hacia la primera {casita:candidate-window-a/listen}. « Hola. Me llamo Xiaoli. »",
+      "hint": "Toca la barca de nube. Ayuda a Xiaoli a navegar hacia la primera casita.",
+      "words": []
+    },
+    {
+      "id": "first-window",
+      "scene": "first-window",
+      "heading": "La primera casita",
+      "text": "Xiaoli envió su nombre a la primera {casita:candidate-window-a/listen}. Dentro, una {cuchara:spoon/chime} hacía clin-clin. Era una casa ocupada, pero la estrella con su nombre permaneció quieta. « No es esta casita », dijo {Jiujiu:jiujiu/listen}.",
+      "hint": "Toca la señal de la cuchara. ¿Respondió la primera casita?",
+      "words": []
+    },
+    {
+      "id": "second-window",
+      "scene": "second-window",
+      "heading": "La segunda casita",
+      "text": "La segunda {casita:candidate-window-b/listen} respondió con el tintineo de unas {campanillas:bells/chime}, no con el nombre de Xiaoli. Xiaoli respiró despacio. Una nube tapaba la última casita. « Puedo esperar », dijo. {Tuantuan:tuantuan/clear} sopló y apartó la nube.",
+      "hint": "Toca las campanillas. Ayuda a Tuantuan a despejar la última casita.",
+      "words": []
+    },
+    {
+      "id": "third-window",
+      "scene": "third-window",
+      "heading": "La casita que me conoce",
+      "text": "La última {casita:candidate-window-c/listen} se iluminó. Una voz cálida llamó: « Ven a casa, Xiaoli ». {Jiujiu:jiujiu/point} vio una {cola:tail/reveal} de zorro y una {manta:blanket/warm} amarilla junto a la ventana. La {estrella con su nombre:badge/glow} de Xiaoli brilló. « Esta casita me conoce. »",
+      "hint": "Toca la ventana cálida. ¿Qué pistas ves?",
+      "words": []
+    },
+    {
+      "id": "choice-board",
+      "scene": "choice-board",
+      "heading": "Xiaoli elige",
+      "text": "Xiaoli escuchó otra vez: la primera casita tenía un {sonido de cuchara:spoon/chime}, y la segunda, {campanillas:bells/chime}. Levantó su {estrella con su nombre:badge/hold}. La {luz cálida de la tercera casita:candidate-window-c/reveal} se encendió. «¡Xiaoli, ven aquí!» Xiaoli extendió la pata y tocó aquel rayo de luz. «¡{Elijo a esta mamá zorro:candidate-window-c/choose}!». {Moonwan:moonwan/tie} unió la estrella con su nombre a la tercera casita con el {hilo dorado:thread/tie}, y el hilo bajó por las nubes.",
+      "hint": "Toca la luz cálida de la tercera casita. Xiaoli va a elegir.",
+      "words": []
+    },
+    {
+      "id": "golden-path",
+      "scene": "golden-path",
+      "heading": "El camino dorado",
+      "text": "Como Xiaoli ya había elegido, {Tuantuan:tuantuan/build} sopló tres suaves {escalones de nube:path/build}. {Moonwan:moonwan/hold} le entregó un {billete estrella:ticket/hold}. « El hilo dorado recuerda el hogar que elegiste ». Xiaoli dio un paso valiente hacia abajo.",
+      "hint": "Toca el billete estrella. Construye los escalones de nube.",
+      "words": []
+    },
+    {
+      "id": "descent",
+      "scene": "descent",
+      "heading": "Hacia mamá",
+      "text": "{Jiujiu:jiujiu/lead} voló delante. Xiaoli se deslizó por el {hilo dorado:thread/slide}, entre nubes rosas y luz de mañana. Abajo, su {mamá:mama/open} zorro se acercó y abrió los brazos. « Bienvenido, Xiaoli ». ",
+      "hint": "Sigue el hilo dorado. Toca los brazos abiertos de mamá.",
+      "words": []
+    },
+    {
+      "id": "homecoming",
+      "scene": "homecoming",
+      "heading": "El hogar",
+      "text": "{Mamá:mama/hold} envolvió a Xiaoli con la {manta amarilla:blanket/warm}. Él escondió la nariz en su pelaje. « Te elegí », dijo. Mamá sonrió. « Y yo estaba lista para ti ». Fuera de la ventana, el hilo dorado se convirtió en una estrellita.",
+      "hint": "Toca la manta amarilla. Ayuda a Xiaoli a acurrucarse.",
+      "words": []
+    }
+  ],
+  "end": {
+    "heading": "Fin",
+    "text": "Has {leído:story/finish} toda la {historia:story/finish}. {Xiaoli:xiaoli/sleep} está en casa y mamá sonríe.",
+    "prompt": "¿Qué hace que un lugar se sienta como un hogar?"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "q": "¿Quién es el zorrito de la historia?",
+        "options": [
+          {
+            "word": "Xiaoli",
+            "label": "Xiaoli",
+            "image": "portrait"
+          },
+          {
+            "word": "Moonwan",
+            "label": "Moonwan",
+            "image": "art:moonwan.png"
+          },
+          {
+            "word": "Jiujiu",
+            "label": "Jiujiu",
+            "image": "art:jiujiu.png"
+          }
+        ],
+        "answer": 0,
+        "right": "¡Sí! Xiaoli es el zorrito que elige una mamá en la Tierra.",
+        "wrong": "No exactamente. Moonwan y Jiujiu le ayudan; el zorrito es Xiaoli."
+      },
+      {
+        "q": "¿Cómo busca Xiaoli a mamá?",
+        "options": [
+          {
+            "word": "Envía su nombre a tres casitas",
+            "label": "Envía su nombre a tres casitas",
+            "image": "art:window-map.jpg"
+          },
+          {
+            "word": "Persigue una estrella",
+            "label": "Persigue una estrella",
+            "image": "art:sky-nursery.jpg"
+          },
+          {
+            "word": "Solo mira los colores de las nubes",
+            "label": "Solo mira los colores de las nubes",
+            "image": "art:cloud-sea.jpg"
+          }
+        ],
+        "answer": 0,
+        "right": "¡Eso es! Xiaoli envía su nombre a las tres casitas.",
+        "wrong": "No exactamente. Xiaoli envía su nombre y escucha la casita que le conoce."
+      },
+      {
+        "q": "¿Qué casita responde al nombre de Xiaoli?",
+        "options": [
+          {
+            "word": "La primera casita",
+            "label": "La primera casita",
+            "image": "art:window-a.png"
+          },
+          {
+            "word": "La segunda casita",
+            "label": "La segunda casita",
+            "image": "art:window-b.png"
+          },
+          {
+            "word": "La tercera casita",
+            "label": "La tercera casita",
+            "image": "art:window-c.png"
+          }
+        ],
+        "answer": 2,
+        "right": "¡Sí! La tercera casita llama a Xiaoli a casa.",
+        "wrong": "No exactamente. La tercera casita conoce su nombre."
+      },
+      {
+        "q": "¿Quién ata el hilo dorado?",
+        "options": [
+          {
+            "word": "Moonwan",
+            "label": "Moonwan",
+            "image": "art:moonwan.png"
+          },
+          {
+            "word": "Tuantuan",
+            "label": "Tuantuan",
+            "image": "art:tuantuan.png"
+          },
+          {
+            "word": "Jiujiu",
+            "label": "Jiujiu",
+            "image": "art:jiujiu.png"
+          }
+        ],
+        "answer": 0,
+        "right": "¡Sí! Moonwan ata el hilo hacia el hogar elegido.",
+        "wrong": "No exactamente. Moonwan prepara el camino después de la elección."
+      },
+      {
+        "q": "¿Con qué abraza mamá a Xiaoli?",
+        "options": [
+          {
+            "word": "Una manta amarilla",
+            "label": "Una manta amarilla",
+            "image": "art:mama.webp"
+          },
+          {
+            "word": "Una bolsa azul",
+            "label": "Una bolsa azul",
+            "image": "art:xiaoli-page1.webp"
+          },
+          {
+            "word": "Un billete estrella",
+            "label": "Un billete estrella",
+            "image": "art:p8-star-ticket-cutout.webp"
+          }
+        ],
+        "answer": 0,
+        "right": "¡Eso es! Mamá envuelve a Xiaoli con una manta amarilla.",
+        "wrong": "No exactamente. Mamá tiene lista una manta amarilla."
+      }
+    ]
+  }
+}

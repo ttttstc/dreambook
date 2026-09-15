@@ -19,6 +19,10 @@ export class Diorama {
     this.pointer = new THREE.Vector3(0, 0.4, 1.5);
     this.bursts = [];
     this.timers = [];
+    this.timeouts = [];
+    this.narrationEndHandlers = [];
+    this.narrationEnded = false;
+    this.disposed = false;
   }
 
   /** Add an element; wraps it in a pop-up pivot and optionally registers it as touchable. */
@@ -82,6 +86,29 @@ export class Diorama {
     this.timers.push({ t: Math.random() * seconds, seconds, fn });
   }
 
+  /** Schedule a one-shot scene event that is cancelled when the page is discarded. */
+  after(milliseconds, fn) {
+    const timeout = setTimeout(() => {
+      this.timeouts = this.timeouts.filter((item) => item !== timeout);
+      if (!this.disposed) fn();
+    }, milliseconds);
+    this.timeouts.push(timeout);
+    return timeout;
+  }
+
+  /** Run a page sequence after the actual Narrator completion, not after a guessed delay. */
+  onNarrationEnd(fn) {
+    if (this.narrationEnded) fn();
+    else this.narrationEndHandlers.push(fn);
+  }
+
+  notifyNarrationEnd() {
+    if (this.narrationEnded || this.disposed) return;
+    this.narrationEnded = true;
+    const handlers = this.narrationEndHandlers.splice(0);
+    handlers.forEach((fn) => fn());
+  }
+
   burst(color = 0xffe9a8, count = 60, size = 0.03) {
     const b = new P.Burst(this.group, count, color, size);
     this.bursts.push(b);
@@ -114,6 +141,10 @@ export class Diorama {
   }
 
   dispose() {
+    this.disposed = true;
+    this.timeouts.forEach((timeout) => clearTimeout(timeout));
+    this.timeouts = [];
+    this.narrationEndHandlers = [];
     this.group.traverse((child) => {
       if (child.geometry) child.geometry.dispose();
     });

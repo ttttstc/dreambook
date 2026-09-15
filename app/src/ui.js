@@ -234,7 +234,7 @@ export class UI {
       const percent = meta.status !== "ready" ? 0 : readPercent(p, meta.pages);
       const found = pinsOf ? pinsOf(meta.id) : [];
       // the pins at strip size (a few KB each); the full pin stands in if a small one is missing
-      const pins = (meta.pins || []).map((pin) => { const got = found.includes(pin.id); return `<img class="${got ? "found" : "missing"}" src="${assetUrl(`books/${meta.id}/pins/${pin.id}-strip.webp`)}" data-full="${assetUrl(`books/${meta.id}/pins/${pin.id}.png`)}" onerror="if(this.dataset.full){this.src=this.dataset.full;delete this.dataset.full;}" alt="${got ? pin.name : ""}" title="${got ? pin.name : t("stillHiding")}" />`; }).join("");
+      const pins = (meta.pins || []).map((pin) => { const got = found.includes(pin.id); const asset = pin.asset || `${pin.id}.png`; return `<img class="${got ? "found" : "missing"}" src="${assetUrl(`books/${meta.id}/pins/${pin.id}-strip.webp`)}" data-full="${assetUrl(`books/${meta.id}/pins/${asset}`)}" onerror="if(this.dataset.full){this.src=this.dataset.full;delete this.dataset.full;}" alt="${got ? pin.name : ""}" title="${got ? pin.name : t("stillHiding")}" />`; }).join("");
       const code = currentLanguage();
       const title = (meta.titles && meta.titles[code]) || meta.title;
       const localLogo = code !== "en" && meta.art && meta.art[code] && meta.art[code].logo;
@@ -246,7 +246,7 @@ export class UI {
       const logo = b.querySelector(".shelf-logo img");
       // the logo at strip size (art/logo-strip.webp, the language's when the book has one), then the
       // full logo, then the English one, then the title when nothing loads
-      const stripOf = (file) => file.replace(/logo(\.[a-z]{2})?\.png$/, "logo-strip$1.webp");
+      const stripOf = (file) => file.replace(/logo(\.[a-z]{2})?\.(?:png|webp)$/, "logo-strip$1.webp");
       const chain = [stripOf(localLogo || "art/logo.png"), localLogo || "art/logo.png", localLogo ? "art/logo-strip.webp" : null, localLogo ? "art/logo.png" : null].filter(Boolean);
       logo.addEventListener("error", () => { const next = chain[++chain.at]; if (next) logo.src = assetUrl(`books/${meta.id}/${next}`); else logo.parentNode.classList.add("missing"); });
       chain.at = 0;

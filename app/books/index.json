@@ -1,5 +1,43 @@
 {
   "books": [
+  {
+    "id": "xiao-li-chooses-mama",
+    "title": "I Chose My Mama from the Sky",
+    "subtitle": "A story about choosing home",
+    "blurb": "A little fox cub in the sky sends his name to three home lights, then chooses the earthly fox mama who calls him home.",
+      "cover": "art/cover.webp",
+      "spine": "#31466d",
+      "pages": 10,
+      "status": "ready",
+      "language": "English",
+      "pins": [
+        {"id": "xiaoli", "name": "Xiaoli pin", "asset": "xiaoli.webp"},
+        {"id": "moonwan", "name": "Moonwan pin", "asset": "moonwan.webp"},
+        {"id": "tuantuan", "name": "Tuantuan pin", "asset": "tuantuan.webp"},
+        {"id": "jiujiu", "name": "Jiujiu pin", "asset": "jiujiu.webp"},
+        {"id": "mama", "name": "Mama pin", "asset": "mama.webp"}
+      ],
+      "quizCount": 5,
+  "titles": {
+    "fr": "J’ai choisi ma maman dans le ciel",
+    "es": "Elegí a mi mamá desde el cielo",
+    "ja": "そらで おかあさんを えらんだよ",
+    "zh": "我在天上找妈妈"
+  },
+  "blurbs": {
+    "fr": "Dans le ciel, un petit renard envoie son nom à trois lumières et choisit la maman renard qui l’appelle à la maison.",
+    "es": "En el cielo, un zorrito envía su nombre a tres luces y elige a la mamá zorro que le llama a casa.",
+    "ja": "そらの こぎつねが みっつの あかりに なまえを おくり、よんでくれた おかあさんを えらびます。",
+    "zh": "小狐狸在天上把名字送给三盏家的灯，选中了会叫他回家的狐狸妈妈。"
+  },
+  "art": {
+    "fr": { "logo": "art/logo.fr.webp", "cover": "art/cover.fr.webp" },
+    "es": { "logo": "art/logo.es.webp", "cover": "art/cover.es.webp" },
+    "ja": { "logo": "art/logo.ja.webp", "cover": "art/cover.ja.webp" },
+    "zh": { "logo": "art/logo.zh.webp", "cover": "art/cover.zh.webp" }
+  },
+      "access": "free"
+    },
     {
       "id": "otto-shy-moon",
       "title": "Otto and the Shy Moon",
@@ -69,7 +107,7 @@
       "title": "Nia and the Runaway Kite",
       "subtitle": "A windy day story",
       "blurb": "Nia chases her kite over the river, up the hill and into the clouds.",
-      "cover": "art/cover.jpg",
+      "cover": "art/cover.webp",
       "spine": "#3d86c9",
       "pages": 10,
       "status": "ready",

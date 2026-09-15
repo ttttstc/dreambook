@@ -1,0 +1,254 @@
+{
+  "language": "fr",
+  "title": "J’ai choisi ma maman dans le ciel",
+  "subtitle": "Une histoire pour trouver sa maison",
+  "blurb": "Dans le ciel, le petit renard Xiaoli écoute trois maisons et choisit la maman renard qui connaît son nom.",
+  "magic": {
+    "choose": "Xiaoli a choisi la lumière qui connaissait son nom.",
+    "thread": "Le fil doré se souvenait de la maison choisie.",
+    "home": "Maman attendait en bas.",
+    "sleep": "Bonne nuit, Xiaoli. Bonne nuit, maman."
+  },
+  "labels": {
+    "Xiaoli": "Xiaoli",
+    "xiaoli": "Xiaoli",
+    "Moonwan": "Moonwan",
+    "moonwan": "Moonwan",
+    "Tuantuan": "Tuantuan",
+    "tuantuan": "Tuantuan",
+    "Jiujiu": "Jiujiu",
+    "jiujiu": "Jiujiu",
+    "Mama": "maman",
+    "mama": "maman",
+    "sky": "ciel",
+    "star house": "maison-étoile",
+    "name star": "étoile-nom",
+    "cloud platform": "plateforme de nuage",
+    "cloud gate": "porte de nuage",
+    "Earth": "Terre",
+    "earth": "Terre",
+    "window a": "première petite maison",
+    "window b": "deuxième petite maison",
+    "window c": "troisième petite maison",
+    "window": "fenêtre de la maison",
+    "three home lights": "trois petites maisons",
+    "three little homes": "trois petites maisons",
+    "home light": "fenêtre de la maison",
+    "cloud boat": "bateau de nuage",
+    "spoon": "cuillère",
+    "bells": "clochettes",
+    "cloud steps": "marches de nuage",
+    "golden thread": "fil doré",
+    "star ticket": "billet-étoile",
+    "yellow blanket": "couverture jaune",
+    "cloud blocker": "nuage-barrage",
+    "home star": "étoile de la fenêtre",
+    "fox tail clue": "indice de queue de renard"
+  },
+  "pages": [
+    {
+      "id": "sky-nursery",
+      "scene": "sky-nursery",
+      "heading": "Un choix dans le ciel",
+      "text": "{Xiaoli:xiaoli/look} vivait dans une petite {maison-étoile:star-house/glow} au-dessus des nuages. Aujourd’hui, il allait choisir sa maman sur la Terre. Il prit son {étoile-nom:badge/hold}. « Je suis prêt à chercher. »",
+      "hint": "Touche l’étoile-nom. Xiaoli est prêt à chercher.",
+      "words": []
+    },
+    {
+      "id": "window-map",
+      "scene": "window-map",
+      "heading": "Trois petites maisons",
+      "text": "{Moonwan:moonwan/explain} ouvrit la {porte de nuage:gate/open}. Trois petites {maisons:windows/reveal} brillaient en bas. « Envoie ton nom à la fenêtre de chaque maison, dit Moonwan. Celle qui répond “Xiaoli” pourra être la tienne. »",
+      "hint": "Touche la porte de nuage. Compte les trois petites maisons.",
+      "words": []
+    },
+    {
+      "id": "cloud-boat",
+      "scene": "cloud-boat",
+      "heading": "Le bateau de nuage",
+      "text": "{Tuantuan:tuantuan/build} souffla un petit {bateau de nuage:boat/float}. Xiaoli monta à bord et leva son étoile-nom. Le bateau glissa vers la première {maison:candidate-window-a/listen}. « Bonjour. Je m’appelle Xiaoli. »",
+      "hint": "Touche le bateau de nuage. Aide Xiaoli à voguer vers la première maison.",
+      "words": []
+    },
+    {
+      "id": "first-window",
+      "scene": "first-window",
+      "heading": "La première maison",
+      "text": "Xiaoli envoya son nom à la première {maison:candidate-window-a/listen}. À l’intérieur, une {cuillère:spoon/chime} faisait cling-cling. La maison était bien occupée, mais l’étoile-nom resta silencieuse. « Ce n’est pas cette maison », dit {Jiujiu:jiujiu/listen}.",
+      "hint": "Touche le signal de la cuillère. La première maison a-t-elle répondu ?",
+      "words": []
+    },
+    {
+      "id": "second-window",
+      "scene": "second-window",
+      "heading": "La deuxième maison",
+      "text": "La deuxième {maison:candidate-window-b/listen} répondit par le tintement de {clochettes:bells/chime}, pas par le nom de Xiaoli. Xiaoli inspira doucement. Un nuage cachait la dernière maison. « Je peux attendre », dit-il. {Tuantuan:tuantuan/clear} souffla le nuage.",
+      "hint": "Touche les clochettes. Aide Tuantuan à dégager la dernière maison.",
+      "words": []
+    },
+    {
+      "id": "third-window",
+      "scene": "third-window",
+      "heading": "La maison qui me connaît",
+      "text": "La dernière {maison:candidate-window-c/listen} s’alluma. Une voix douce appela : « Rentre chez toi, Xiaoli. » {Jiujiu:jiujiu/point} aperçut une {queue:tail/reveal} de renard et une {couverture:blanket/warm} jaune près de la fenêtre. L’{étoile-nom:badge/glow} de Xiaoli brilla. « Cette maison me connaît. »",
+      "hint": "Touche la fenêtre chaude. Quels indices vois-tu ?",
+      "words": []
+    },
+    {
+      "id": "choice-board",
+      "scene": "choice-board",
+      "heading": "Xiaoli choisit",
+      "text": "Xiaoli écouta encore : la première maison avait un {son de cuillère:spoon/chime}, et la deuxième des {clochettes:bells/chime}. Il leva son {étoile-nom:badge/hold}. La {lumière chaude de la troisième maison:candidate-window-c/reveal} s’alluma. « Xiaoli, viens ici ! » Xiaoli tendit la patte et toucha ce rayon. « Je {choisis cette maman renard:candidate-window-c/choose} ! » {Moonwan:moonwan/tie} relia l’étoile-nom à la troisième maison avec le {fil doré:thread/tie}, qui descendit à travers les nuages.",
+      "hint": "Touche la lumière chaude de la troisième maison. Xiaoli va choisir.",
+      "words": []
+    },
+    {
+      "id": "golden-path",
+      "scene": "golden-path",
+      "heading": "Le chemin doré",
+      "text": "Parce que Xiaoli avait choisi, {Tuantuan:tuantuan/build} souffla trois {marches de nuage:path/build} toutes douces. {Moonwan:moonwan/hold} lui donna un {billet-étoile:ticket/hold}. « Le fil doré se souvient de la maison que tu as choisie. » Xiaoli fit un pas courageux vers le bas.",
+      "hint": "Touche le billet-étoile. Construis les marches de nuage.",
+      "words": []
+    },
+    {
+      "id": "descent",
+      "scene": "descent",
+      "heading": "Vers maman",
+      "text": "{Jiujiu:jiujiu/lead} vola devant. Xiaoli glissa le long du {fil doré:thread/slide}, entre les nuages roses et la lumière du matin. En bas, sa {maman:mama/open} renard s’avança et ouvrit les bras. « Bienvenue, Xiaoli. »",
+      "hint": "Suis le fil doré. Touche les bras ouverts de maman.",
+      "words": []
+    },
+    {
+      "id": "homecoming",
+      "scene": "homecoming",
+      "heading": "La maison",
+      "text": "{Maman:mama/hold} enveloppa Xiaoli dans la {couverture jaune:blanket/warm}. Il blottit son nez dans sa fourrure. « Je t’ai choisie », dit-il. Maman sourit. « Et j’étais prête pour toi. » Dehors, le fil doré devint une petite étoile.",
+      "hint": "Touche la couverture jaune. Aide Xiaoli à se blottir.",
+      "words": []
+    }
+  ],
+  "end": {
+    "heading": "Fin",
+    "text": "Tu as {lu:story/finish} toute l’{histoire:story/finish}. {Xiaoli:xiaoli/sleep} est à la maison et maman sourit.",
+    "prompt": "Qu’est-ce qui rend un endroit accueillant ?"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "q": "Qui est le petit renard de l’histoire ?",
+        "options": [
+          {
+            "word": "Xiaoli",
+            "label": "Xiaoli",
+            "image": "portrait"
+          },
+          {
+            "word": "Moonwan",
+            "label": "Moonwan",
+            "image": "art:moonwan.png"
+          },
+          {
+            "word": "Jiujiu",
+            "label": "Jiujiu",
+            "image": "art:jiujiu.png"
+          }
+        ],
+        "answer": 0,
+        "right": "Oui ! Xiaoli est le petit renard qui choisit une maman sur Terre.",
+        "wrong": "Pas tout à fait. Moonwan et Jiujiu l’aident ; le petit renard est Xiaoli."
+      },
+      {
+        "q": "Comment Xiaoli cherche-t-il maman ?",
+        "options": [
+          {
+            "word": "Il envoie son nom à trois maisons",
+            "label": "Il envoie son nom à trois maisons",
+            "image": "art:window-map.jpg"
+          },
+          {
+            "word": "Il poursuit une étoile",
+            "label": "Il poursuit une étoile",
+            "image": "art:sky-nursery.jpg"
+          },
+          {
+            "word": "Il regarde seulement les nuages",
+            "label": "Il regarde seulement les nuages",
+            "image": "art:cloud-sea.jpg"
+          }
+        ],
+        "answer": 0,
+        "right": "Bravo ! Xiaoli envoie son nom aux trois petites maisons.",
+        "wrong": "Pas tout à fait. Xiaoli envoie son nom et écoute la maison qui le connaît."
+      },
+      {
+        "q": "Quelle maison répond au nom de Xiaoli ?",
+        "options": [
+          {
+            "word": "La première maison",
+            "label": "La première maison",
+            "image": "art:window-a.png"
+          },
+          {
+            "word": "La deuxième maison",
+            "label": "La deuxième maison",
+            "image": "art:window-b.png"
+          },
+          {
+            "word": "La troisième maison",
+            "label": "La troisième maison",
+            "image": "art:window-c.png"
+          }
+        ],
+        "answer": 2,
+        "right": "Oui ! La troisième maison appelle Xiaoli.",
+        "wrong": "Pas tout à fait. C’est la troisième maison qui connaît son nom."
+      },
+      {
+        "q": "Qui noue le fil doré ?",
+        "options": [
+          {
+            "word": "Moonwan",
+            "label": "Moonwan",
+            "image": "art:moonwan.png"
+          },
+          {
+            "word": "Tuantuan",
+            "label": "Tuantuan",
+            "image": "art:tuantuan.png"
+          },
+          {
+            "word": "Jiujiu",
+            "label": "Jiujiu",
+            "image": "art:jiujiu.png"
+          }
+        ],
+        "answer": 0,
+        "right": "Oui ! Moonwan noue le fil vers la maison choisie.",
+        "wrong": "Pas tout à fait. Moonwan prépare le chemin après le choix."
+      },
+      {
+        "q": "Avec quoi maman tient-elle Xiaoli ?",
+        "options": [
+          {
+            "word": "Une couverture jaune",
+            "label": "Une couverture jaune",
+            "image": "art:mama.webp"
+          },
+          {
+            "word": "Une besace bleue",
+            "label": "Une besace bleue",
+            "image": "art:xiaoli-page1.webp"
+          },
+          {
+            "word": "Un billet-étoile",
+            "label": "Un billet-étoile",
+            "image": "art:p8-star-ticket-cutout.webp"
+          }
+        ],
+        "answer": 0,
+        "right": "Bravo ! Maman enveloppe Xiaoli dans une couverture jaune.",
+        "wrong": "Pas tout à fait. Maman a préparé une couverture jaune."
+      }
+    ]
+  }
+}

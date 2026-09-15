@@ -1,0 +1,254 @@
+{
+  "language": "ja",
+  "title": "そらで おかあさんを えらんだよ",
+  "subtitle": "こぎつねが おうちを えらぶ おはなし",
+  "blurb": "こぎつねの 小栗は そらで みっつの おうちを きき、なまえを よぶ きつねの おかあさんを えらびます。",
+  "magic": {
+    "choose": "小栗は、なまえを よんでくれた ひかりを えらんだよ。",
+    "thread": "きんいろの いとは、えらばれた おうちを おぼえていたよ。",
+    "home": "おかあさんが したで まっていたよ。",
+    "sleep": "おやすみ、小栗。おやすみ、おかあさん。"
+  },
+  "labels": {
+    "Xiaoli": "小栗",
+    "xiaoli": "小栗",
+    "Moonwan": "月弯",
+    "moonwan": "月弯",
+    "Tuantuan": "团团",
+    "tuantuan": "团团",
+    "Jiujiu": "啾啾",
+    "jiujiu": "啾啾",
+    "Mama": "おかあさん",
+    "mama": "おかあさん",
+    "sky": "そら",
+    "star house": "ほしのおうち",
+    "name star": "なまえのほし",
+    "cloud platform": "くものだい",
+    "cloud gate": "くもん",
+    "Earth": "ちじょう",
+    "earth": "ちじょう",
+    "window a": "ひとつめの おうち",
+    "window b": "ふたつめの おうち",
+    "window c": "みっつめの おうち",
+    "window": "おうちの まど",
+    "three home lights": "みっつの おうち",
+    "three little homes": "みっつの おうち",
+    "home light": "おうちの まど",
+    "cloud boat": "くものふね",
+    "spoon": "スプーン",
+    "bells": "ベル",
+    "cloud steps": "くものかいだん",
+    "golden thread": "きんいろのいと",
+    "star ticket": "ほしのきっぷ",
+    "yellow blanket": "きいろいもうふ",
+    "cloud blocker": "くものかべ",
+    "home star": "まどのほし",
+    "fox tail clue": "きつねのしっぽ"
+  },
+  "pages": [
+    {
+      "id": "sky-nursery",
+      "scene": "sky-nursery",
+      "heading": "そらで えらぶひ",
+      "text": "{小栗:xiaoli/look}は くもの うえの {ほしの いえ:star-house/glow}に すんでいました。きょうは ちじょうの おかあさんを えらぶ ひです。なまえの {ほしの ふだ:badge/hold}を もちました。「さがす じゅんびは できたよ」",
+      "hint": "なまえの ほしを タップ。小栗は さがす じゅんびが できたよ。",
+      "words": []
+    },
+    {
+      "id": "window-map",
+      "scene": "window-map",
+      "heading": "みっつの おうち",
+      "text": "{月弯:moonwan/explain}が {くもん:gate/open}を あけました。したに みっつの {おうち:windows/reveal}が ぴかぴか しています。「それぞれの おうちの まどに なまえを おくろう」と 月弯。「小栗に こたえる おうちが、きみの おうちに なれるよ」",
+      "hint": "くもんを タップ。おうちを みっつ かぞえよう。",
+      "words": []
+    },
+    {
+      "id": "cloud-boat",
+      "scene": "cloud-boat",
+      "heading": "くもの ふね",
+      "text": "{团团:tuantuan/build}が くもを {くもの ふね:boat/float}に ふくらませました。小栗は のりこみ、なまえの ほしを かかげます。ふねは ひとつめの {おうち:candidate-window-a/listen}へ。「こんにちは。ぼくは 小栗だよ」",
+      "hint": "くもの ふねを タップ。ひとつめの おうちへ。",
+      "words": []
+    },
+    {
+      "id": "first-window",
+      "scene": "first-window",
+      "heading": "ひとつめの おうち",
+      "text": "小栗は ひとつめの {おうち:candidate-window-a/listen}へ なまえを おくりました。なかから {スプーン:spoon/chime}の ちんちんという おと。いそがしい おうちですが、なまえの ほしは しずかなまま。「この おうちじゃ ないよ」と {啾啾:jiujiu/listen}。",
+      "hint": "スプーンの おとを タップ。ひとつめの おうちは こたえたかな？",
+      "words": []
+    },
+    {
+      "id": "second-window",
+      "scene": "second-window",
+      "heading": "ふたつめの おうち",
+      "text": "ふたつめの {おうち:candidate-window-b/listen}から きこえたのは、ちりんちりんという {ベル:bells/chime}の おと。小栗の なまえでは ありません。小栗は ゆっくり いきを すいました。「もう ひとつ、まとう」さいごの おうちを かくす くもを、{团团:tuantuan/clear}が ふうっと ふきとばしました。",
+      "hint": "ベルを タップ。さいごの おうちを みよう。",
+      "words": []
+    },
+    {
+      "id": "third-window",
+      "scene": "third-window",
+      "heading": "ぼくを しる おうち",
+      "text": "さいごの {おうち:candidate-window-c/listen}が ひかりました。あたたかい こえが「小栗、おうちへ おいで」と よびます。{啾啾:jiujiu/point}が きつねの {しっぽ:tail/reveal}と きいろい {もうふ:blanket/warm}を みつけました。なまえの {ほし:badge/glow}が ひかります。「この おうちは ぼくを しってる」",
+      "hint": "あたたかい まどを タップ。なにが みえる？",
+      "words": []
+    },
+    {
+      "id": "choice-board",
+      "scene": "choice-board",
+      "heading": "小栗の えらび",
+      "text": "小栗は もういちど ききました。ひとつめの おうちは {スプーン:spoon/chime}の おと、ふたつめは {ベル:bells/chime}。小栗は なまえの {ほし:badge/hold}を かかげました。みっつめの おうちの あたたかい {ひかり:candidate-window-c/reveal}が ひろがります。「小栗、こっちへ おいで！」小栗は てを のばし、その ひかりに そっと ふれました。「この きつねの おかあさんを {えらぶ:candidate-window-c/choose}！」{月弯:moonwan/tie}が ほしと みっつめの おうちを きんいろの {いと:thread/tie}で むすび、いとは くもの したまで のびました。",
+      "hint": "みっつめの おうちの あたたかい ひかりを タップ。小栗が えらぶよ。",
+      "words": []
+    },
+    {
+      "id": "golden-path",
+      "scene": "golden-path",
+      "heading": "きんいろの みち",
+      "text": "小栗が えらぶと、{团团:tuantuan/build}が みっつの やわらかな {くもの かいだん:path/build}を ふきだしました。 {月弯:moonwan/hold}は {ほしの きっぷ:ticket/hold}を わたします。「きんいろの いとは、きみが えらんだ おうちを おぼえているよ」。小栗は ゆうきを だして、したへ いっぽ すすみました。",
+      "hint": "ほしの きっぷを タップ。くもの かいだんを つくろう。",
+      "words": []
+    },
+    {
+      "id": "descent",
+      "scene": "descent",
+      "heading": "おかあさんの もとへ",
+      "text": "{啾啾:jiujiu/lead}が まえを とびます。小栗は {きんいろの いと:thread/slide}を すべり、ももいろの くもと あさの ひかりを こえました。したで きつねの {おかあさん:mama/open}が まえへ でて、うでを ひろげます。「おかえり、小栗」",
+      "hint": "きんいろの いとを たどろう。ひろげた うでを タップ。",
+      "words": []
+    },
+    {
+      "id": "homecoming",
+      "scene": "homecoming",
+      "heading": "おうち",
+      "text": "{おかあさん:mama/hold}は {きいろい もうふ:blanket/warm}で 小栗を つつみました。小栗は ははの けに はなを うずめます。「きみを えらんだよ」。おかあさんは ほほえみました。「あなたを むかえる じゅんびを していたのよ」。まどの そとで きんいろの いとは ちいさな ほしに なりました。",
+      "hint": "きいろい もうふを タップ。小栗を おうちで やすませよう。",
+      "words": []
+    }
+  ],
+  "end": {
+    "heading": "おしまい",
+    "text": "きみは {おはなし:story/finish}を よみおえました。{小栗:xiaoli/sleep}は おうちで、おかあさんが ほほえんでいます。",
+    "prompt": "どんな ばしょが おうちに なるのかな？"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "q": "おはなしの こぎつねは だれ？",
+        "options": [
+          {
+            "word": "小栗",
+            "label": "小栗",
+            "image": "portrait"
+          },
+          {
+            "word": "月弯",
+            "label": "月弯",
+            "image": "art:moonwan.png"
+          },
+          {
+            "word": "啾啾",
+            "label": "啾啾",
+            "image": "art:jiujiu.png"
+          }
+        ],
+        "answer": 0,
+        "right": "そうだね。小栗は ちじょうの おかあさんを えらぶ こぎつねです。",
+        "wrong": "ちがうよ。月弯と啾啾は たすけてくれます。こぎつねは 小栗です。"
+      },
+      {
+        "q": "小栗は どうやって おかあさんを さがす？",
+        "options": [
+          {
+            "word": "みっつの おうちに なまえを おくる",
+            "label": "みっつの おうちに なまえを おくる",
+            "image": "art:window-map.jpg"
+          },
+          {
+            "word": "ほしを おいかける",
+            "label": "ほしを おいかける",
+            "image": "art:sky-nursery.jpg"
+          },
+          {
+            "word": "くもの いろだけを みる",
+            "label": "くもの いろだけを みる",
+            "image": "art:cloud-sea.jpg"
+          }
+        ],
+        "answer": 0,
+        "right": "せいかい。小栗は みっつの おうちに なまえを おくります。",
+        "wrong": "ちがうよ。なまえを おくって、じぶんを しる おうちを さがします。"
+      },
+      {
+        "q": "小栗の なまえに こたえたのは どの おうち？",
+        "options": [
+          {
+            "word": "ひとつめ",
+            "label": "ひとつめ",
+            "image": "art:window-a.png"
+          },
+          {
+            "word": "ふたつめ",
+            "label": "ふたつめ",
+            "image": "art:window-b.png"
+          },
+          {
+            "word": "みっつめ",
+            "label": "みっつめ",
+            "image": "art:window-c.png"
+          }
+        ],
+        "answer": 2,
+        "right": "そうだね。みっつめの おうちが 小栗を よびました。",
+        "wrong": "ちがうよ。小栗を しっていたのは みっつめの おうちです。"
+      },
+      {
+        "q": "きんいろの いとを むすんだのは だれ？",
+        "options": [
+          {
+            "word": "月弯",
+            "label": "月弯",
+            "image": "art:moonwan.png"
+          },
+          {
+            "word": "团团",
+            "label": "团团",
+            "image": "art:tuantuan.png"
+          },
+          {
+            "word": "啾啾",
+            "label": "啾啾",
+            "image": "art:jiujiu.png"
+          }
+        ],
+        "answer": 0,
+        "right": "せいかい。月弯が えらんだ おうちへ いとを むすびました。",
+        "wrong": "ちがうよ。月弯が かえりみちを つくりました。"
+      },
+      {
+        "q": "おかあさんは なにで 小栗を だいた？",
+        "options": [
+          {
+            "word": "きいろい もうふ",
+            "label": "きいろい もうふ",
+            "image": "art:mama.webp"
+          },
+          {
+            "word": "あおい かばん",
+            "label": "あおい かばん",
+            "image": "art:xiaoli-page1.webp"
+          },
+          {
+            "word": "ほしの きっぷ",
+            "label": "ほしの きっぷ",
+            "image": "art:p8-star-ticket-cutout.webp"
+          }
+        ],
+        "answer": 0,
+        "right": "そうだね。きいろい もうふで つつみました。",
+        "wrong": "ちがうよ。おかあさんが もっていたのは きいろい もうふです。"
+      }
+    ]
+  }
+}

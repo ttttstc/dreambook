@@ -1,0 +1,6524 @@
+schemaVersion: dreambook-assets/v1
+bookId: xiao-li-chooses-mama
+generatedAt: '2026-09-15T07:10:48.342194Z'
+providers:
+  image:
+    name: openai
+    model: GPT Image 2.5
+  tts:
+    preferred: local-cosyvoice3
+    fallback: openai
+    model: Fun-CosyVoice3-0.5B-2512
+    modelDir: D:/AI/models/Fun-CosyVoice3-0.5B-2512
+    promptTranscript: 希望你以后能够做的比我还好呦。
+  alignment:
+    preferred: local-whisper
+    actual: local-whisper-word-timestamps
+    asrStatus: PASS_WITH_ASR_VARIANTS
+    evidence:
+    - artifact://dreambook/xiao-li-chooses-mama/audit_xiaoli_voice.py
+    - local Whisper transcription with task=transcribe and word_timestamps=true
+    notes:
+    - ASR checks lexical/text agreement and prompt leakage; standard Mandarin, soft delivery, and final listening comfort
+      still require human listening.
+    - Chinese display separators are removed from TTS input but retained around semantic markers for browser word/action callbacks.
+  visual:
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+    coverAspectRatio: 0.75
+    backgroundAspectRatio: 1.34
+    pinVisualSystem: paper-enamel-badge
+assets:
+- id: sky-nursery
+  type: background
+  language: null
+  usedBy:
+  - page:1
+  - scene:sky-nursery
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/otto-shy-moon/art/stars-sky.jpg
+    - app/books/nia-runaway-kite/art/cover.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/art/sky-nursery.webp
+    width: 1448
+    height: 1086
+    sha256: 5b7baa9c05ca5b299e8845f3432ed547fd9939f07fbd6095dc62d4e89c0c5a7b
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    notes: []
+  visualSystem:
+    style: dreambook-scene-card
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 1
+    state: sky-nursery
+    pose: background card
+    props: []
+- id: window-map
+  type: background
+  language: null
+  usedBy:
+  - page:2
+  - scene:window-map
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/otto-shy-moon/art/stars-sky.jpg
+    - app/books/nia-runaway-kite/art/cover.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/art/window-map.webp
+    width: 1448
+    height: 1086
+    sha256: 04e4f8ecf79bd755a450a1bd358f2290d7cce2db50d68aea604bd9ce7308be3b
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    notes: []
+  visualSystem:
+    style: dreambook-scene-card
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 2
+    state: window-map
+    pose: background card
+    props: []
+- id: cloud-boat
+  type: background
+  language: null
+  usedBy:
+  - page:3
+  - scene:cloud-boat
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/otto-shy-moon/art/stars-sky.jpg
+    - app/books/nia-runaway-kite/art/cover.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/art/cloud-boat.webp
+    width: 1448
+    height: 1086
+    sha256: 429c58f524c50be4e20e4102887828b19ee7759f9ce243a07470d36124a75c9c
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    notes: []
+  visualSystem:
+    style: dreambook-scene-card
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 3
+    state: cloud-boat
+    pose: background card
+    props: []
+- id: first-window
+  type: background
+  language: null
+  usedBy:
+  - page:4
+  - scene:first-window
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/otto-shy-moon/art/stars-sky.jpg
+    - app/books/nia-runaway-kite/art/cover.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/art/first-window.webp
+    width: 1448
+    height: 1086
+    sha256: 433eb6b7af89e4583d9b33fc133a68f8e6680d5d0029384ce7121270b72ae57a
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    notes: []
+  visualSystem:
+    style: dreambook-scene-card
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 4
+    state: first-window
+    pose: background card
+    props: []
+- id: second-window
+  type: background
+  language: null
+  usedBy:
+  - page:5
+  - scene:second-window
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/otto-shy-moon/art/stars-sky.jpg
+    - app/books/nia-runaway-kite/art/cover.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/art/second-window.webp
+    width: 1448
+    height: 1086
+    sha256: 236ecdff2ed7f729862a2ea05adf8ca22ff710e7b5aad412d0a58eff8b6458ce
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    notes: []
+  visualSystem:
+    style: dreambook-scene-card
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 5
+    state: second-window
+    pose: background card
+    props: []
+- id: third-window
+  type: background
+  language: null
+  usedBy:
+  - page:6
+  - scene:third-window
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/otto-shy-moon/art/stars-sky.jpg
+    - app/books/nia-runaway-kite/art/cover.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/art/third-window.webp
+    width: 1448
+    height: 1086
+    sha256: 0d3eb85c123071df3bde853cc15113274393b6000dc925e52ce222f12e0b3ba2
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    notes: []
+  visualSystem:
+    style: dreambook-scene-card
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 6
+    state: third-window
+    pose: background card
+    props: []
+- id: choice-board
+  type: background
+  language: null
+  usedBy:
+  - page:7
+  - scene:choice-board
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/otto-shy-moon/art/stars-sky.jpg
+    - app/books/nia-runaway-kite/art/cover.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/art/choice-board.webp
+    width: 1448
+    height: 1086
+    sha256: 42aacfd7e6829642f7ffff45795dad998990d3b29fb98c074cf6388623855596
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    notes: []
+  visualSystem:
+    style: dreambook-scene-card
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 7
+    state: choice-board
+    pose: background card
+    props: []
+- id: golden-path
+  type: background
+  language: null
+  usedBy:
+  - page:8
+  - scene:golden-path
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/otto-shy-moon/art/stars-sky.jpg
+    - app/books/nia-runaway-kite/art/cover.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/art/golden-path.webp
+    width: 1448
+    height: 1086
+    sha256: c6895e60b1facc310cb1ee69006a6adeefbda16463735632f44571d941a73305
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    notes: []
+  visualSystem:
+    style: dreambook-scene-card
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 8
+    state: golden-path
+    pose: background card
+    props: []
+- id: descent
+  type: background
+  language: null
+  usedBy:
+  - page:9
+  - scene:descent
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/otto-shy-moon/art/stars-sky.jpg
+    - app/books/nia-runaway-kite/art/cover.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/art/descent.webp
+    width: 1448
+    height: 1086
+    sha256: 6b6c8670dc12149bc4790319a0f8868b106a2bb4b30ada38e73b139dcfe61699
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    notes: []
+  visualSystem:
+    style: dreambook-scene-card
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 9
+    state: descent
+    pose: background card
+    props: []
+- id: homecoming
+  type: background
+  language: null
+  usedBy:
+  - page:10
+  - scene:homecoming
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/otto-shy-moon/art/stars-sky.jpg
+    - app/books/nia-runaway-kite/art/cover.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/art/homecoming.webp
+    width: 1448
+    height: 1086
+    sha256: 54bf6ddb6b6c54e5803ea5b9a4acbbf2a234ed72dd59a9532056d299dbddf3b4
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    notes: []
+  visualSystem:
+    style: dreambook-scene-card
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 10
+    state: homecoming
+    pose: background card
+    props: []
+- id: xiaoli
+  type: hero
+  language: null
+  usedBy:
+  - page:1
+  - page:2
+  - page:3
+  - page:4
+  - page:5
+  - page:6
+  - page:7
+  - page:8
+  - page:9
+  - page:10
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/xiao-li-chooses-mama/art/xiaoli.webp
+    jobId: null
+  processing:
+    removeBackground: true
+    alphaTrim: true
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/art/xiaoli.webp
+    width: 977
+    height: 1509
+    sha256: 73954c5c35c2587d9d980de7097feef7d619b309bcda8abd1160bbceaf9ad832
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - alpha-bounds
+    notes: []
+  visualSystem:
+    style: dreambook-character-cutout
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    state: sky-ready/listening-choice/homecoming
+    pose: see book-spec.characterVisualFit
+    props:
+    - name-star
+    - star-ticket
+    - yellow-blanket
+- id: moonwan
+  type: cutout
+  language: null
+  usedBy:
+  - page:2
+  - page:7
+  - page:8
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/xiao-li-chooses-mama/art/moonwan.webp
+    jobId: null
+  processing:
+    removeBackground: true
+    alphaTrim: true
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/art/moonwan.webp
+    width: 1214
+    height: 1254
+    sha256: e9ab9875b00484a77146eaa857a46b5572c67d0d1e2d9594f1b0b3ac3b370923
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - alpha-bounds
+    notes: []
+  visualSystem:
+    style: dreambook-character-cutout
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 2
+    - 7
+    - 8
+    state: guide/thread-maker
+    pose: see book-spec.characterVisualFit
+    props:
+    - cloud-gate
+    - golden-thread
+    - star-ticket
+- id: tuantuan
+  type: cutout
+  language: null
+  usedBy:
+  - page:3
+  - page:5
+  - page:8
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/xiao-li-chooses-mama/art/tuantuan.webp
+    jobId: null
+  processing:
+    removeBackground: true
+    alphaTrim: true
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/art/tuantuan.webp
+    width: 1394
+    height: 936
+    sha256: c11f7516f52787053d277d37fef0012f4abedd77ac1ab306c9e6d1547a1b83ba
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - alpha-bounds
+    notes: []
+  visualSystem:
+    style: dreambook-character-cutout
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 3
+    - 5
+    - 8
+    state: cloud-boat/cloud-path
+    pose: see book-spec.characterVisualFit
+    props:
+    - cloud-boat
+    - cloud-puffs
+    - cloud-steps
+- id: jiujiu
+  type: cutout
+  language: null
+  usedBy:
+  - page:4
+  - page:6
+  - page:9
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/xiao-li-chooses-mama/art/jiujiu.webp
+    jobId: null
+  processing:
+    removeBackground: true
+    alphaTrim: true
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/art/jiujiu.webp
+    width: 1229
+    height: 1135
+    sha256: 84d0802f29c6f614a59a13b3f9e6ae4267a9830438a479c28c9007e9c6cd8eb2
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - alpha-bounds
+    notes: []
+  visualSystem:
+    style: dreambook-character-cutout
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 4
+    - 6
+    - 9
+    state: window-scout/thread-leader
+    pose: see book-spec.characterVisualFit
+    props:
+    - star-feather
+- id: mama
+  type: cutout
+  language: null
+  usedBy:
+  - page:6
+  - page:7
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/xiao-li-chooses-mama/art/mama.webp
+    jobId: null
+  processing:
+    removeBackground: true
+    alphaTrim: true
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/art/mama.webp
+    width: 1093
+    height: 1374
+    sha256: aa2e5d4255df087d09e7d61fa8ebb6c881e99a1ed58c5201d01567d7e5ba9a58
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - alpha-bounds
+    notes: []
+  visualSystem:
+    style: dreambook-character-cutout
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 6
+    - 7
+    state: waiting-window
+    pose: see book-spec.characterVisualFit
+    props:
+    - yellow-blanket
+- id: mama-open
+  type: cutout
+  language: null
+  usedBy:
+  - page:9
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/xiao-li-chooses-mama/art/mama.webp
+    jobId: null
+  processing:
+    removeBackground: true
+    alphaTrim: true
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/art/mama-open.webp
+    width: 1119
+    height: 1406
+    sha256: 8b5c7f2ed381ee75cce586654a0214be7fc0edea0f12f44fadbf340090d775a5
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - alpha-bounds
+    notes: []
+  visualSystem:
+    style: dreambook-character-cutout
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 9
+    state: open-arms
+    pose: see book-spec.characterVisualFit
+    props: []
+- id: mama-holding
+  type: cutout
+  language: null
+  usedBy:
+  - page:10
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/xiao-li-chooses-mama/art/mama.webp
+    - app/books/xiao-li-chooses-mama/art/xiaoli.webp
+    jobId: null
+  processing:
+    removeBackground: true
+    alphaTrim: true
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/art/mama-holding.webp
+    width: 1119
+    height: 1406
+    sha256: f409b98340b08f06b6b73de70ee5d7604e4b4fa3273ae5de944863974e0c8715
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - alpha-bounds
+    notes: []
+  visualSystem:
+    style: dreambook-character-cutout
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 10
+    state: holding-home
+    pose: see book-spec.characterVisualFit
+    props:
+    - yellow-blanket
+- id: cover
+  type: cover
+  language: null
+  usedBy:
+  - books/index.json
+  - story.json
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - artifact://dreambook/xiao-li-chooses-mama/generation/cover-master-v4.png
+    - app/books/otto-shy-moon/art/cover.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/art/cover.webp
+    width: 768
+    height: 1024
+    sha256: 4aa79a1b988d41a0214cbc5f90f19d5b6f02da5c466f3c116999018eeab2badc
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - title-visible
+    - cover-ratio
+    notes: []
+  visualSystem:
+    style: dreambook-cover-system
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages: []
+    state: title cover
+    pose: Xiaoli on cloud with name star
+    props:
+    - name-star
+- id: cover.zh
+  type: cover
+  language: zh
+  usedBy:
+  - books/index.json
+  - story.json
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - artifact://dreambook/xiao-li-chooses-mama/generation/cover-master-v4.png
+    - app/books/otto-shy-moon/art/cover.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/art/cover.zh.webp
+    width: 768
+    height: 1024
+    sha256: b62dcd9632a6cf0a9d59fdd2f1c4c2382f02abeaa93b3bad709c21007b14c5c0
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - title-visible
+    - cover-ratio
+    notes: []
+  visualSystem:
+    style: dreambook-cover-system
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages: []
+    state: title cover
+    pose: Xiaoli on cloud with name star
+    props:
+    - name-star
+- id: cover.ja
+  type: cover
+  language: ja
+  usedBy:
+  - books/index.json
+  - story.json
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - artifact://dreambook/xiao-li-chooses-mama/generation/cover-master-v4.png
+    - app/books/otto-shy-moon/art/cover.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/art/cover.ja.webp
+    width: 768
+    height: 1024
+    sha256: 8a1192debb287886c31d6628429a21f8db8291223447a4d71a3c729eae552f62
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - title-visible
+    - cover-ratio
+    notes: []
+  visualSystem:
+    style: dreambook-cover-system
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages: []
+    state: title cover
+    pose: Xiaoli on cloud with name star
+    props:
+    - name-star
+- id: cover.fr
+  type: cover
+  language: fr
+  usedBy:
+  - books/index.json
+  - story.json
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - artifact://dreambook/xiao-li-chooses-mama/generation/cover-master-v4.png
+    - app/books/otto-shy-moon/art/cover.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/art/cover.fr.webp
+    width: 768
+    height: 1024
+    sha256: b5b47715b26cf85426d6ace780a9c535ce2d18d549b8986f85f34d339af65559
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - title-visible
+    - cover-ratio
+    notes: []
+  visualSystem:
+    style: dreambook-cover-system
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages: []
+    state: title cover
+    pose: Xiaoli on cloud with name star
+    props:
+    - name-star
+- id: cover.es
+  type: cover
+  language: es
+  usedBy:
+  - books/index.json
+  - story.json
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - artifact://dreambook/xiao-li-chooses-mama/generation/cover-master-v4.png
+    - app/books/otto-shy-moon/art/cover.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/art/cover.es.webp
+    width: 768
+    height: 1024
+    sha256: aeb2846a5b2b12c238f9b300c89e413a57320f7a101d2d8ff4e3960753622ac6
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - title-visible
+    - cover-ratio
+    notes: []
+  visualSystem:
+    style: dreambook-cover-system
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages: []
+    state: title cover
+    pose: Xiaoli on cloud with name star
+    props:
+    - name-star
+- id: logo-default
+  type: logo
+  language: null
+  usedBy:
+  - books/index.json
+  - reader shell
+  source:
+    provider: dreambook
+    model: null
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - artifact://dreambook/xiao-li-chooses-mama/generation/cover-master-v4.png
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/art/logo.webp
+    width: 1400
+    height: 942
+    sha256: 02d8020d826d052cef9d9f22b7fe6acd9547fc99362278b03b2c6dfd1cbf5d58
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - title-visible
+    notes: []
+  visualSystem:
+    style: dreambook-title-system
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages: []
+    state: localized title layer
+    pose: title lettering
+    props: []
+- id: logo.zh
+  type: logo
+  language: zh
+  usedBy:
+  - books/index.json
+  - reader shell
+  source:
+    provider: dreambook
+    model: null
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - artifact://dreambook/xiao-li-chooses-mama/generation/cover-master-v4.png
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/art/logo.zh.webp
+    width: 1400
+    height: 942
+    sha256: 103fc4aff1c2238653f5cdea2156fd5b6fcb0a4f79be50b21eb01e1076fbeecc
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - title-visible
+    notes: []
+  visualSystem:
+    style: dreambook-title-system
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages: []
+    state: localized title layer
+    pose: title lettering
+    props: []
+- id: logo.ja
+  type: logo
+  language: ja
+  usedBy:
+  - books/index.json
+  - reader shell
+  source:
+    provider: dreambook
+    model: null
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - artifact://dreambook/xiao-li-chooses-mama/generation/cover-master-v4.png
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/art/logo.ja.webp
+    width: 1400
+    height: 942
+    sha256: f8a31df7c2b7bdabd03d91f0b48de66d5a207ebcc096da3552991d023b9ee469
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - title-visible
+    notes: []
+  visualSystem:
+    style: dreambook-title-system
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages: []
+    state: localized title layer
+    pose: title lettering
+    props: []
+- id: logo.fr
+  type: logo
+  language: fr
+  usedBy:
+  - books/index.json
+  - reader shell
+  source:
+    provider: dreambook
+    model: null
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - artifact://dreambook/xiao-li-chooses-mama/generation/cover-master-v4.png
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/art/logo.fr.webp
+    width: 1400
+    height: 942
+    sha256: 898555a0bf5e78cdf469d66955c41af55a4c0fc95e861be7596c72b9151144de
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - title-visible
+    notes: []
+  visualSystem:
+    style: dreambook-title-system
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages: []
+    state: localized title layer
+    pose: title lettering
+    props: []
+- id: logo.es
+  type: logo
+  language: es
+  usedBy:
+  - books/index.json
+  - reader shell
+  source:
+    provider: dreambook
+    model: null
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - artifact://dreambook/xiao-li-chooses-mama/generation/cover-master-v4.png
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/art/logo.es.webp
+    width: 1400
+    height: 942
+    sha256: 3a5e19d2df25dced281c7af80ccc6d85917ea5a7a7cdafad437c7e5b187f05f1
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - title-visible
+    notes: []
+  visualSystem:
+    style: dreambook-title-system
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages: []
+    state: localized title layer
+    pose: title lettering
+    props: []
+- id: logo-strip-default
+  type: logo
+  language: null
+  usedBy:
+  - books/index.json
+  - reader shell
+  source:
+    provider: dreambook
+    model: null
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - artifact://dreambook/xiao-li-chooses-mama/generation/cover-master-v4.png
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/art/logo-strip.webp
+    width: 560
+    height: 377
+    sha256: 5080bd4387c0b3da7f4ac5c24a48ffce1d9437699a9bfd3d5ed0bb07f28878df
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - title-visible
+    notes: []
+  visualSystem:
+    style: dreambook-title-system
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages: []
+    state: localized title layer
+    pose: title lettering
+    props: []
+- id: logo-strip.zh
+  type: logo
+  language: zh
+  usedBy:
+  - books/index.json
+  - reader shell
+  source:
+    provider: dreambook
+    model: null
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - artifact://dreambook/xiao-li-chooses-mama/generation/cover-master-v4.png
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/art/logo-strip.zh.webp
+    width: 560
+    height: 377
+    sha256: 6bb6a11726f96eb484515e1392c3531e0f9578cc17b035decf0c990c4dadc449
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - title-visible
+    notes: []
+  visualSystem:
+    style: dreambook-title-system
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages: []
+    state: localized title layer
+    pose: title lettering
+    props: []
+- id: logo-strip.ja
+  type: logo
+  language: ja
+  usedBy:
+  - books/index.json
+  - reader shell
+  source:
+    provider: dreambook
+    model: null
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - artifact://dreambook/xiao-li-chooses-mama/generation/cover-master-v4.png
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/art/logo-strip.ja.webp
+    width: 560
+    height: 377
+    sha256: 74e4869a69a7c78539fcc7e1985d2e42f4e8460ed3fded4e4187241a29e0a3dd
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - title-visible
+    notes: []
+  visualSystem:
+    style: dreambook-title-system
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages: []
+    state: localized title layer
+    pose: title lettering
+    props: []
+- id: logo-strip.fr
+  type: logo
+  language: fr
+  usedBy:
+  - books/index.json
+  - reader shell
+  source:
+    provider: dreambook
+    model: null
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - artifact://dreambook/xiao-li-chooses-mama/generation/cover-master-v4.png
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/art/logo-strip.fr.webp
+    width: 560
+    height: 377
+    sha256: 6b7dea450ffe13f088569b362918282b9ce84580cdc6d2555f13961a59dc3611
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - title-visible
+    notes: []
+  visualSystem:
+    style: dreambook-title-system
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages: []
+    state: localized title layer
+    pose: title lettering
+    props: []
+- id: logo-strip.es
+  type: logo
+  language: es
+  usedBy:
+  - books/index.json
+  - reader shell
+  source:
+    provider: dreambook
+    model: null
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - artifact://dreambook/xiao-li-chooses-mama/generation/cover-master-v4.png
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/art/logo-strip.es.webp
+    width: 560
+    height: 377
+    sha256: 0d41fbd4e9a4fbc9e771ebf8d958c11d75ca68deecf80c41cd5e9300ae006c86
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - title-visible
+    notes: []
+  visualSystem:
+    style: dreambook-title-system
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages: []
+    state: localized title layer
+    pose: title lettering
+    props: []
+- id: cover-shelf-default
+  type: cover
+  language: null
+  usedBy:
+  - bookshelf
+  source:
+    provider: dreambook
+    model: null
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/xiao-li-chooses-mama/art/cover.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/art/cover-shelf.webp
+    width: 400
+    height: 600
+    sha256: 04183a7b3a8536ca705ee015b95a871794bf22b747b361f88af81acc4bca0d94
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    notes:
+    - Derived shelf thumbnail; title and focal subject remain readable.
+  visualSystem:
+    style: dreambook-shelf-cover
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages: []
+    state: shelf thumbnail
+    pose: same cover focal point
+    props: []
+- id: cover-shelf.zh
+  type: cover
+  language: zh
+  usedBy:
+  - bookshelf
+  source:
+    provider: dreambook
+    model: null
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/xiao-li-chooses-mama/art/cover.zh.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/art/cover-shelf.zh.webp
+    width: 400
+    height: 600
+    sha256: 304aeb97bacc2bde481e6c7d9e271de1d39c5470ba5defbcde94cc0a18dddf8b
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    notes:
+    - Derived shelf thumbnail; title and focal subject remain readable.
+  visualSystem:
+    style: dreambook-shelf-cover
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages: []
+    state: shelf thumbnail
+    pose: same cover focal point
+    props: []
+- id: cover-shelf.ja
+  type: cover
+  language: ja
+  usedBy:
+  - bookshelf
+  source:
+    provider: dreambook
+    model: null
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/xiao-li-chooses-mama/art/cover.ja.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/art/cover-shelf.ja.webp
+    width: 400
+    height: 600
+    sha256: 8dfc4eda4979344b0e91485efb85d96eecdc61c1d413568514ca6a9f8abdb602
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    notes:
+    - Derived shelf thumbnail; title and focal subject remain readable.
+  visualSystem:
+    style: dreambook-shelf-cover
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages: []
+    state: shelf thumbnail
+    pose: same cover focal point
+    props: []
+- id: cover-shelf.fr
+  type: cover
+  language: fr
+  usedBy:
+  - bookshelf
+  source:
+    provider: dreambook
+    model: null
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/xiao-li-chooses-mama/art/cover.fr.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/art/cover-shelf.fr.webp
+    width: 400
+    height: 600
+    sha256: 811720e57918b68e714e1b4d80eefc04ff86d0f316566f9f7a09fd51851157c5
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    notes:
+    - Derived shelf thumbnail; title and focal subject remain readable.
+  visualSystem:
+    style: dreambook-shelf-cover
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages: []
+    state: shelf thumbnail
+    pose: same cover focal point
+    props: []
+- id: cover-shelf.es
+  type: cover
+  language: es
+  usedBy:
+  - bookshelf
+  source:
+    provider: dreambook
+    model: null
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/xiao-li-chooses-mama/art/cover.es.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/art/cover-shelf.es.webp
+    width: 400
+    height: 600
+    sha256: 9d1472f8b94ccce0194161d55fef2c6bc37b308f72e6396fa74eb032e4c9072b
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    notes:
+    - Derived shelf thumbnail; title and focal subject remain readable.
+  visualSystem:
+    style: dreambook-shelf-cover
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages: []
+    state: shelf thumbnail
+    pose: same cover focal point
+    props: []
+- id: hover-wall
+  type: wall
+  language: null
+  usedBy:
+  - shelf hover
+  source:
+    provider: openai+ffmpeg
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - artifact://dreambook/xiao-li-chooses-mama/generation/wall-master.png
+    - app/public/textures/walls/otto-shy-moon.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: jpg
+  output:
+    path: app/public/textures/walls/xiao-li-chooses-mama.jpg
+    width: 1600
+    height: 1067
+    sha256: 8dd1308ae24a28de3c4f64f7f1481e88c4c4734b2067701db6fdbae9d44fcd23
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - low-contrast
+    - no-text
+    notes: []
+  visualSystem:
+    style: low-contrast-dreambook-wall
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages: []
+    state: ambient sky wall
+    pose: none
+    props: []
+- id: hover-wall-normal
+  type: wall-normal
+  language: null
+  usedBy:
+  - shelf hover material
+  source:
+    provider: pillow-derived
+    model: null
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/public/textures/walls/xiao-li-chooses-mama.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: jpg
+  output:
+    path: app/public/textures/walls/xiao-li-chooses-mama-normal.jpg
+    width: 1600
+    height: 1067
+    sha256: 1f9d369977093ef958a1f3868fa9a9b773198f7daea10eab945aab748d8220f4
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    notes: []
+  visualSystem:
+    style: derived-normal-map
+  plotUse:
+    pages: []
+    state: wall material relief
+    pose: none
+    props: []
+- id: pin-xiaoli
+  type: pin
+  language: null
+  usedBy:
+  - story.json:pins:xiaoli
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/xiao-li-chooses-mama/art/xiaoli.webp
+    - app/books/otto-shy-moon/pins/moon.png
+    jobId: null
+  processing:
+    removeBackground: true
+    alphaTrim: true
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/pins/xiaoli.webp
+    width: 1141
+    height: 1379
+    sha256: fd7391f0a5b048555cb7eaf0867ea0db00f1bf9fa089a46a07d4257d26106d8b
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - transparent-background
+    - not-raw-cutout
+    notes: []
+  visualSystem:
+    style: paper-enamel-badge
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+    derivation: independent styled badge, not raw cutout
+  plotUse:
+    pages:
+    - 1
+    state: holding-name-star
+    pose: sky-ready
+    props: &id001
+    - name-star
+- id: pin-xiaoli-strip
+  type: pin
+  language: null
+  usedBy:
+  - story.json:pins:xiaoli:strip
+  source:
+    provider: pillow-derived
+    model: null
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/xiao-li-chooses-mama/pins/xiaoli.webp
+    jobId: null
+  processing:
+    removeBackground: true
+    alphaTrim: true
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/pins/xiaoli-strip.webp
+    width: 79
+    height: 96
+    sha256: ad52e84f39e1715d45bd6998582491972ed52d79aa9d5963fa1e6b9a360618f6
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    notes:
+    - Derived from the styled Pin main image.
+  visualSystem:
+    style: paper-enamel-badge-strip
+    referenceBookIds:
+    - otto-shy-moon
+  plotUse:
+    pages:
+    - 1
+    state: holding-name-star
+    pose: sky-ready
+    props: *id001
+- id: pin-moonwan
+  type: pin
+  language: null
+  usedBy:
+  - story.json:pins:moonwan
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/xiao-li-chooses-mama/art/moonwan.webp
+    - app/books/otto-shy-moon/pins/moon.png
+    jobId: null
+  processing:
+    removeBackground: true
+    alphaTrim: true
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/pins/moonwan.webp
+    width: 1234
+    height: 1275
+    sha256: f8305846e70104404c14ca3884ca91d5b2932e6432294a8cb85fa39ce894ebe9
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - transparent-background
+    - not-raw-cutout
+    notes: []
+  visualSystem:
+    style: paper-enamel-badge
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+    derivation: independent styled badge, not raw cutout
+  plotUse:
+    pages:
+    - 2
+    state: pointing-to-three-lights
+    pose: guide
+    props: &id002
+    - cloud-gate
+- id: pin-moonwan-strip
+  type: pin
+  language: null
+  usedBy:
+  - story.json:pins:moonwan:strip
+  source:
+    provider: pillow-derived
+    model: null
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/xiao-li-chooses-mama/pins/moonwan.webp
+    jobId: null
+  processing:
+    removeBackground: true
+    alphaTrim: true
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/pins/moonwan-strip.webp
+    width: 79
+    height: 96
+    sha256: a47737f30ef92fb010edb84d4864a223935af14f75b0ca35047f9e4e27918ced
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    notes:
+    - Derived from the styled Pin main image.
+  visualSystem:
+    style: paper-enamel-badge-strip
+    referenceBookIds:
+    - otto-shy-moon
+  plotUse:
+    pages:
+    - 2
+    state: pointing-to-three-lights
+    pose: guide
+    props: *id002
+- id: pin-tuantuan
+  type: pin
+  language: null
+  usedBy:
+  - story.json:pins:tuantuan
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/xiao-li-chooses-mama/art/tuantuan.webp
+    - app/books/otto-shy-moon/pins/moon.png
+    jobId: null
+  processing:
+    removeBackground: true
+    alphaTrim: true
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/pins/tuantuan.webp
+    width: 1284
+    height: 971
+    sha256: 99fe41ca3bb1902c177c9cd7b244b7c9670ada8f6dd567645a6504d4cd7a66ac
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - transparent-background
+    - not-raw-cutout
+    notes: []
+  visualSystem:
+    style: paper-enamel-badge
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+    derivation: independent styled badge, not raw cutout
+  plotUse:
+    pages:
+    - 3
+    state: puffing-cloud-boat
+    pose: cloud-boat
+    props: &id003
+    - cloud-boat
+- id: pin-tuantuan-strip
+  type: pin
+  language: null
+  usedBy:
+  - story.json:pins:tuantuan:strip
+  source:
+    provider: pillow-derived
+    model: null
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/xiao-li-chooses-mama/pins/tuantuan.webp
+    jobId: null
+  processing:
+    removeBackground: true
+    alphaTrim: true
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/pins/tuantuan-strip.webp
+    width: 79
+    height: 96
+    sha256: 0a2b0314ed80d9c4b7bad72823ce2114a0f69b2855615a60a0a2d53b381a7613
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    notes:
+    - Derived from the styled Pin main image.
+  visualSystem:
+    style: paper-enamel-badge-strip
+    referenceBookIds:
+    - otto-shy-moon
+  plotUse:
+    pages:
+    - 3
+    state: puffing-cloud-boat
+    pose: cloud-boat
+    props: *id003
+- id: pin-jiujiu
+  type: pin
+  language: null
+  usedBy:
+  - story.json:pins:jiujiu
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/xiao-li-chooses-mama/art/jiujiu.webp
+    - app/books/otto-shy-moon/pins/moon.png
+    jobId: null
+  processing:
+    removeBackground: true
+    alphaTrim: true
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/pins/jiujiu.webp
+    width: 1316
+    height: 1195
+    sha256: b60165fcf6c0e19b90678f3559715f392db74ccf27f2d5e0f2971fc1318136e2
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - transparent-background
+    - not-raw-cutout
+    notes: []
+  visualSystem:
+    style: paper-enamel-badge
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+    derivation: independent styled badge, not raw cutout
+  plotUse:
+    pages:
+    - 6
+    state: pointing-to-fox-clues
+    pose: window-scout
+    props: &id004
+    - star-feather
+- id: pin-jiujiu-strip
+  type: pin
+  language: null
+  usedBy:
+  - story.json:pins:jiujiu:strip
+  source:
+    provider: pillow-derived
+    model: null
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/xiao-li-chooses-mama/pins/jiujiu.webp
+    jobId: null
+  processing:
+    removeBackground: true
+    alphaTrim: true
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/pins/jiujiu-strip.webp
+    width: 79
+    height: 96
+    sha256: 3d2b74153c070db961523635872dab9fb22e82ac7d6a251ad97972a7d384f761
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    notes:
+    - Derived from the styled Pin main image.
+  visualSystem:
+    style: paper-enamel-badge-strip
+    referenceBookIds:
+    - otto-shy-moon
+  plotUse:
+    pages:
+    - 6
+    state: pointing-to-fox-clues
+    pose: window-scout
+    props: *id004
+- id: pin-mama
+  type: pin
+  language: null
+  usedBy:
+  - story.json:pins:mama
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/xiao-li-chooses-mama/art/mama-holding.webp
+    - app/books/otto-shy-moon/pins/moon.png
+    jobId: null
+  processing:
+    removeBackground: true
+    alphaTrim: true
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/pins/mama.webp
+    width: 1140
+    height: 1380
+    sha256: 5648c14fdc4ec98928eafaf0fb9a3976477e9363ed3f718c687a770ee705798e
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - transparent-background
+    - not-raw-cutout
+    notes: []
+  visualSystem:
+    style: paper-enamel-badge
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+    derivation: independent styled badge, not raw cutout
+  plotUse:
+    pages:
+    - 10
+    state: holding-yellow-blanket
+    pose: holding-home
+    props: &id005
+    - yellow-blanket
+- id: pin-mama-strip
+  type: pin
+  language: null
+  usedBy:
+  - story.json:pins:mama:strip
+  source:
+    provider: pillow-derived
+    model: null
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/xiao-li-chooses-mama/pins/mama.webp
+    jobId: null
+  processing:
+    removeBackground: true
+    alphaTrim: true
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/pins/mama-strip.webp
+    width: 79
+    height: 96
+    sha256: 44222b17391c062ed64f69ec3148ec4ce03a48a170808dc9e63ec2ccf07b83be
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    notes:
+    - Derived from the styled Pin main image.
+  visualSystem:
+    style: paper-enamel-badge-strip
+    referenceBookIds:
+    - otto-shy-moon
+  plotUse:
+    pages:
+    - 10
+    state: holding-yellow-blanket
+    pose: holding-home
+    props: *id005
+- id: word-card-fox
+  type: word-card
+  language: null
+  usedBy:
+  - reader word card
+  - phrasebook
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/otto-shy-moon/words/cards/moon.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/words/cards/fox.webp
+    width: 400
+    height: 400
+    sha256: 37f3bfa8f7095011bfd29685255a484f3d6b6cb0ea58ff051c3d2d251cb09597
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - source-sheet-traceable
+    notes: []
+  visualSystem:
+    style: dreambook-word-card
+    referenceBookIds:
+    - otto-shy-moon
+  plotUse:
+    pages: []
+    state: fox
+    pose: isolated learning card
+    props: []
+- id: word-card-name-star
+  type: word-card
+  language: null
+  usedBy:
+  - reader word card
+  - phrasebook
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/otto-shy-moon/words/cards/moon.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/words/cards/name-star.webp
+    width: 400
+    height: 400
+    sha256: f019daa6caaeef96443e01d992a986133954ab5403522911fffae8dbf6804081
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - source-sheet-traceable
+    notes: []
+  visualSystem:
+    style: dreambook-word-card
+    referenceBookIds:
+    - otto-shy-moon
+  plotUse:
+    pages: []
+    state: name-star
+    pose: isolated learning card
+    props: []
+- id: word-card-cloud-gate
+  type: word-card
+  language: null
+  usedBy:
+  - reader word card
+  - phrasebook
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/otto-shy-moon/words/cards/moon.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/words/cards/cloud-gate.webp
+    width: 400
+    height: 400
+    sha256: 58272e6250371e4b0c57c9b98498789fcf41206db984d5f1dc6bb50304309005
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - source-sheet-traceable
+    notes: []
+  visualSystem:
+    style: dreambook-word-card
+    referenceBookIds:
+    - otto-shy-moon
+  plotUse:
+    pages: []
+    state: cloud-gate
+    pose: isolated learning card
+    props: []
+- id: word-card-cloud-boat
+  type: word-card
+  language: null
+  usedBy:
+  - reader word card
+  - phrasebook
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/otto-shy-moon/words/cards/moon.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/words/cards/cloud-boat.webp
+    width: 400
+    height: 400
+    sha256: 3d5c17c8b92ae08efefc33977dedcfc95b56f4d2ca163089b0a1b2b856ef2963
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - source-sheet-traceable
+    notes: []
+  visualSystem:
+    style: dreambook-word-card
+    referenceBookIds:
+    - otto-shy-moon
+  plotUse:
+    pages: []
+    state: cloud-boat
+    pose: isolated learning card
+    props: []
+- id: word-card-moonwan
+  type: word-card
+  language: null
+  usedBy:
+  - reader word card
+  - phrasebook
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/otto-shy-moon/words/cards/moon.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/words/cards/moonwan.webp
+    width: 400
+    height: 400
+    sha256: 7d8fc0b8448cc4aa8036be0661f5ccb8d47d85929ecb0c25b5d587c0b1aba88f
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - source-sheet-traceable
+    notes: []
+  visualSystem:
+    style: dreambook-word-card
+    referenceBookIds:
+    - otto-shy-moon
+  plotUse:
+    pages: []
+    state: moonwan
+    pose: isolated learning card
+    props: []
+- id: word-card-home-light
+  type: word-card
+  language: null
+  usedBy:
+  - reader word card
+  - phrasebook
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/otto-shy-moon/words/cards/moon.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/words/cards/home-light.webp
+    width: 400
+    height: 400
+    sha256: fce0b056479ab2fdf5bcfa01ede57ed97cf1c075dab448de902a84390577714d
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - source-sheet-traceable
+    notes: []
+  visualSystem:
+    style: dreambook-word-card
+    referenceBookIds:
+    - otto-shy-moon
+  plotUse:
+    pages: []
+    state: home-light
+    pose: isolated learning card
+    props: []
+- id: word-card-golden-thread
+  type: word-card
+  language: null
+  usedBy:
+  - reader word card
+  - phrasebook
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/otto-shy-moon/words/cards/moon.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/words/cards/golden-thread.webp
+    width: 400
+    height: 400
+    sha256: 6b01e8981ef6a45743616206df98a1db1bd1cf4d6808542cebf10438ff560ce0
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - source-sheet-traceable
+    notes: []
+  visualSystem:
+    style: dreambook-word-card
+    referenceBookIds:
+    - otto-shy-moon
+  plotUse:
+    pages: []
+    state: golden-thread
+    pose: isolated learning card
+    props: []
+- id: word-card-yellow-blanket
+  type: word-card
+  language: null
+  usedBy:
+  - reader word card
+  - phrasebook
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/otto-shy-moon/words/cards/moon.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/words/cards/yellow-blanket.webp
+    width: 400
+    height: 400
+    sha256: b320885fb3e323c2755694224f354048e275eff41cc976a9d142be57268e146a
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - source-sheet-traceable
+    notes: []
+  visualSystem:
+    style: dreambook-word-card
+    referenceBookIds:
+    - otto-shy-moon
+  plotUse:
+    pages: []
+    state: yellow-blanket
+    pose: isolated learning card
+    props: []
+- id: word-card-star-ticket
+  type: word-card
+  language: null
+  usedBy:
+  - reader word card
+  - phrasebook
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/otto-shy-moon/words/cards/moon.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/words/cards/star-ticket.webp
+    width: 400
+    height: 400
+    sha256: 19a1b8b3d3621c9be20fb5b83b7a87bfbdab7c60fc585dfc9c016933e8c0aa39
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - source-sheet-traceable
+    notes: []
+  visualSystem:
+    style: dreambook-word-card
+    referenceBookIds:
+    - otto-shy-moon
+  plotUse:
+    pages: []
+    state: star-ticket
+    pose: isolated learning card
+    props: []
+- id: word-card-spoon
+  type: word-card
+  language: null
+  usedBy:
+  - reader word card
+  - phrasebook
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/otto-shy-moon/words/cards/moon.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/words/cards/spoon.webp
+    width: 400
+    height: 400
+    sha256: 9bc98445637ca7655c8c4aa185c2322ffc1ba9a35acd8f16483f7bdb9eb1c3ef
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - source-sheet-traceable
+    notes: []
+  visualSystem:
+    style: dreambook-word-card
+    referenceBookIds:
+    - otto-shy-moon
+  plotUse:
+    pages: []
+    state: spoon
+    pose: isolated learning card
+    props: []
+- id: word-card-bells
+  type: word-card
+  language: null
+  usedBy:
+  - reader word card
+  - phrasebook
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/otto-shy-moon/words/cards/moon.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/words/cards/bells.webp
+    width: 400
+    height: 400
+    sha256: 133987f4c526aa251a0cf93f970dd0c14db756cdb4d3ea980f41dcfcc7de6e7d
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - source-sheet-traceable
+    notes: []
+  visualSystem:
+    style: dreambook-word-card
+    referenceBookIds:
+    - otto-shy-moon
+  plotUse:
+    pages: []
+    state: bells
+    pose: isolated learning card
+    props: []
+- id: word-card-fox-tail
+  type: word-card
+  language: null
+  usedBy:
+  - reader word card
+  - phrasebook
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/otto-shy-moon/words/cards/moon.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/words/cards/fox-tail.webp
+    width: 400
+    height: 400
+    sha256: c2068933245c78eaf88a5ecbd84d71927efff26b52df984532b5c6f910ccee9a
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - source-sheet-traceable
+    notes: []
+  visualSystem:
+    style: dreambook-word-card
+    referenceBookIds:
+    - otto-shy-moon
+  plotUse:
+    pages: []
+    state: fox-tail
+    pose: isolated learning card
+    props: []
+- id: word-card-home-window
+  type: word-card
+  language: null
+  usedBy:
+  - reader word card
+  - phrasebook
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/otto-shy-moon/words/cards/moon.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/words/cards/home-window.webp
+    width: 400
+    height: 400
+    sha256: efba5dc85f7f4b75733c0c421194ed0734baf53f4cfe1e7061608cb942cfd15b
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - source-sheet-traceable
+    notes: []
+  visualSystem:
+    style: dreambook-word-card
+    referenceBookIds:
+    - otto-shy-moon
+  plotUse:
+    pages: []
+    state: home-window
+    pose: isolated learning card
+    props: []
+- id: word-card-listen
+  type: word-card
+  language: null
+  usedBy:
+  - reader word card
+  - phrasebook
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/otto-shy-moon/words/cards/moon.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/words/cards/listen.webp
+    width: 400
+    height: 400
+    sha256: 38c8b943220247687e8a0a3edbccfc52d0f8cb9662582f6e8f80bcce6cb4f1d1
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - source-sheet-traceable
+    notes: []
+  visualSystem:
+    style: dreambook-word-card
+    referenceBookIds:
+    - otto-shy-moon
+  plotUse:
+    pages: []
+    state: listen
+    pose: isolated learning card
+    props: []
+- id: word-card-cloud
+  type: word-card
+  language: null
+  usedBy:
+  - reader word card
+  - phrasebook
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/otto-shy-moon/words/cards/moon.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/words/cards/cloud.webp
+    width: 400
+    height: 400
+    sha256: 92b67b291ec9a90f592c41d26ba5ba03f19da8913f73e88281baf123774d68ea
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - source-sheet-traceable
+    notes: []
+  visualSystem:
+    style: dreambook-word-card
+    referenceBookIds:
+    - otto-shy-moon
+  plotUse:
+    pages: []
+    state: cloud
+    pose: isolated learning card
+    props: []
+- id: word-card-choose
+  type: word-card
+  language: null
+  usedBy:
+  - reader word card
+  - phrasebook
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/otto-shy-moon/words/cards/moon.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/words/cards/choose.webp
+    width: 400
+    height: 400
+    sha256: 0797d31a31830c8673d7597c6c124decee149daff0c535d7dc6eb5ca2ae19a9a
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - source-sheet-traceable
+    notes: []
+  visualSystem:
+    style: dreambook-word-card
+    referenceBookIds:
+    - otto-shy-moon
+  plotUse:
+    pages: []
+    state: choose
+    pose: isolated learning card
+    props: []
+- id: word-card-welcome
+  type: word-card
+  language: null
+  usedBy:
+  - reader word card
+  - phrasebook
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/otto-shy-moon/words/cards/moon.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/words/cards/welcome.webp
+    width: 400
+    height: 400
+    sha256: eaba97875714a3e042c05e89c72929bb8c4150e1b20f15c5aad436043d1f1bb2
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - source-sheet-traceable
+    notes: []
+  visualSystem:
+    style: dreambook-word-card
+    referenceBookIds:
+    - otto-shy-moon
+  plotUse:
+    pages: []
+    state: welcome
+    pose: isolated learning card
+    props: []
+- id: word-card-hug
+  type: word-card
+  language: null
+  usedBy:
+  - reader word card
+  - phrasebook
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/otto-shy-moon/words/cards/moon.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: webp
+  output:
+    path: app/books/xiao-li-chooses-mama/words/cards/hug.webp
+    width: 400
+    height: 400
+    sha256: 311a6163bbb761c7c55b357f1039eaf960f0e050e306504843d1d07f1ce7705a
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - source-sheet-traceable
+    notes: []
+  visualSystem:
+    style: dreambook-word-card
+    referenceBookIds:
+    - otto-shy-moon
+  plotUse:
+    pages: []
+    state: hug
+    pose: isolated learning card
+    props: []
+- id: word-sheet-sky-objects
+  type: word-card-source
+  language: null
+  usedBy:
+  - word-card provenance
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/otto-shy-moon/words/cards/moon.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: png
+  output:
+    path: app/books/xiao-li-chooses-mama/words/sheets/sky-objects.png
+    width: 1254
+    height: 1254
+    sha256: 8762f699339933e2327f77acce7d79f9e29ddedab64dec05ccc722ea217ab55d
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    notes: []
+  visualSystem:
+    style: 3x3-word-card-source-sheet
+    referenceBookIds:
+    - otto-shy-moon
+  plotUse:
+    pages: []
+    state: sky-objects
+    pose: nine-card source sheet
+    props: []
+- id: word-sheet-signals
+  type: word-card-source
+  language: null
+  usedBy:
+  - word-card provenance
+  source:
+    provider: openai
+    model: GPT Image 2.5
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/books/otto-shy-moon/words/cards/moon.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: png
+  output:
+    path: app/books/xiao-li-chooses-mama/words/sheets/signals.png
+    width: 1254
+    height: 1254
+    sha256: 41c6b86d970b1651bd6dd45a99a9815e4cd1dc2023386edd6ef95d78f2f5e8bf
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    notes: []
+  visualSystem:
+    style: 3x3-word-card-source-sheet
+    referenceBookIds:
+    - otto-shy-moon
+  plotUse:
+    pages: []
+    state: signals
+    pose: nine-card source sheet
+    props: []
+- id: voice-en-1
+  type: voice
+  language: en
+  usedBy:
+  - page:1
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/voice/page-1.mp3
+    width: null
+    height: null
+    sha256: bfea6139c858a4e9cb436f4f4e084e9db723b6f471ae831358fea344e0fa3212
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes:
+    - Generated from final en display JSON with explicit speed calibration.
+  visualSystem:
+    style: shared-local-narrator
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 1
+    state: spoken final display text
+    pose: narration
+    props: []
+- id: voice-en-2
+  type: voice
+  language: en
+  usedBy:
+  - page:2
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/voice/page-2.mp3
+    width: null
+    height: null
+    sha256: f708b447dc214840fe1f9044a82d1ba6f025847d08e97e93dc6f0cda123a0cdf
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes:
+    - Generated from final en display JSON with explicit speed calibration.
+  visualSystem:
+    style: shared-local-narrator
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 2
+    state: spoken final display text
+    pose: narration
+    props: []
+- id: voice-en-3
+  type: voice
+  language: en
+  usedBy:
+  - page:3
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/voice/page-3.mp3
+    width: null
+    height: null
+    sha256: 5cf1c8263917c73f4f218457a061fd6a481d110e7959e21270a40f0e82eda461
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes:
+    - Generated from final en display JSON with explicit speed calibration.
+  visualSystem:
+    style: shared-local-narrator
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 3
+    state: spoken final display text
+    pose: narration
+    props: []
+- id: voice-en-4
+  type: voice
+  language: en
+  usedBy:
+  - page:4
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/voice/page-4.mp3
+    width: null
+    height: null
+    sha256: fc8cd43e5f37f466844c8cc7230817bf17cc9e9ef29aa82cc742d15cc244d00c
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes:
+    - Generated from final en display JSON with explicit speed calibration.
+  visualSystem:
+    style: shared-local-narrator
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 4
+    state: spoken final display text
+    pose: narration
+    props: []
+- id: voice-en-5
+  type: voice
+  language: en
+  usedBy:
+  - page:5
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/voice/page-5.mp3
+    width: null
+    height: null
+    sha256: 9c4a43adcf3e4d020cbc0578821d3eda5eac6e405699a9477bb1263c10df48af
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes:
+    - Generated from final en display JSON with explicit speed calibration.
+  visualSystem:
+    style: shared-local-narrator
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 5
+    state: spoken final display text
+    pose: narration
+    props: []
+- id: voice-en-6
+  type: voice
+  language: en
+  usedBy:
+  - page:6
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/voice/page-6.mp3
+    width: null
+    height: null
+    sha256: f6d194b37bf08f1582bdf892045cf4e63aa307446e4b4b4e9213bd7f583ddc4a
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes:
+    - Generated from final en display JSON with explicit speed calibration.
+  visualSystem:
+    style: shared-local-narrator
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 6
+    state: spoken final display text
+    pose: narration
+    props: []
+- id: voice-en-7
+  type: voice
+  language: en
+  usedBy:
+  - page:7
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/voice/page-7.mp3
+    width: null
+    height: null
+    sha256: 2d68a6ce8c06de595e9a8280ba6c9d0aa7873538bc05d41676d8c92df3c4ee6e
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes:
+    - Generated from final en display JSON with explicit speed calibration.
+  visualSystem:
+    style: shared-local-narrator
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 7
+    state: spoken final display text
+    pose: narration
+    props: []
+- id: voice-en-8
+  type: voice
+  language: en
+  usedBy:
+  - page:8
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/voice/page-8.mp3
+    width: null
+    height: null
+    sha256: b8ebed8e3d92a2e648e296e38e013801ad109374015ea9784902eb0ab7fa00da
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes:
+    - Generated from final en display JSON with explicit speed calibration.
+  visualSystem:
+    style: shared-local-narrator
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 8
+    state: spoken final display text
+    pose: narration
+    props: []
+- id: voice-en-9
+  type: voice
+  language: en
+  usedBy:
+  - page:9
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/voice/page-9.mp3
+    width: null
+    height: null
+    sha256: c5f762d15d62b61940f82332dbd3c49c6fc86179df54bd633c1b0f2dfe64f03b
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes:
+    - Generated from final en display JSON with explicit speed calibration.
+  visualSystem:
+    style: shared-local-narrator
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 9
+    state: spoken final display text
+    pose: narration
+    props: []
+- id: voice-en-10
+  type: voice
+  language: en
+  usedBy:
+  - page:10
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/voice/page-10.mp3
+    width: null
+    height: null
+    sha256: 9f87471f6f607a7e81e2c276ef9e96c34e7d78f946004df10fd5fa2d23a7c013
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes:
+    - Generated from final en display JSON with explicit speed calibration.
+  visualSystem:
+    style: shared-local-narrator
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 10
+    state: spoken final display text
+    pose: narration
+    props: []
+- id: voice-en-11
+  type: voice
+  language: en
+  usedBy:
+  - page:11
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/voice/page-11.mp3
+    width: null
+    height: null
+    sha256: 049dd1e84a03e10d04a2d4ab354e06a7753a7f851ee860add2cd484a98e9bcb8
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes:
+    - Generated from final en display JSON with explicit speed calibration.
+  visualSystem:
+    style: shared-local-narrator
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 11
+    state: spoken final display text
+    pose: narration
+    props: []
+- id: timings-en
+  type: voice
+  language: en
+  usedBy:
+  - narration timing
+  source:
+    provider: local-whisper+dreambook
+    model: null
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - app/books/xiao-li-chooses-mama/voice/page-1.mp3
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: json
+  output:
+    path: app/books/xiao-li-chooses-mama/voice/timings.json
+    width: null
+    height: null
+    sha256: 5572971f087872050ef0f51f2e6bc32309229453a182097db21d3b362d25653a
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes:
+    - Alignment status is recorded in artifact://dreambook/xiao-li-chooses-mama/voice-validation.json.
+  visualSystem: {}
+  plotUse:
+    pages:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    state: word-level alignment
+    pose: timings
+    props: []
+- id: voice-zh-1
+  type: voice
+  language: zh
+  usedBy:
+  - page:1
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/zh/voice/page-1.mp3
+    width: null
+    height: null
+    sha256: 51244b3c4ee6ec99b44eff9b834bca1ade1a9b4fb7b6efddaccad0a253959156
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes:
+    - Generated from final zh display JSON with explicit speed calibration.
+  visualSystem:
+    style: shared-local-narrator
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 1
+    state: spoken final display text
+    pose: narration
+    props: []
+- id: voice-zh-2
+  type: voice
+  language: zh
+  usedBy:
+  - page:2
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/zh/voice/page-2.mp3
+    width: null
+    height: null
+    sha256: a8016a6bf8fb01c81b5635ab6fe166fff42db8f453ebf3bf5ba56698e239e8f8
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes:
+    - Generated from final zh display JSON with explicit speed calibration.
+  visualSystem:
+    style: shared-local-narrator
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 2
+    state: spoken final display text
+    pose: narration
+    props: []
+- id: voice-zh-3
+  type: voice
+  language: zh
+  usedBy:
+  - page:3
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/zh/voice/page-3.mp3
+    width: null
+    height: null
+    sha256: 9372ba05ad97cd9d0f439ef4c3c0c986ddbdd3c1f0a6fba1c7dadff7f704c5a8
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes:
+    - Generated from final zh display JSON with explicit speed calibration.
+  visualSystem:
+    style: shared-local-narrator
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 3
+    state: spoken final display text
+    pose: narration
+    props: []
+- id: voice-zh-4
+  type: voice
+  language: zh
+  usedBy:
+  - page:4
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/zh/voice/page-4.mp3
+    width: null
+    height: null
+    sha256: c62a38111fcf168c470d6fc1b0b02b193b7058f22f08321ce095e7809948c199
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes:
+    - Generated from final zh display JSON with explicit speed calibration.
+  visualSystem:
+    style: shared-local-narrator
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 4
+    state: spoken final display text
+    pose: narration
+    props: []
+- id: voice-zh-5
+  type: voice
+  language: zh
+  usedBy:
+  - page:5
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/zh/voice/page-5.mp3
+    width: null
+    height: null
+    sha256: 88fd5c03dde17acad79a0aecce774ce3d60e86bda454bd880afc04664ed9b6fd
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes:
+    - Generated from final zh display JSON with explicit speed calibration.
+  visualSystem:
+    style: shared-local-narrator
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 5
+    state: spoken final display text
+    pose: narration
+    props: []
+- id: voice-zh-6
+  type: voice
+  language: zh
+  usedBy:
+  - page:6
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/zh/voice/page-6.mp3
+    width: null
+    height: null
+    sha256: 20320776e5a8627f322a983f14a58eec001f30fdc753e1034b22801b8022cc1c
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes:
+    - Generated from final zh display JSON with explicit speed calibration.
+  visualSystem:
+    style: shared-local-narrator
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 6
+    state: spoken final display text
+    pose: narration
+    props: []
+- id: voice-zh-7
+  type: voice
+  language: zh
+  usedBy:
+  - page:7
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/zh/voice/page-7.mp3
+    width: null
+    height: null
+    sha256: 0e4113c6dac0e7fafea30f2cae05d284f21d103322e87113f0a0c175c3382832
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes:
+    - Generated from final zh display JSON with explicit speed calibration.
+  visualSystem:
+    style: shared-local-narrator
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 7
+    state: spoken final display text
+    pose: narration
+    props: []
+- id: voice-zh-8
+  type: voice
+  language: zh
+  usedBy:
+  - page:8
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/zh/voice/page-8.mp3
+    width: null
+    height: null
+    sha256: fbc435ac0abe3db7b4046b9525d89824eef0d208109acd31c9c7d4812d53ed02
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes:
+    - Generated from final zh display JSON with explicit speed calibration.
+  visualSystem:
+    style: shared-local-narrator
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 8
+    state: spoken final display text
+    pose: narration
+    props: []
+- id: voice-zh-9
+  type: voice
+  language: zh
+  usedBy:
+  - page:9
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/zh/voice/page-9.mp3
+    width: null
+    height: null
+    sha256: d5eac81e4ed663f21f9e5881c1bec52615095938129d6a178450f5e32f15c07d
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes:
+    - Generated from final zh display JSON with explicit speed calibration.
+  visualSystem:
+    style: shared-local-narrator
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 9
+    state: spoken final display text
+    pose: narration
+    props: []
+- id: voice-zh-10
+  type: voice
+  language: zh
+  usedBy:
+  - page:10
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/zh/voice/page-10.mp3
+    width: null
+    height: null
+    sha256: 8239eac6b143ff2d40473c8e92e1f7cc4372593553f092c4b21250c3de2aa7e3
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes:
+    - Generated from final zh display JSON with explicit speed calibration.
+  visualSystem:
+    style: shared-local-narrator
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 10
+    state: spoken final display text
+    pose: narration
+    props: []
+- id: voice-zh-11
+  type: voice
+  language: zh
+  usedBy:
+  - page:11
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/zh/voice/page-11.mp3
+    width: null
+    height: null
+    sha256: 32c531f0f91f328fafbe4cd82e7904f6226af72491ab5422b22c2773c5d30b2d
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes:
+    - Generated from final zh display JSON with explicit speed calibration.
+  visualSystem:
+    style: shared-local-narrator
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 11
+    state: spoken final display text
+    pose: narration
+    props: []
+- id: timings-zh
+  type: voice
+  language: zh
+  usedBy:
+  - narration timing
+  source:
+    provider: local-whisper+dreambook
+    model: null
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - app/books/xiao-li-chooses-mama/lang/zh/voice/page-1.mp3
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: json
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/zh/voice/timings.json
+    width: null
+    height: null
+    sha256: 183936710c45aa36685f6911f1d4f07760b78c79e1393eda6bbc5b1b978df055
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes:
+    - Alignment status is recorded in artifact://dreambook/xiao-li-chooses-mama/voice-validation.json.
+  visualSystem: {}
+  plotUse:
+    pages:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    state: word-level alignment
+    pose: timings
+    props: []
+- id: voice-ja-1
+  type: voice
+  language: ja
+  usedBy:
+  - page:1
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/ja/voice/page-1.mp3
+    width: null
+    height: null
+    sha256: 8324d63e20127c697db376b7f998be19135bcfebdff2a24c34cda9824fc6263d
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes:
+    - Generated from final ja display JSON with explicit speed calibration.
+  visualSystem:
+    style: shared-local-narrator
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 1
+    state: spoken final display text
+    pose: narration
+    props: []
+- id: voice-ja-2
+  type: voice
+  language: ja
+  usedBy:
+  - page:2
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/ja/voice/page-2.mp3
+    width: null
+    height: null
+    sha256: e4b8f40852b14dfa1eecf6fbde41b5729ca50f19fdeb0de7b83020b8c8559d1e
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes:
+    - Generated from final ja display JSON with explicit speed calibration.
+  visualSystem:
+    style: shared-local-narrator
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 2
+    state: spoken final display text
+    pose: narration
+    props: []
+- id: voice-ja-3
+  type: voice
+  language: ja
+  usedBy:
+  - page:3
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/ja/voice/page-3.mp3
+    width: null
+    height: null
+    sha256: d0650132468d2ed3e515ac7200923d2190bd68f46126dcf1684c12115176b794
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes:
+    - Generated from final ja display JSON with explicit speed calibration.
+  visualSystem:
+    style: shared-local-narrator
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 3
+    state: spoken final display text
+    pose: narration
+    props: []
+- id: voice-ja-4
+  type: voice
+  language: ja
+  usedBy:
+  - page:4
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/ja/voice/page-4.mp3
+    width: null
+    height: null
+    sha256: ee0ce55cd66727e9e91b18387b0015b133179f2708b276d0f5eba441cebc0346
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes:
+    - Generated from final ja display JSON with explicit speed calibration.
+  visualSystem:
+    style: shared-local-narrator
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 4
+    state: spoken final display text
+    pose: narration
+    props: []
+- id: voice-ja-5
+  type: voice
+  language: ja
+  usedBy:
+  - page:5
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/ja/voice/page-5.mp3
+    width: null
+    height: null
+    sha256: 9d1ac6639c16d35048e1c749337563d7490a59d01c5fe64481fa19fb30b3239b
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes:
+    - Generated from final ja display JSON with explicit speed calibration.
+  visualSystem:
+    style: shared-local-narrator
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 5
+    state: spoken final display text
+    pose: narration
+    props: []
+- id: voice-ja-6
+  type: voice
+  language: ja
+  usedBy:
+  - page:6
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/ja/voice/page-6.mp3
+    width: null
+    height: null
+    sha256: 2a1a7094983b2e13f081b9f74460de1b28a7248db80523aff58b29ec93556b73
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes:
+    - Generated from final ja display JSON with explicit speed calibration.
+  visualSystem:
+    style: shared-local-narrator
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 6
+    state: spoken final display text
+    pose: narration
+    props: []
+- id: voice-ja-7
+  type: voice
+  language: ja
+  usedBy:
+  - page:7
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/ja/voice/page-7.mp3
+    width: null
+    height: null
+    sha256: 7a83beeba06609025152d2bdd203dea7d702b019a0ccc5b1adfc5b34f6e6da9d
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes:
+    - Generated from final ja display JSON with explicit speed calibration.
+  visualSystem:
+    style: shared-local-narrator
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 7
+    state: spoken final display text
+    pose: narration
+    props: []
+- id: voice-ja-8
+  type: voice
+  language: ja
+  usedBy:
+  - page:8
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/ja/voice/page-8.mp3
+    width: null
+    height: null
+    sha256: da414c7503a29d5932c170431203a176ddb23e60c97bdb264ad2319b6559b23f
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes:
+    - Generated from final ja display JSON with explicit speed calibration.
+  visualSystem:
+    style: shared-local-narrator
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 8
+    state: spoken final display text
+    pose: narration
+    props: []
+- id: voice-ja-9
+  type: voice
+  language: ja
+  usedBy:
+  - page:9
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/ja/voice/page-9.mp3
+    width: null
+    height: null
+    sha256: 9c0252e654f3fe02b5c1a639148cd73510e3aecd16257b9d0d8a769f45a55777
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes:
+    - Generated from final ja display JSON with explicit speed calibration.
+  visualSystem:
+    style: shared-local-narrator
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 9
+    state: spoken final display text
+    pose: narration
+    props: []
+- id: voice-ja-10
+  type: voice
+  language: ja
+  usedBy:
+  - page:10
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/ja/voice/page-10.mp3
+    width: null
+    height: null
+    sha256: 125c9dbdbf4d6b92950260997cfe7c4acfc8fbc158a88a87c5c004a5a4cba704
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes:
+    - Generated from final ja display JSON with explicit speed calibration.
+  visualSystem:
+    style: shared-local-narrator
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 10
+    state: spoken final display text
+    pose: narration
+    props: []
+- id: voice-ja-11
+  type: voice
+  language: ja
+  usedBy:
+  - page:11
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/ja/voice/page-11.mp3
+    width: null
+    height: null
+    sha256: 7f0a5099395691e8eedc075ec682b1aad96ef0b01d363e86e0ef1a55264d507f
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes:
+    - Generated from final ja display JSON with explicit speed calibration.
+  visualSystem:
+    style: shared-local-narrator
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages:
+    - 11
+    state: spoken final display text
+    pose: narration
+    props: []
+- id: timings-ja
+  type: voice
+  language: ja
+  usedBy:
+  - narration timing
+  source:
+    provider: local-whisper+dreambook
+    model: null
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - app/books/xiao-li-chooses-mama/lang/ja/voice/page-1.mp3
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: json
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/ja/voice/timings.json
+    width: null
+    height: null
+    sha256: 7ea553321870634d3d21acb7ad6f8f2d37b4a2db58b9d339c5b53e0f4a9b7cc4
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes:
+    - Alignment status is recorded in artifact://dreambook/xiao-li-chooses-mama/voice-validation.json.
+  visualSystem: {}
+  plotUse:
+    pages:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    state: word-level alignment
+    pose: timings
+    props: []
+- id: quiz-en-q1
+  type: quiz-voice
+  language: en
+  usedBy:
+  - quiz:q1
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/quiz/q1.mp3
+    width: null
+    height: null
+    sha256: 28fb379fcefc8345227d33c98b97c3c3f1d12a7815b1ebddc793e3595e9a9dae
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz q1
+    pose: quiz narration
+    props: []
+- id: quiz-en-q2
+  type: quiz-voice
+  language: en
+  usedBy:
+  - quiz:q2
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/quiz/q2.mp3
+    width: null
+    height: null
+    sha256: 6b94e69322466d41b3277f173047d8269514c78608ad6813f3f826e15450ba3e
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz q2
+    pose: quiz narration
+    props: []
+- id: quiz-en-q3
+  type: quiz-voice
+  language: en
+  usedBy:
+  - quiz:q3
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/quiz/q3.mp3
+    width: null
+    height: null
+    sha256: 947d3c2937c3d24ab1a1f9b14596360bc54386e144fa0f2231a0d69d10e2c357
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz q3
+    pose: quiz narration
+    props: []
+- id: quiz-en-q4
+  type: quiz-voice
+  language: en
+  usedBy:
+  - quiz:q4
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/quiz/q4.mp3
+    width: null
+    height: null
+    sha256: a9eb34550e61cc05aa7212d7e2714cc5080e1531bc309a4bb7f6ee3070f39937
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz q4
+    pose: quiz narration
+    props: []
+- id: quiz-en-q5
+  type: quiz-voice
+  language: en
+  usedBy:
+  - quiz:q5
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/quiz/q5.mp3
+    width: null
+    height: null
+    sha256: f38a408408da7e4f671fbb807bc6a08e3eab1fbe7fd7a6684a23080d6b89a0c6
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz q5
+    pose: quiz narration
+    props: []
+- id: quiz-en-r1
+  type: quiz-voice
+  language: en
+  usedBy:
+  - quiz:r1
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/quiz/r1.mp3
+    width: null
+    height: null
+    sha256: 6a881e8fbe266e528baa8c706a54d5417ed9b2b2714cdbc9be9e6c32c3faaf14
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz r1
+    pose: quiz narration
+    props: []
+- id: quiz-en-r2
+  type: quiz-voice
+  language: en
+  usedBy:
+  - quiz:r2
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/quiz/r2.mp3
+    width: null
+    height: null
+    sha256: c7a6c5a68babda2fe74ccaf21d4b64dee941afb664bbef8664c7f2da7a604d5e
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz r2
+    pose: quiz narration
+    props: []
+- id: quiz-en-r3
+  type: quiz-voice
+  language: en
+  usedBy:
+  - quiz:r3
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/quiz/r3.mp3
+    width: null
+    height: null
+    sha256: 8091d04e45136be8822b88271d91f2318e87733f22ad6d57e15c1a20d7cc6a7a
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz r3
+    pose: quiz narration
+    props: []
+- id: quiz-en-r4
+  type: quiz-voice
+  language: en
+  usedBy:
+  - quiz:r4
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/quiz/r4.mp3
+    width: null
+    height: null
+    sha256: a701e93e3780a0356310cdba25bcfd2850b84766856cd94800235445f4cc0095
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz r4
+    pose: quiz narration
+    props: []
+- id: quiz-en-r5
+  type: quiz-voice
+  language: en
+  usedBy:
+  - quiz:r5
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/quiz/r5.mp3
+    width: null
+    height: null
+    sha256: 514e7c232ab282b228c63af78cbe19630c019e7cae77f86b8be6a7ed6ae674bf
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz r5
+    pose: quiz narration
+    props: []
+- id: quiz-en-w1
+  type: quiz-voice
+  language: en
+  usedBy:
+  - quiz:w1
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/quiz/w1.mp3
+    width: null
+    height: null
+    sha256: 0701fb8b546a37fbde1e0ec353b44a16904defd13599fc7c0b6dc52f51381402
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz w1
+    pose: quiz narration
+    props: []
+- id: quiz-en-w2
+  type: quiz-voice
+  language: en
+  usedBy:
+  - quiz:w2
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/quiz/w2.mp3
+    width: null
+    height: null
+    sha256: e0d3486d2750658eb20dcd4cb54f6f48d42ec53f7572429f28fd033a5ef360b9
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz w2
+    pose: quiz narration
+    props: []
+- id: quiz-en-w3
+  type: quiz-voice
+  language: en
+  usedBy:
+  - quiz:w3
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/quiz/w3.mp3
+    width: null
+    height: null
+    sha256: 0e7891ebb53e3a09950682fe67833c86b2bda5d10394bdf9b4b56d56894bb695
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz w3
+    pose: quiz narration
+    props: []
+- id: quiz-en-w4
+  type: quiz-voice
+  language: en
+  usedBy:
+  - quiz:w4
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/quiz/w4.mp3
+    width: null
+    height: null
+    sha256: 9693f985cede80b3964aae3c3a2a52bf53363181721987acd1257912591be326
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz w4
+    pose: quiz narration
+    props: []
+- id: quiz-en-w5
+  type: quiz-voice
+  language: en
+  usedBy:
+  - quiz:w5
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/quiz/w5.mp3
+    width: null
+    height: null
+    sha256: 2cc89fe234242272ae89d75a84fa64ef2436b7194ce97bc983414fa93ca76a4c
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz w5
+    pose: quiz narration
+    props: []
+- id: quiz-zh-q1
+  type: quiz-voice
+  language: zh
+  usedBy:
+  - quiz:q1
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/zh/quiz/q1.mp3
+    width: null
+    height: null
+    sha256: f3e706a66936090e74b24634a46d317e79e8fafdd9d35e4076659e8424db8ff3
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz q1
+    pose: quiz narration
+    props: []
+- id: quiz-zh-q2
+  type: quiz-voice
+  language: zh
+  usedBy:
+  - quiz:q2
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/zh/quiz/q2.mp3
+    width: null
+    height: null
+    sha256: 3d7f32e5202d2d20ca22103a0ff5d4484808719d0b81db1384e3c41398baa2b7
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz q2
+    pose: quiz narration
+    props: []
+- id: quiz-zh-q3
+  type: quiz-voice
+  language: zh
+  usedBy:
+  - quiz:q3
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/zh/quiz/q3.mp3
+    width: null
+    height: null
+    sha256: dbd5de47c73512fae7b3a5f2ba17768d32fca11607bfd12af56b5f69e355f678
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz q3
+    pose: quiz narration
+    props: []
+- id: quiz-zh-q4
+  type: quiz-voice
+  language: zh
+  usedBy:
+  - quiz:q4
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/zh/quiz/q4.mp3
+    width: null
+    height: null
+    sha256: 08b83b30ecdaff86bd1356030fa43e8e4ab2bb8fbf1716fb70d6df608495640a
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz q4
+    pose: quiz narration
+    props: []
+- id: quiz-zh-q5
+  type: quiz-voice
+  language: zh
+  usedBy:
+  - quiz:q5
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/zh/quiz/q5.mp3
+    width: null
+    height: null
+    sha256: ecc7874eac50692912203ad4330c07889a7d6fe625537bb7b090c97379b9ecb0
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz q5
+    pose: quiz narration
+    props: []
+- id: quiz-zh-r1
+  type: quiz-voice
+  language: zh
+  usedBy:
+  - quiz:r1
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/zh/quiz/r1.mp3
+    width: null
+    height: null
+    sha256: 10e3ffc9c3de3beec08b43bf360c1c0bddc4fdac0eae83c11618412b9831d0e1
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz r1
+    pose: quiz narration
+    props: []
+- id: quiz-zh-r2
+  type: quiz-voice
+  language: zh
+  usedBy:
+  - quiz:r2
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/zh/quiz/r2.mp3
+    width: null
+    height: null
+    sha256: 8bded31018e3a7d34076e2fcc5112f8a5aafd5b3a226362defcb6175799face9
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz r2
+    pose: quiz narration
+    props: []
+- id: quiz-zh-r3
+  type: quiz-voice
+  language: zh
+  usedBy:
+  - quiz:r3
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/zh/quiz/r3.mp3
+    width: null
+    height: null
+    sha256: d5ddfe10daae4956d0cae01b1226013fe1734b8a256fc9dbb881434d18ed2130
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz r3
+    pose: quiz narration
+    props: []
+- id: quiz-zh-r4
+  type: quiz-voice
+  language: zh
+  usedBy:
+  - quiz:r4
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/zh/quiz/r4.mp3
+    width: null
+    height: null
+    sha256: 07b83a1829d81cd02b2393a2e142be77883e6e40c3af43e139d0e885326e2fc6
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz r4
+    pose: quiz narration
+    props: []
+- id: quiz-zh-r5
+  type: quiz-voice
+  language: zh
+  usedBy:
+  - quiz:r5
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/zh/quiz/r5.mp3
+    width: null
+    height: null
+    sha256: ced5945718d7f165a6cc803635999ff9f0145a2126669e11fd3090d85f942a24
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz r5
+    pose: quiz narration
+    props: []
+- id: quiz-zh-w1
+  type: quiz-voice
+  language: zh
+  usedBy:
+  - quiz:w1
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/zh/quiz/w1.mp3
+    width: null
+    height: null
+    sha256: 72713e7caf2e30ae85f5d33ace50d81b38c5d229db7d262f1b10934548903f0e
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz w1
+    pose: quiz narration
+    props: []
+- id: quiz-zh-w2
+  type: quiz-voice
+  language: zh
+  usedBy:
+  - quiz:w2
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/zh/quiz/w2.mp3
+    width: null
+    height: null
+    sha256: fc21901ab321d23090f3f1a3791cd7f79cda61eb68c8b6c47d5237560b528734
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz w2
+    pose: quiz narration
+    props: []
+- id: quiz-zh-w3
+  type: quiz-voice
+  language: zh
+  usedBy:
+  - quiz:w3
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/zh/quiz/w3.mp3
+    width: null
+    height: null
+    sha256: 5e4041cffd0242a1a08e78f0bc985001a73d7a57299ac01d3a7297b42f978ad3
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz w3
+    pose: quiz narration
+    props: []
+- id: quiz-zh-w4
+  type: quiz-voice
+  language: zh
+  usedBy:
+  - quiz:w4
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/zh/quiz/w4.mp3
+    width: null
+    height: null
+    sha256: d9dc844a6e80535fb288b162a52b71f184ff5e11146f756ddae718aec61e202b
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz w4
+    pose: quiz narration
+    props: []
+- id: quiz-zh-w5
+  type: quiz-voice
+  language: zh
+  usedBy:
+  - quiz:w5
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/zh/quiz/w5.mp3
+    width: null
+    height: null
+    sha256: fc5d3f3abbbd96f8b68f3672594ea37d0e1c94c309b010efc893b904412af0c4
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz w5
+    pose: quiz narration
+    props: []
+- id: quiz-ja-q1
+  type: quiz-voice
+  language: ja
+  usedBy:
+  - quiz:q1
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/ja/quiz/q1.mp3
+    width: null
+    height: null
+    sha256: 8ce8edff644beac965b007444893f025e1a9a9211506a1c842bd78a7d70fce95
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz q1
+    pose: quiz narration
+    props: []
+- id: quiz-ja-q2
+  type: quiz-voice
+  language: ja
+  usedBy:
+  - quiz:q2
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/ja/quiz/q2.mp3
+    width: null
+    height: null
+    sha256: fea40bf9553dd04b760fd593b14366ee1c1ef2a218dbf20c12e91506e61b7eed
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz q2
+    pose: quiz narration
+    props: []
+- id: quiz-ja-q3
+  type: quiz-voice
+  language: ja
+  usedBy:
+  - quiz:q3
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/ja/quiz/q3.mp3
+    width: null
+    height: null
+    sha256: b7ae79175121b8414a6e8fe4ee3008619f93fcf126acbf78c1929176031f11ed
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz q3
+    pose: quiz narration
+    props: []
+- id: quiz-ja-q4
+  type: quiz-voice
+  language: ja
+  usedBy:
+  - quiz:q4
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/ja/quiz/q4.mp3
+    width: null
+    height: null
+    sha256: aeb8899d335205e2fa2cf4144581c8464040759406b6d5cf3b457d30ef6589c6
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz q4
+    pose: quiz narration
+    props: []
+- id: quiz-ja-q5
+  type: quiz-voice
+  language: ja
+  usedBy:
+  - quiz:q5
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/ja/quiz/q5.mp3
+    width: null
+    height: null
+    sha256: 39a797d4bd1f899e6de3f99a9ee89521123d3c1d10e185b3d2c55d29c1692439
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz q5
+    pose: quiz narration
+    props: []
+- id: quiz-ja-r1
+  type: quiz-voice
+  language: ja
+  usedBy:
+  - quiz:r1
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/ja/quiz/r1.mp3
+    width: null
+    height: null
+    sha256: b909121bd33a46ea4c27529c6c2c50b6d1142e4cebef6df01d9747cf5c444d3e
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz r1
+    pose: quiz narration
+    props: []
+- id: quiz-ja-r2
+  type: quiz-voice
+  language: ja
+  usedBy:
+  - quiz:r2
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/ja/quiz/r2.mp3
+    width: null
+    height: null
+    sha256: 74a56914bf951b1a6be9df2fc8917181f05c3771de82d799d82157df00ce678f
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz r2
+    pose: quiz narration
+    props: []
+- id: quiz-ja-r3
+  type: quiz-voice
+  language: ja
+  usedBy:
+  - quiz:r3
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/ja/quiz/r3.mp3
+    width: null
+    height: null
+    sha256: e87e2cb90bea18f55815cbdda95e0dc99137f35ff8d2489b1f522e6e75c4b540
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz r3
+    pose: quiz narration
+    props: []
+- id: quiz-ja-r4
+  type: quiz-voice
+  language: ja
+  usedBy:
+  - quiz:r4
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/ja/quiz/r4.mp3
+    width: null
+    height: null
+    sha256: 970af75dd4b04742231678fe06f59f92cb642247f344f7a53fe01e2773e231d4
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz r4
+    pose: quiz narration
+    props: []
+- id: quiz-ja-r5
+  type: quiz-voice
+  language: ja
+  usedBy:
+  - quiz:r5
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/ja/quiz/r5.mp3
+    width: null
+    height: null
+    sha256: 92cc7bf9318d98113cc65361752fb44f54e7fb5498134b0fb8db6a0724112686
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz r5
+    pose: quiz narration
+    props: []
+- id: quiz-ja-w1
+  type: quiz-voice
+  language: ja
+  usedBy:
+  - quiz:w1
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/ja/quiz/w1.mp3
+    width: null
+    height: null
+    sha256: 84485e044d428756dd99d01ad3d2eac837c671b439f0f6f28cfb62fbbf1de207
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz w1
+    pose: quiz narration
+    props: []
+- id: quiz-ja-w2
+  type: quiz-voice
+  language: ja
+  usedBy:
+  - quiz:w2
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/ja/quiz/w2.mp3
+    width: null
+    height: null
+    sha256: de5695079765504de7d3b40b44fa1531ea239a22937278f475481f1f69320efe
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz w2
+    pose: quiz narration
+    props: []
+- id: quiz-ja-w3
+  type: quiz-voice
+  language: ja
+  usedBy:
+  - quiz:w3
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/ja/quiz/w3.mp3
+    width: null
+    height: null
+    sha256: ccbf6aa5b9597144f914d0398d0fbe81a811712041c911a98f619201f3da8d35
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz w3
+    pose: quiz narration
+    props: []
+- id: quiz-ja-w4
+  type: quiz-voice
+  language: ja
+  usedBy:
+  - quiz:w4
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/ja/quiz/w4.mp3
+    width: null
+    height: null
+    sha256: d3dfb29e7c39a998d7f51f4c3df79d139021ed2268a316442fba6834ba7f5cc3
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz w4
+    pose: quiz narration
+    props: []
+- id: quiz-ja-w5
+  type: quiz-voice
+  language: ja
+  usedBy:
+  - quiz:w5
+  source:
+    provider: local-cosyvoice3
+    model: Fun-CosyVoice3-0.5B-2512
+    promptRef: source/prompts/voice-prompt.md
+    referenceAssets:
+    - D:/AI/tools/CosyVoice/asset/zero_shot_prompt.wav
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/lang/ja/quiz/w5.mp3
+    width: null
+    height: null
+    sha256: d976499fd4d7a562199ed6e8e811a3b903148a94ada437b7793680eef4ef5257
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    notes: []
+  visualSystem:
+    style: shared-local-narrator
+  plotUse:
+    pages: []
+    state: quiz w5
+    pose: quiz narration
+    props: []
+- id: bookmark
+  type: bookmark
+  language: null
+  usedBy:
+  - bookmark.js
+  - shelf progress
+  - open book progress
+  source:
+    provider: pillow-derived
+    model: null
+    promptRef: source/prompts/image-prompts.md
+    referenceAssets:
+    - app/public/bookmarks/otto-shy-moon.png
+    - app/books/xiao-li-chooses-mama/art/cover.jpg
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: png
+  output:
+    path: app/public/bookmarks/xiao-li-chooses-mama.png
+    width: 160
+    height: 1024
+    sha256: 5045bb928abb98b7bf9712f1cb7ce50504b66df0f8290d8562b1f206d405495e
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - parseable-image
+    - full-ribbon
+    - tassel
+    - cover-matched
+    notes: []
+  visualSystem:
+    style: storybook-painted-ribbon-and-tassel
+    referenceBookIds:
+    - otto-shy-moon
+    - nia-runaway-kite
+    - fin-glowing-sea
+  plotUse:
+    pages: []
+    state: reading progress
+    pose: vertical ribbon
+    props:
+    - golden thread
+    - name star
+    - fox cub
+- id: music
+  type: music
+  language: null
+  usedBy:
+  - story.json:audio.music
+  source:
+    provider: local-procedural-render
+    model: null
+    promptRef: app/books/xiao-li-chooses-mama/audio/music-prompt.json
+    referenceAssets:
+    - app/books/xiao-li-chooses-mama/audio/music-prompt.json
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/audio/music.mp3
+    width: null
+    height: null
+    sha256: 41836c019d77163dc62f5565e05b00fd900f834fc508e575b1fe36036cf1be4c
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    - loopable
+    - no-vocals
+    notes: []
+  visualSystem:
+    style: quiet-celesta-felt-piano-sky-lullaby
+  plotUse:
+    pages:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    state: floating curiosity to homecoming
+    pose: loopable score
+    props: []
+- id: ambience
+  type: ambience
+  language: null
+  usedBy:
+  - story.json:audio.ambience
+  source:
+    provider: local-procedural-render
+    model: null
+    promptRef: app/books/xiao-li-chooses-mama/audio/ambience-prompt.json
+    referenceAssets:
+    - app/books/xiao-li-chooses-mama/audio/ambience-prompt.json
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: mp3
+  output:
+    path: app/books/xiao-li-chooses-mama/audio/ambience.mp3
+    width: null
+    height: null
+    sha256: 52563c3344bc70c72ea65bc9ce2a458f93b631b39017ab07538bdb93d874c03f
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    - positive-duration
+    - loopable
+    - no-speech
+    notes: []
+  visualSystem:
+    style: soft-cloud-hush-and-distant-home
+  plotUse:
+    pages:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    state: sky nursery to warm room
+    pose: loopable soundscape
+    props: []
+- id: music-prompt
+  type: prompt
+  language: null
+  usedBy:
+  - story.json:soundDesign:music-prompt
+  source:
+    provider: dreambook
+    model: null
+    promptRef: app/books/xiao-li-chooses-mama/source/book-spec.yaml
+    referenceAssets: []
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: json
+  output:
+    path: app/books/xiao-li-chooses-mama/audio/music-prompt.json
+    width: null
+    height: null
+    sha256: 8bb49e97a169df7908adc7a977bc5097ebd61acafc3ad3e07746858f4655264e
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    notes: []
+  visualSystem: {}
+  plotUse: {}
+- id: ambience-prompt
+  type: prompt
+  language: null
+  usedBy:
+  - story.json:soundDesign:ambience-prompt
+  source:
+    provider: dreambook
+    model: null
+    promptRef: app/books/xiao-li-chooses-mama/source/book-spec.yaml
+    referenceAssets: []
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: json
+  output:
+    path: app/books/xiao-li-chooses-mama/audio/ambience-prompt.json
+    width: null
+    height: null
+    sha256: 84428591aece07aa6c145b5d2467a2886836e40e476fb9c342258f1ad37bd3f4
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    notes: []
+  visualSystem: {}
+  plotUse: {}
+- id: image-prompts
+  type: prompt
+  language: null
+  usedBy:
+  - image production
+  source:
+    provider: dreambook
+    model: null
+    promptRef: null
+    referenceAssets: []
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: md
+  output:
+    path: app/books/xiao-li-chooses-mama/source/prompts/image-prompts.md
+    width: null
+    height: null
+    sha256: a863f3263351be6cf4ac3b6aa602adc95e9eacbb3ead87e14a54ae2d8791717d
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    notes: []
+  visualSystem: {}
+  plotUse: {}
+- id: voice-prompt
+  type: prompt
+  language: null
+  usedBy:
+  - voice production
+  source:
+    provider: dreambook
+    model: null
+    promptRef: null
+    referenceAssets: []
+    jobId: null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: md
+  output:
+    path: app/books/xiao-li-chooses-mama/source/prompts/voice-prompt.md
+    width: null
+    height: null
+    sha256: 5072252275b242a92bbee3a7c602136bf641130e0cd05f58a589511783dbb3c0
+  validation:
+    status: ready
+    checks:
+    - exists
+    - non-empty
+    - sha256-recorded
+    notes: []
+  visualSystem: {}
+  plotUse: {}
+summary:
+  required: 157
+  ready: 157
+  failed: 0
+  skipped: 0

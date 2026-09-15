@@ -1,0 +1,254 @@
+{
+  "language": "zh",
+  "title": "我在天上找妈妈",
+  "subtitle": "一个小狐狸选择家的故事",
+  "blurb": "小狐狸小栗在天上听三座小屋，用回应名字的声音和照顾的线索选中了地上的狐狸妈妈。",
+  "magic": {
+    "choose": "小栗选择了记得他名字的那束光。",
+    "thread": "金线记住了小栗选中的家。",
+    "home": "妈妈正在下面等小栗。",
+    "sleep": "晚安，小栗。晚安，妈妈。"
+  },
+  "labels": {
+    "Xiaoli": "小栗",
+    "xiaoli": "小栗",
+    "Moonwan": "月弯",
+    "moonwan": "月弯",
+    "Tuantuan": "团团",
+    "tuantuan": "团团",
+    "Jiujiu": "啾啾",
+    "jiujiu": "啾啾",
+    "Mama": "妈妈",
+    "mama": "妈妈",
+    "sky": "天空",
+    "star house": "星星小屋",
+    "name star": "名字星星牌",
+    "cloud platform": "云台",
+    "cloud gate": "云门",
+    "Earth": "地面",
+    "earth": "地面",
+    "window a": "第一座小屋",
+    "window b": "第二座小屋",
+    "window c": "第三座小屋",
+    "window": "小屋窗灯",
+    "three home lights": "三座小屋",
+    "three little homes": "三座小屋",
+    "home light": "小屋窗灯",
+    "cloud boat": "云船",
+    "spoon": "勺子",
+    "bells": "风铃",
+    "cloud steps": "云阶",
+    "golden thread": "金线",
+    "star ticket": "星星车票",
+    "yellow blanket": "黄色小毯子",
+    "cloud blocker": "挡路的云",
+    "home star": "窗外小星星",
+    "fox tail clue": "狐狸尾巴线索"
+  },
+  "pages": [
+    {
+      "id": "sky-nursery",
+      "scene": "sky-nursery",
+      "heading": "天上的选择",
+      "text": "{小栗:xiaoli/look} 住在云朵上面的 {星星小屋:star-house/glow} 里。今天，他要到地上选择自己的 妈妈。他拿起写着自己名字的 {星星牌:badge/hold}。“我准备好去找了。”",
+      "hint": "点一点星星牌。小栗准备好去找了。",
+      "words": []
+    },
+    {
+      "id": "window-map",
+      "scene": "window-map",
+      "heading": "三座小屋",
+      "text": "{月弯:moonwan/explain} 打开了 {云门:gate/open}。云门下面，三座 {小屋:windows/reveal} 的窗灯一闪一闪。月弯说：“把你的名字送到每座小屋的窗前。会回应‘小栗’的那一座，才可能成为你的家。”",
+      "hint": "点一点云门。数一数三座小屋。",
+      "words": []
+    },
+    {
+      "id": "cloud-boat",
+      "scene": "cloud-boat",
+      "heading": "云船",
+      "text": "{团团:tuantuan/build} 把云朵吹成一只 {云船:boat/float}。小栗跳上船，举起星星牌。云船向第一座 {小屋:candidate-window-a/listen} 飘去。“你好，我是小栗。”",
+      "hint": "点一点云船。帮小栗驶向第一座小屋。",
+      "words": []
+    },
+    {
+      "id": "first-window",
+      "scene": "first-window",
+      "heading": "第一座小屋",
+      "text": "小栗把名字送到第一座 {小屋:candidate-window-a/listen} 前。屋里传来 {勺子:spoon/chime} 碰碗的叮叮当当声。那是一个忙碌的家，可星星牌没有亮。{啾啾:jiujiu/listen} 说：“这座小屋没有回应你。”",
+      "hint": "点一点勺子声。第一座小屋回应了吗？",
+      "words": []
+    },
+    {
+      "id": "second-window",
+      "scene": "second-window",
+      "heading": "第二座小屋",
+      "text": "第二座 {小屋:candidate-window-b/listen} 回应的是清脆的 {风铃:bells/chime} 声，也不是小栗的名字。小栗慢慢吸了一口气。“我可以再等一等。”挡住第三座小屋的云来了。{团团:tuantuan/clear} 鼓起脸颊，把云吹开。",
+      "hint": "点一点风铃声。帮团团吹开最后一座小屋。",
+      "words": []
+    },
+    {
+      "id": "third-window",
+      "scene": "third-window",
+      "heading": "认识我的小屋",
+      "text": "最后一座 {小屋:candidate-window-c/listen} 亮了起来。一个温暖的声音说：“小栗，回家吧。”{啾啾:jiujiu/point} 看见窗边露出一条狐狸 {尾巴:tail/reveal}，还有一条黄色的 {小毯子:blanket/warm}。小栗的 {名字星星牌:badge/glow} 亮了。“这座小屋认识我。”",
+      "hint": "点一点暖暖的窗灯。你看见了什么线索？",
+      "words": []
+    },
+    {
+      "id": "choice-board",
+      "scene": "choice-board",
+      "heading": "小栗做选择",
+      "text": "小栗又听了听：第一座小屋是 {勺子声:spoon/chime}， 第二座是 {风铃声:bells/chime}。 他举起 {名字星星牌:badge/hold}， {第三座小屋的暖灯:candidate-window-c/reveal} 亮了。“小栗，来这里！”小栗伸出爪子，碰了碰那束光。“我 {选这位狐狸妈妈:candidate-window-c/choose}！” {月弯:moonwan/tie} 把星星牌和第三座小屋连上 {金线:thread/tie}， 金线一直伸向云下。",
+      "hint": "点一点第三座小屋的暖光。小栗要做选择了。",
+      "words": []
+    },
+    {
+      "id": "golden-path",
+      "scene": "golden-path",
+      "heading": "金色的路",
+      "text": "小栗做出选择后，{团团:tuantuan/build} 吹出三节软软的 {云阶:path/build}。 {月弯:moonwan/hold} 把一张 {星星车票:ticket/hold} 交给他。“金线记得你选择的家。”小栗勇敢地向下迈出一步。",
+      "hint": "点一点星星车票。吹出软软的云阶。",
+      "words": []
+    },
+    {
+      "id": "descent",
+      "scene": "descent",
+      "heading": "去妈妈身边",
+      "text": "{啾啾:jiujiu/lead} 飞在前面。小栗顺着 {金线:thread/slide} 向下滑过粉色的云和晨光。下面，狐狸 {妈妈:mama/open} 走到窗前，张开双臂。“欢迎你，小栗。”",
+      "hint": "沿着金线往下走。点一点妈妈张开的双臂。",
+      "words": []
+    },
+    {
+      "id": "homecoming",
+      "scene": "homecoming",
+      "heading": "家",
+      "text": "{妈妈:mama/hold} 用 {黄色小毯子:blanket/warm} 裹住小栗。他把鼻尖埋进妈妈的毛毛里。“我选择了你。”他说。妈妈笑了。“我也一直准备好迎接你。”窗外的金线变成了一颗小星星。",
+      "hint": "点一点黄色小毯子。帮小栗安稳地回家。",
+      "words": []
+    }
+  ],
+  "end": {
+    "heading": "回家啦",
+    "text": "你{读完了:story/finish}整个{故事:story/finish}。{小栗:xiaoli/sleep}在家里，妈妈正微笑着。",
+    "prompt": "什么会让一个地方变成你的家呢？"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "q": "故事里的小狐狸是谁？",
+        "options": [
+          {
+            "word": "小栗",
+            "label": "小栗",
+            "image": "portrait"
+          },
+          {
+            "word": "月弯",
+            "label": "月弯",
+            "image": "art:moonwan.png"
+          },
+          {
+            "word": "啾啾",
+            "label": "啾啾",
+            "image": "art:jiujiu.png"
+          }
+        ],
+        "answer": 0,
+        "right": "对啦！小栗是在天上选择地上妈妈的小狐狸。",
+        "wrong": "不太对。月弯和啾啾帮助小栗，故事里的小狐狸是小栗。"
+      },
+      {
+        "q": "小栗用什么办法找妈妈？",
+        "options": [
+          {
+            "word": "把名字送给三座小屋",
+            "label": "把名字送给三座小屋",
+            "image": "art:window-map.jpg"
+          },
+          {
+            "word": "追一颗星星",
+            "label": "追一颗星星",
+            "image": "art:sky-nursery.jpg"
+          },
+          {
+            "word": "只看云的颜色",
+            "label": "只看云的颜色",
+            "image": "art:cloud-sea.jpg"
+          }
+        ],
+        "answer": 0,
+        "right": "答对了！小栗把名字送给三座小屋。",
+        "wrong": "不太对。小栗要送出名字，听听哪座小屋认识他。"
+      },
+      {
+        "q": "哪座小屋回应了小栗的名字？",
+        "options": [
+          {
+            "word": "第一座",
+            "label": "第一座",
+            "image": "art:window-a.png"
+          },
+          {
+            "word": "第二座",
+            "label": "第二座",
+            "image": "art:window-b.png"
+          },
+          {
+            "word": "第三座",
+            "label": "第三座",
+            "image": "art:window-c.png"
+          }
+        ],
+        "answer": 2,
+        "right": "对啦！第三座小屋叫小栗回家。",
+        "wrong": "不太对。第三座小屋认识小栗的名字。"
+      },
+      {
+        "q": "谁把金线系起来？",
+        "options": [
+          {
+            "word": "月弯",
+            "label": "月弯",
+            "image": "art:moonwan.png"
+          },
+          {
+            "word": "团团",
+            "label": "团团",
+            "image": "art:tuantuan.png"
+          },
+          {
+            "word": "啾啾",
+            "label": "啾啾",
+            "image": "art:jiujiu.png"
+          }
+        ],
+        "answer": 0,
+        "right": "答对了！小栗选择后，月弯把金线系到家。",
+        "wrong": "不太对。是月弯在小栗选择后做好回家的路。"
+      },
+      {
+        "q": "妈妈用什么抱住小栗？",
+        "options": [
+          {
+            "word": "黄色小毯子",
+            "label": "黄色小毯子",
+            "image": "art:mama.webp"
+          },
+          {
+            "word": "蓝色小包",
+            "label": "蓝色小包",
+            "image": "art:xiaoli-page1.webp"
+          },
+          {
+            "word": "星星车票",
+            "label": "星星车票",
+            "image": "art:p8-star-ticket-cutout.webp"
+          }
+        ],
+        "answer": 0,
+        "right": "对啦！妈妈用柔软的黄色小毯子裹住小栗。",
+        "wrong": "不太对。妈妈为小栗准备的是黄色小毯子。"
+      }
+    ]
+  }
+}

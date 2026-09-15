@@ -80,6 +80,7 @@ const canvas = document.getElementById("gl");
 
 let story, ui, renderer, composer, bloom, scene, camera, book, reading, narrator, sound, audioContext, shelf;
 const textures = { art: {} };
+function pinAssetFile(pin) { return pin?.asset || `${pin?.id || "pin"}.png`; }
 const pointer = { ndc: new THREE.Vector2(-2, -2), x: 0, y: 0, down: false, moved: 0, world: new THREE.Vector3() };
 const raycaster = new THREE.Raycaster();
 const cameraRig = { pos: new THREE.Vector3(), target: new THREE.Vector3(), current: new THREE.Vector3(), currentTarget: new THREE.Vector3() };
@@ -137,7 +138,7 @@ async function loadShared(progress = (p, copy) => ui.setLoading(p, copy)) {
   textures.covers = {};
   // the shelf wears covers at shelf size (art/cover-shelf.webp, a tenth of the full painting);
   // the full cover comes with the book when it is opened
-  const shelfCover = (file) => file.replace(/cover(\.[a-z]{2})?\.jpg$/, "cover-shelf$1.webp");
+  const shelfCover = (file) => file.replace(/cover(\.[a-z]{2})?\.(?:jpg|png|webp)$/, "cover-shelf$1.webp");
   const coverOf = async (meta) => {
     const t = meta.cover ? (await optional(`books/${meta.id}/${shelfCover(meta.cover)}`) || await optional(`books/${meta.id}/${meta.cover}`)) : null;
     if (t) { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; textures.covers[meta.id] = t; (textures.coversBase = textures.coversBase || {})[meta.id] = t; }
@@ -177,7 +178,7 @@ async function loadBook(id, progress = (p, copy) => ui.setLoading(p, copy)) {
   showBookToys(id);
   story = await (await fetch(assetUrl(`${BOOK_BASE}/story.json`))).json();
   story.id = story.id || id;
-  story.base = { title: story.title, blurb: story.blurb, subtitle: story.subtitle, logo: story.logo, cover: story.cover, pages: story.pages, end: story.end, magic: story.magic, quiz: story.quiz, vocab: story.vocab, folder: (story.narrator && story.narrator.bundled && story.narrator.bundled.folder) || "voice" };
+  story.base = { title: story.title, blurb: story.blurb, subtitle: story.subtitle, logo: story.logo, cover: story.cover, pages: story.pages, end: story.end, magic: story.magic, quiz: story.quiz, vocab: story.vocab, sceneAssets: story.sceneAssets || [], folder: (story.narrator && story.narrator.bundled && story.narrator.bundled.folder) || "voice" };
   await applyLanguage(settings.language || "en", { announce: false });
   document.title = `${story.title} · ${t("brand")}`;
   let artList = [];
@@ -203,11 +204,19 @@ async function loadBook(id, progress = (p, copy) => ui.setLoading(p, copy)) {
     textures.wordCards = new Set(words.cards || []);
     textures.wordCardFolder = `${BOOK_BASE}/${words.folder || "words/cards"}`;
     textures.wordCardFormat = words.format || "jpg";
+    textures.sceneCards = {};
+    for (const name of story.base.sceneAssets || []) {
+      const texture = await optional(`${textures.wordCardFolder}/${name}.${textures.wordCardFormat}`);
+      if (!texture) continue;
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.anisotropy = 8;
+      textures.sceneCards[name] = { texture, width: texture.image?.width || 1, height: texture.image?.height || 1, cutout: false };
+    }
   } catch (error) { textures.wordCards = new Set(); }
   // the souvenir pins hidden in this book's scenes
   textures.pins = {};
   for (const pin of story.pins || []) {
-    const t = await optional(`${BOOK_BASE}/pins/${pin.id}.png`);
+    const t = await optional(`${BOOK_BASE}/pins/${pinAssetFile(pin)}`) || await optional(`${BOOK_BASE}/pins/${pin.id}.png`);
     if (t) { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; textures.pins[pin.id] = t; }
   }
   // the hero: a rigged model plus animation clips that come as tiny proxy rigs and are retargeted onto it
@@ -703,7 +712,8 @@ function updateFraming() {
   camera.setViewOffset(w, h, Math.round(w * (0.5 - cx)), Math.round(h * (0.5 - cy)), w, h);
   const vfov = THREE.MathUtils.degToRad(camera.fov);
   const hfov = 2 * Math.atan(Math.tan(vfov / 2) * camera.aspect);
-  const sceneW = 1.4, sceneH = 1.2;
+  const framingScale = Number(story?.framing?.scale) || 1;
+  const sceneW = 1.4 * framingScale, sceneH = 1.2 * framingScale;
   const dw = sceneW / (framing.fw * 2 * Math.tan(hfov / 2));
   const dh = sceneH / (framing.fh * 2 * Math.tan(vfov / 2));
   framing.distance = THREE.MathUtils.clamp(Math.max(dw, dh) * 1.04, 1.9, 5);
@@ -809,6 +819,7 @@ function sceneContext() {
   return {
     textures,
     art: textures.art,
+    sceneCards: textures.sceneCards || {},
     sound,
     story,
     makeHero: () => (textures.heroGltf && !settings.feltOtto ? P.makeOttoModel(textures.heroGltf, textures.heroClips) : P.makeOtto()),
@@ -965,6 +976,7 @@ async function startReading() {
     },
     onEnd: (complete = true) => {
       if (state.page !== index) return;
+      if (complete && state.diorama?.notifyNarrationEnd) state.diorama.notifyNarrationEnd();
       if (state.focus && state.focus.ease === 1.15) state.focus.until = Math.min(state.focus.until, performance.now() + 900);
       reading.clearActive();
       ui.showHint();
@@ -1182,6 +1194,11 @@ function pick() {
     the English label otherwise. */
 function labelFor(entry) {
   const map = story && story.labels;
+  const lang = story && story.lang || "en";
+  const kinship = { zh: "妈妈", ja: "おかあさん", fr: "maman", es: "mamá" };
+  if (entry && (/^mama(?:-|$)/i.test(entry.name || "") || entry.label === "Mama")) {
+    return (map && (map.Mama || map.mama)) || kinship[lang] || "Mama";
+  }
   if (!map) return entry.label;
   return map[entry.label] || map[entry.name] || entry.label;
 }
@@ -1393,7 +1410,7 @@ async function collectPin(pin, entry) {
   setTimeout(() => sound.chime(7, 0.35), 90);
   setTimeout(() => sound.chime(9, 0.3), 220);
   if (sound.cheer) setTimeout(() => sound.cheer(0, 0.3), 380);
-  souvenirs.flyPin(`${BOOK_BASE}/pins/${pin.id}.png`, p.x, p.y);
+  souvenirs.flyPin(`${BOOK_BASE}/pins/${pinAssetFile(pin)}`, p.x, p.y);
   const reward = souvenirs.collect(BOOK_ID, pin.id);
   ui.toast(t("foundPin", { name: pin.name || "souvenir pin", points: PIN_POINTS }), 2800);
   const found = (story.pins || []).filter((q) => souvenirs.has(BOOK_ID, q.id)).length;
@@ -1545,20 +1562,37 @@ async function applyLanguage(code, { announce = true } = {}) {
   story.logo = art.logo || base.logo;
   story.cover = art.cover || base.cover;
   if (base.vocab) story.vocab = Object.fromEntries(Object.entries(base.vocab).map(([k, v]) => [k, { ...v, ...((have && translation.vocab && translation.vocab[k]) || {}) }]));
+  const declaredVoiceLanguages = Array.isArray(story.voiceLanguages) ? story.voiceLanguages : null;
+  const bundledVoiceAvailable = code === "en" || !have || !declaredVoiceLanguages || declaredVoiceLanguages.includes(code);
   if (base.quiz) {
     const tq = have && translation.quiz && translation.quiz.questions;
+    const quizFolder = bundledVoiceAvailable ? (code === "en" || !have ? (base.quiz.folder || "quiz") : `lang/${code}/quiz`) : "";
     story.quiz = {
       ...base.quiz,
-      folder: have ? `lang/${code}/quiz` : (base.quiz.folder || "quiz"),
+      folder: quizFolder,
+      audioEnabled: bundledVoiceAvailable,
       questions: base.quiz.questions.map((q, i) => {
         const tr = tq && tq[i];
         if (!tr) return q;
-        return { ...q, q: tr.q || q.q, right: tr.right || q.right, wrong: tr.wrong || q.wrong, options: q.options.map((o, k) => ({ ...o, label: (tr.options && tr.options[k]) || o.label || o.word })) };
+        return {
+          ...q,
+          q: tr.q || q.q,
+          right: tr.right || q.right,
+          wrong: tr.wrong || q.wrong,
+          options: q.options.map((o, k) => {
+            const translated = tr.options && tr.options[k];
+            const label = translated && typeof translated === "object"
+              ? (translated.label ?? translated.word ?? translated.text)
+              : translated;
+            return { ...o, ...(translated && typeof translated === "object" && translated.image ? { image: translated.image } : {}), label: label || o.label || o.word };
+          }),
+        };
       }),
     };
   }
   story.narrator = story.narrator || {};
-  story.narrator.bundled = { ...(story.narrator.bundled || {}), folder: have ? `lang/${code}/voice` : base.folder, timings: true };
+  const voiceFolder = bundledVoiceAvailable ? (code === "en" || !have ? base.folder : `lang/${code}/voice`) : "";
+  story.narrator.bundled = { ...(story.narrator.bundled || {}), folder: voiceFolder, enabled: bundledVoiceAvailable, timings: true };
   ui.setStory(story, BOOK_BASE);
   narrator.setStory(story, BOOK_BASE);
   if (quiz) quiz.setStory(story, BOOK_BASE, story.lang);
@@ -1629,7 +1663,7 @@ async function refreshCovers() {
     if (file) {
       textures.coversLang = textures.coversLang || {};
       const key = `${meta.id}:${code}`;
-      if (!textures.coversLang[key]) { const loaded = (await optional(`books/${meta.id}/${file.replace(/cover(\.[a-z]{2})?\.jpg$/, "cover-shelf$1.webp")}`)) || (await optional(`books/${meta.id}/${file}`)); if (loaded) { loaded.colorSpace = THREE.SRGBColorSpace; loaded.anisotropy = 8; textures.coversLang[key] = loaded; } }
+      if (!textures.coversLang[key]) { const loaded = (await optional(`books/${meta.id}/${file.replace(/cover(\.[a-z]{2})?\.(?:jpg|png|webp)$/, "cover-shelf$1.webp")}`)) || (await optional(`books/${meta.id}/${file}`)); if (loaded) { loaded.colorSpace = THREE.SRGBColorSpace; loaded.anisotropy = 8; textures.coversLang[key] = loaded; } }
       tex = textures.coversLang[key] || tex;
     }
     if (tex && textures.covers[meta.id] !== tex) { textures.covers[meta.id] = tex; if (shelf.setCover) shelf.setCover(meta.id, tex); }
@@ -1959,7 +1993,7 @@ async function onAction(name, payload) {
     case "settings":
       sound.click();
       if (state.reading === "playing") { narrator.pause(); setReadingState("paused"); }
-      ui.openSettings({ openai: narrator.server.openai, browserVoices: ("speechSynthesis" in window ? speechSynthesis.getVoices() : []).filter((v) => v.lang && v.lang.startsWith("en")), openaiVoices: narrator.server.voices });
+    ui.openSettings({ openai: narrator.server.openai, browserVoices: ("speechSynthesis" in window ? speechSynthesis.getVoices() : []).filter((v) => v.lang), openaiVoices: narrator.server.voices });
       break;
     case "settings-closed": break;
     case "account":

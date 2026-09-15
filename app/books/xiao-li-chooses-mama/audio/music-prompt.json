@@ -1,0 +1,10 @@
+{
+  "purpose": "background-music",
+  "duration": "60s loopable",
+  "mood": ["tender", "curious", "hopeful", "welcoming"],
+  "tempo": "slow",
+  "sound": ["celesta", "felt piano", "soft strings", "brushed chimes"],
+  "constraints": ["no vocals", "no sudden loud transitions", "child-friendly", "seamless looping"],
+  "storyUsage": ["pages 1-4: floating curiosity", "pages 5-7: attentive warmth", "pages 8-10: gentle homecoming"],
+  "prompt": "A quiet tactile-paper picture-book score that begins as a few celesta notes in a blue sky, gathers warm strings as Xiaoli listens for his mama, and resolves into a soft felt-piano welcome at home; no vocals, no sharp percussion, seamless 60-second loop."
+}

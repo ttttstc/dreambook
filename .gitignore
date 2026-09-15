@@ -17,3 +17,16 @@ Thumbs.db
 !.dev.vars.example
 .env*
 !.env.example
+
+# Dreambook worktree and external-artifact outputs
+.tmp-*/
+app/books/*/.dreambook/create-book-state.yaml
+app/books/*/source/generation/
+app/books/*/source/verification/
+app/books/*/source/*-asset-prep.json
+app/books/*/source/*-checkpoint.md
+app/books/*/source/pace-normalization.json
+app/books/*/source/quality-audit.json
+app/books/*/source/verification-report.yaml
+app/books/*/source/voice-validation.json
+scripts/*xiaoli*

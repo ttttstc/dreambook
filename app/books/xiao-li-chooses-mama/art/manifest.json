@@ -1,0 +1,205 @@
+{
+  "cards": [
+    {
+      "id": "sky-nursery",
+      "file": "sky-nursery.webp",
+      "width": 1448,
+      "height": 1086,
+      "cutout": false,
+      "copy": "Painting page 1…",
+      "bytes": 161524,
+      "sha256": "5b7baa9c05ca5b299e8845f3432ed547fd9939f07fbd6095dc62d4e89c0c5a7b"
+    },
+    {
+      "id": "window-map",
+      "file": "window-map.webp",
+      "width": 1448,
+      "height": 1086,
+      "cutout": false,
+      "copy": "Painting page 2…",
+      "bytes": 122248,
+      "sha256": "04e4f8ecf79bd755a450a1bd358f2290d7cce2db50d68aea604bd9ce7308be3b"
+    },
+    {
+      "id": "cloud-boat",
+      "file": "cloud-boat.webp",
+      "width": 1448,
+      "height": 1086,
+      "cutout": false,
+      "copy": "Painting page 3…",
+      "bytes": 118120,
+      "sha256": "429c58f524c50be4e20e4102887828b19ee7759f9ce243a07470d36124a75c9c"
+    },
+    {
+      "id": "first-window",
+      "file": "first-window.webp",
+      "width": 1448,
+      "height": 1086,
+      "cutout": false,
+      "copy": "Painting page 4…",
+      "bytes": 110392,
+      "sha256": "433eb6b7af89e4583d9b33fc133a68f8e6680d5d0029384ce7121270b72ae57a"
+    },
+    {
+      "id": "second-window",
+      "file": "second-window.webp",
+      "width": 1448,
+      "height": 1086,
+      "cutout": false,
+      "copy": "Painting page 5…",
+      "bytes": 113440,
+      "sha256": "236ecdff2ed7f729862a2ea05adf8ca22ff710e7b5aad412d0a58eff8b6458ce"
+    },
+    {
+      "id": "third-window",
+      "file": "third-window.webp",
+      "width": 1448,
+      "height": 1086,
+      "cutout": false,
+      "copy": "Painting page 6…",
+      "bytes": 135728,
+      "sha256": "0d3eb85c123071df3bde853cc15113274393b6000dc925e52ce222f12e0b3ba2"
+    },
+    {
+      "id": "choice-board",
+      "file": "choice-board.webp",
+      "width": 1448,
+      "height": 1086,
+      "cutout": false,
+      "copy": "Painting page 7…",
+      "bytes": 121242,
+      "sha256": "42aacfd7e6829642f7ffff45795dad998990d3b29fb98c074cf6388623855596"
+    },
+    {
+      "id": "golden-path",
+      "file": "golden-path.webp",
+      "width": 1448,
+      "height": 1086,
+      "cutout": false,
+      "copy": "Painting page 8…",
+      "bytes": 131864,
+      "sha256": "c6895e60b1facc310cb1ee69006a6adeefbda16463735632f44571d941a73305"
+    },
+    {
+      "id": "descent",
+      "file": "descent.webp",
+      "width": 1448,
+      "height": 1086,
+      "cutout": false,
+      "copy": "Painting page 9…",
+      "bytes": 78844,
+      "sha256": "6b6c8670dc12149bc4790319a0f8868b106a2bb4b30ada38e73b139dcfe61699"
+    },
+    {
+      "id": "homecoming",
+      "file": "homecoming.webp",
+      "width": 1448,
+      "height": 1086,
+      "cutout": false,
+      "copy": "Painting page 10…",
+      "bytes": 99080,
+      "sha256": "54bf6ddb6b6c54e5803ea5b9a4acbbf2a234ed72dd59a9532056d299dbddf3b4"
+    },
+    {
+      "id": "xiaoli",
+      "file": "xiaoli.webp",
+      "width": 977,
+      "height": 1509,
+      "cutout": true,
+      "copy": "Cutting xiaoli…",
+      "bytes": 159270,
+      "sha256": "73954c5c35c2587d9d980de7097feef7d619b309bcda8abd1160bbceaf9ad832"
+    },
+    {
+      "id": "moonwan",
+      "file": "moonwan.webp",
+      "width": 1214,
+      "height": 1254,
+      "cutout": true,
+      "copy": "Cutting moonwan…",
+      "bytes": 101336,
+      "sha256": "e9ab9875b00484a77146eaa857a46b5572c67d0d1e2d9594f1b0b3ac3b370923"
+    },
+    {
+      "id": "tuantuan",
+      "file": "tuantuan.webp",
+      "width": 1394,
+      "height": 936,
+      "cutout": true,
+      "copy": "Cutting tuantuan…",
+      "bytes": 67768,
+      "sha256": "c11f7516f52787053d277d37fef0012f4abedd77ac1ab306c9e6d1547a1b83ba"
+    },
+    {
+      "id": "jiujiu",
+      "file": "jiujiu.webp",
+      "width": 1229,
+      "height": 1135,
+      "cutout": true,
+      "copy": "Cutting jiujiu…",
+      "bytes": 134826,
+      "sha256": "84d0802f29c6f614a59a13b3f9e6ae4267a9830438a479c28c9007e9c6cd8eb2"
+    },
+    {
+      "id": "mama",
+      "file": "mama.webp",
+      "width": 1093,
+      "height": 1374,
+      "cutout": true,
+      "copy": "Cutting mama…",
+      "bytes": 160544,
+      "sha256": "aa2e5d4255df087d09e7d61fa8ebb6c881e99a1ed58c5201d01567d7e5ba9a58"
+    },
+    {
+      "id": "mama-open",
+      "file": "mama-open.webp",
+      "width": 1119,
+      "height": 1406,
+      "cutout": true,
+      "copy": "Cutting mama-open…",
+      "bytes": 142656,
+      "sha256": "8b5c7f2ed381ee75cce586654a0214be7fc0edea0f12f44fadbf340090d775a5"
+    },
+    {
+      "id": "mama-holding",
+      "file": "mama-holding.webp",
+      "width": 1119,
+      "height": 1406,
+      "cutout": true,
+      "copy": "Cutting mama-holding…",
+      "bytes": 163336,
+      "sha256": "f409b98340b08f06b6b73de70ee5d7604e4b4fa3273ae5de944863974e0c8715"
+    },
+    {
+      "id": "window-a",
+      "file": "window-a.webp",
+      "width": 480,
+      "height": 480,
+      "cutout": true,
+      "copy": "Painting a quiz clue…",
+      "bytes": 24216,
+      "sha256": "86aa1ae245e32ccd2c0f30723948347c4714f5418e4642450d1fc65e5a0d87dd"
+    },
+    {
+      "id": "window-b",
+      "file": "window-b.webp",
+      "width": 480,
+      "height": 480,
+      "cutout": true,
+      "copy": "Painting a quiz clue…",
+      "bytes": 20946,
+      "sha256": "faa63127906ffcd9ae0523863d8467bd8689373039fb07fb344c53063f9dd637"
+    },
+    {
+      "id": "window-c",
+      "file": "window-c.webp",
+      "width": 480,
+      "height": 480,
+      "cutout": true,
+      "copy": "Painting a quiz clue…",
+      "bytes": 21404,
+      "sha256": "c17b897fcc0e80284c45dcc7c3cf2f95967c5a8ff29527dc61d383d9fc800d4f"
+    }
+  ],
+  "provenance": "Runtime art manifest generated from the frozen Xiaoli asset plan; backgrounds are scene cards, role images are transparent cutouts, and quiz images are isolated clues."
+}

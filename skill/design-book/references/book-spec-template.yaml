@@ -1,4 +1,9 @@
 schemaVersion: dreambook/v1
+productionBrief:
+  path: .dreambook/production-brief.yaml
+  revision: null
+  maxRuntimeBytes: 10000000
+  acceptanceScope: full-book
 book:
   id: example-book
   workingTitle: ""
@@ -10,35 +15,143 @@ book:
   theme: ""
   learningGoals: []
   pageTarget: 10
+  # Runtime-visible semantic scene objects must resolve to raster assets; effects stay in Three.js.
+  sceneAssets: []
 
 artDirection:
+  id: ""
+  rationale: ""
+  # Compatibility field for the shared layered runtime, not a global art style.
   baseStyle: dreambook-paper-pop-up
   mood: []
   palette: []
+  colorNarrative:
+    phases: []
+    pageMap: {}
   illustration:
     medium: gouache-picture-book
     texture: tactile-paper
+    edge: ""
     detail: medium
     lighting: warm-soft
+    depth: ""
   composition:
     depthLayers: 3
     whitespace: balanced
+  typography:
+    fontFamily: ""
+    fallbackFamily: ""
+    weight: ""
+    sizeRange: ""
+    letterSpacing: ""
+    placement: ""
+    decorativeLayer: ""
+  motionLanguage:
+    character: ""
+    environment: ""
+    transition: ""
+    interaction: ""
+    avoid: []
+  culturalDirection:
+    setting: null
+    anchors: []
+    avoid: []
+    rationale: ""
+  runtime:
+    substrate: layered-2d
+    layerBudget: 4-6
+    primitives: []
+  selection:
+    optionId: ""
+    revision: ""
+    decision: ""
   references: []
 
+# Source-only design decisions; do not spread these fields into runtime JSON.
+referenceFidelity:
+  referenceBooks: [otto-shy-moon, nia-runaway-kite, fin-glowing-sea]
+  inheritedDecisions: []
+  storySpecificChanges: []
+  representativePage: null
+  evidence: []
+
+bookAppearance:
+  coverConcept: ""
+  clothColor: ""
+  spineColor: ""
+  endpaper:
+    base: ""
+    ink: ""
+    pattern: ""
+  hoverWall:
+    concept: ""
+    lowContrast: true
+    noText: true
+  assetStyle:
+    referenceBookIds: [otto-shy-moon, nia-runaway-kite, fin-glowing-sea]
+    coverAspectRatio: 0.75
+    backgroundAspectRatio: 1.34
+    pinVisualSystem: paper-enamel-badge
+  bookmark:
+    visualSystem: illustrated-fabric-ribbon
+    referenceAssets: []
+    progressLabelSafeZone: top
+
 characters: []
-story: {}
+story:
+  premise: ""
+  arc: {}
+  # For search/choice stories, include clue, attempt, obstacle or false lead,
+  # helper/relationship change, reveal or choice, consequence, and resolution.
+  beatPlan:
+    beats: []
+    turningPoints: []
 pages: []
+# Each page should include:
+#   visual:
+#     colorPhase: ""
+#     motionIntent: ""
+#     primaryFocus: null
+#     textBeatMap: [{cue: "", target: null, focus: object, action: null, visualChange: "", before: "", after: ""}]
+#     environmentEffects: [{cue: "", channel: lighting, target: null, before: "", peak: "", after: "", visualChange: ""}]
+#   continuity: startsFrom / immediateGoal / observableChange / leadsTo
+#   scene.identityAnchors: stable IDs for repeated houses, celestial objects and props
+#   scene.proceduralObjects: only approved Three.js layers with visible purpose and target anchors
+#   scene.layoutAnchors: safe relative positions and non-overlap constraints
+#   scene.richnessPlan: backgroundDetail / focalObject / supportingObjects / depthLayers
 quiz:
   enabled: true
+# Each question must keep q/options/answer/right/wrong as renderable values.
   questions: []
 collectibles:
   pins: []
 narration:
   languages: [en, zh, ja]
   narratorDirection: ""
+  pronunciation:
+    default: standard
+    perLanguage:
+      en: clear-general
+      zh: standard-mandarin
+      ja: standard-japanese
+  voiceQuality:
+    tone: gentle-soft
+    stability: steady
+    avoid: [harsh, overacted]
+  pace:
+    referenceBookIds: [otto-shy-moon, nia-runaway-kite, fin-glowing-sea]
+    tolerance: 0.15
+    perLanguage: {}
+  voiceReference:
+    audio: null
+    transcript: null
+    styleInstruction: ""
   perLanguage: {}
 soundDesign:
   musicPrompt: {}
   ambiencePrompt: {}
+  finalAssets:
+    music: null
+    ambience: null
 acceptance:
   requiredScenarios: []
