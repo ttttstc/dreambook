@@ -6,30 +6,66 @@
 
 <p align="center"><strong>Turn a story into a little world that can open, breathe, and answer back.</strong></p>
 
-DreamBook is a project for creating and reading interactive picture books. It treats every book as a complete little world: the story defines the art direction first, then layered picture-book assets, Three.js procedural motion, multilingual text, narration, word cards, collectibles, and quizzes come together as a book you can actually open, turn, hear, and explore.
+DreamBook is an interactive picture-book project.
 
-The idea DreamBook cares about most is simple: **every book should look like its own story**. A new book does not jump straight into a fixed template. The creative stage first proposes 2–3 art directions; once one is chosen, the visual language, characters, motion, sound, and interaction constraints are frozen for the whole book. V1 currently favors layered paper-art and 2D illustration, while the runtime handles the parts that need to feel alive instead of multiplying static images.
+Its goal is simple: an electronic picture book should feel like more than pictures and text placed on a screen. You should be able to turn pages, hear narration, touch characters, discover details hidden in a scene, and step into the same story again through another language.
+
+More importantly, **every book should look like its own story**.
+
+Some stories belong under quiet moonlight and textured paper. Some need bright festival colors. Some should feel like travel postcards. Others should open like tiny theaters floating above the clouds. DreamBook does not try to force every book into one product template. Opening a new book should feel a little like entering a genuinely different world.
 
 <p align="center">
-  <img src="./app/books/xiao-li-chooses-mama/art/choice-board.webp" alt="DreamBook art-direction choice board" width="48%" />
-  <img src="./app/books/xiao-li-chooses-mama/art/cover-shelf.webp" alt="DreamBook finished-book cover example" width="32%" />
+  <img src="./app/books/xiao-li-chooses-mama/art/choice-board.webp" alt="Different DreamBook art directions" width="48%" />
+  <img src="./app/books/xiao-li-chooses-mama/art/cover-shelf.webp" alt="DreamBook picture-book cover example" width="32%" />
 </p>
 
-## ✨ What makes a DreamBook feel different
+## ✨ What does it feel like to read?
 
-| Capability | What it changes for the reader |
+DreamBook brings the tactile rhythm of a picture book together with the interaction of the web.
+
+| Experience | What you get |
 | --- | --- |
-| Story-driven art direction | Understand the story first, then choose its visual language. Different stories can have completely different personalities instead of becoming reskins. |
-| Layered illustration + Three.js | Backgrounds, characters, and props keep a picture-book look while light, paths, particles, deformation, and character motion come from the runtime. |
-| Characters that feel alive | Protagonists react to plot, emotion, and clicks. A small set of high-quality character assets is reused through procedural motion whenever possible. |
-| Multilingual reading | Current book specs support English, Chinese, Japanese, French, and Spanish text, with voice focused on English, Chinese, and Japanese. |
-| Listen, read, tap, collect | Narration, word highlighting, scene interaction, word cards, Pins, bookmarks, and quizzes are part of the reading experience. |
-| A traceable production chain | `book-spec` freezes design facts, `asset-manifest` tracks media facts, and the build produces runtime content such as `story.json` and `scenes.js`. |
-| Localized rework | If one page, character, or voice asset fails, fix that part first instead of regenerating the whole book. |
+| 📖 A book that actually turns | Pages are presented as a book you can open and turn, not as a vertical stack of web content. |
+| 🎨 A different visual world for every story | Color, material, character design, and atmosphere change with the story. |
+| 🦊 Characters that are more than pasted images | Characters can float, hop, turn, glow, or respond when you touch them. |
+| 🎧 Stories you can listen to | Narration, reading rhythm, and word highlighting can happen directly on the page. |
+| 🌍 Read it again in another language | Current content supports English, Chinese, Japanese, French, and Spanish text, with narration available for selected languages. |
+| 🪄 Small things to discover | Tap characters and props, find word cards, collect Pins, and answer quizzes along the way. |
+| 🔖 It remembers where you were | Reading progress, bookmarks, and selected collectible state can be kept in the current browser. |
 
-## 🚀 Open a book in three steps
+## 🎨 Every book should open into a different world
 
-You need **Python 3.11+** and **Node.js/npm**. The frontend itself does not require an additional bundling framework; npm mainly provides a consistent command entry point.
+The part DreamBook tries hardest to preserve is the imagination of picture books themselves.
+
+There is no requirement that every story use the same illustration template, the same set of character motions, or the same palette. The story gets to shape the visual language:
+
+- a gentle bedtime story can use deep blues, moonlight, and slow floating motion;
+- a festival story can use paper craft, lanterns, fireworks, and livelier movement;
+- a travel story can feel like a postcard, scrapbook, or tiny stage;
+- a myth can use an entirely different composition, texture, and sense of space.
+
+Motion should also belong to the story. Characters are not animated just to show off effects; their reactions should match the plot, emotion, and the reader's touch.
+
+<p align="center"><em>One book, one style. One story, its own rules.</em></p>
+
+## 📚 A book contains more than its text
+
+A complete DreamBook story can include:
+
+- a cover and bookshelf presentation;
+- multiple illustrated pages;
+- characters, backgrounds, and interactive props;
+- page-level motion and touch feedback;
+- localized titles, text, and labels;
+- narration and word-by-word reading;
+- word cards, Pins, and bookmarks;
+- a quiz or small interaction after reading.
+
+All of these pieces serve one goal: **give a child one more reason to stay on the page, tap something, listen to one more line, or turn back to see what they missed.**
+
+## 🚀 Open DreamBook locally
+
+You need **Python 3.11+** and **Node.js/npm**.
 
 ```bash
 npm run prepare
@@ -43,94 +79,49 @@ Then open:
 http://127.0.0.1:5173/
 ```
 
-`npm run check` validates generated state, asset references, and project structure. Day-to-day development happens mainly under `app/`; reading progress is stored in the current browser's `localStorage`.
+The frontend does not depend on a complex build pipeline. Day-to-day development happens mainly under `app/`. `npm run check` validates asset references and project structure, and reading progress is stored in the current browser's `localStorage`.
 
-## 🎨 Style grows out of the story
+## 🗺️ Where to start in the code
 
-DreamBook does not aim for every book to share one visual shell. The art direction is supposed to serve the narrative.
-
-Before producing a book, the workflow asks questions such as: should this story feel warm, mysterious, loud, or quiet? Which silhouettes and actions define the characters? Which elements must remain high-quality picture-book assets, and which changes are better expressed at runtime? When the reader taps a character, what should that character do because of the story rather than simply playing an unrelated animation?
-
-The current V1 default is:
-
-- **High-quality 2D picture-book assets** for characters, backgrounds, and important props;
-- **Layered paper-art composition** for readable depth and a tactile page-turning feel;
-- **Three.js** for lighting, floating, bouncing, paths, particles, glow, deformation, and other dynamic effects;
-- **Plot-aware motion** bound to character state and page semantics, avoiding motion for motion's sake;
-- **A small, deliberate asset budget** so a book stays maintainable and easy to revise.
-
-For example, the design spec for *I Chose My Mama from the Sky* freezes the mood as tender, hopeful, quietly magical, and safe. Midnight blue, lavender, warm amber, fox orange, and cream shape the visual world, while the protagonist gets runtime-friendly motions such as lifting his ears to listen, stepping back to observe, hopping forward with resolve, and curling his tail into a nuzzle. Those decisions flow into asset production, scene building, and final verification.
-
-## 🪄 From one story to a moving book
-
-DreamBook splits production into five stable Skills and hands work between stages through standardized artifacts:
+If you only want to understand DreamBook, these entry points are enough:
 
 ```text
-create-book
-  ├─ design-book explore
-  ├─ produce-assets preview
-  ├─ user selection
-  ├─ design-book lock
-  ├─ produce-assets
-  ├─ build-book
-  └─ verify-book
+app/
+├─ index.html              Bookshelf entry
+├─ src/                    Shared reader, page-turning, narration, and interaction code
+└─ books/
+   ├─ index.json           Bookshelf catalog
+   └─ <book-id>/           Content, art, and scenes for one book
 ```
 
-- **`create-book`**: the single recommended entry point for the full production flow, orchestration, and failure loops.
-- **`design-book`**: understands the story, proposes 2–3 art directions, then creates the authoritative `book-spec` after selection.
-- **`produce-assets`**: produces concept previews and final media assets while maintaining `asset-manifest`.
-- **`build-book`**: compiles design and media into runnable DreamBook content.
-- **`verify-book`**: verifies structure, content, visuals, interaction, language, narration, and whether characters actually feel alive.
+Useful files:
 
-See [skill/README.md](./skill/README.md) and [skill/CONTRACTS.md](./skill/CONTRACTS.md) for the detailed contracts.
-
-## 📚 What lives in the runtime
-
-The main reading path is: **bookshelf → choose a story → open the pop-up book → read / listen → tap the scene → quiz / collect → return to the bookshelf**.
-
-The main modules include:
-
-- `app/src/main.js`: bookshelf, story loading, page state, and event orchestration;
-- `app/src/book.js`, `app/src/scenes.js`: page turning and shared scene primitives;
-- `app/books/index.json`: bookshelf catalog and multilingual titles;
-- `app/books/<id>/story.json`: page text, narration, and asset configuration;
-- `app/books/<id>/scenes.js`: the book-specific interactive scenes;
-- `app/books/<id>/lang/`: localized text and labels;
-- `app/src/narration.js`, `app/src/reading.js`: narration, timing, and word-by-word reading;
-- `app/src/quiz.js`, `app/src/souvenirs.js`: quizzes and collectible experiences.
+- `app/src/main.js`: bookshelf, story loading, and the main reading flow;
+- `app/src/book.js`, `app/src/scenes.js`: book behavior and interactive scenes;
+- `app/books/index.json`: the current bookshelf catalog;
+- `app/books/<id>/story.json`: page content and book configuration;
+- `app/books/<id>/scenes.js`: scenes and motion unique to that book;
+- `app/books/<id>/lang/`: localized content.
 
 For a fuller development map, see [docs/DEVELOPMENT.md](./docs/DEVELOPMENT.md).
 
-## ✅ “It opens” is not the finish line
+## ✅ How do we know a book is finished?
 
-DreamBook verification does not stop when the page loads or a script exits successfully. A finished book must be exercised in the real unfolded reading viewport, including checks that:
+“A webpage opens” is only the beginning.
 
-- title, cover, body text, and active language agree;
-- character scale and motion match the narrative meaning;
-- tappable objects, Pins, word cards, and quizzes really trigger;
-- narration matches the text with acceptable pacing and pronunciation;
-- ending, return-to-bookshelf, and refresh/resume flows work;
-- the runtime is actually loading the current revision rather than an older generated copy.
+The real check comes back to reading: do pages turn naturally, are characters the right size, does motion happen at the right moment, do taps actually respond, does narration match the text, does language switching miss anything, and does the final page end cleanly and return to the bookshelf?
 
-Static checks are a gate. The real reading experience is the final evidence.
+Static checks catch errors. Real reading tells us whether it feels like a complete book.
 
-## 🗂️ Repository layout
+## 🧩 You can also create your own books
 
-```text
-app/                 Runnable reading experience and book content
-skill/               DreamBook production Skills and shared contracts
-scripts/             Local preparation, checks, dev server, and deployment helpers
-docs/                Development, verification, and deployment notes
-upstream/             Historical reference files; do not develop directly here
-```
-
-To add your own story, create a dedicated `app/books/<id>/` directory and update the catalog, languages, assets, and scene module together. Adding only a bookshelf card is not enough.
+The repository includes a small DreamBook Skill set and supporting rules for extending the project with new stories, covering art direction, media, runtime content, and verification. If you want to build your own interactive book, start with [skill/README.md](./skill/README.md). This creation toolchain is optional and not required to understand or run DreamBook itself.
 
 ## 🔒 Content and licensing boundaries
 
 DreamBook code licensing is described in [LICENSE](./LICENSE). Images, audio, fonts, characters, and sample content in the repository may have their own rights and restrictions; the code license does not automatically grant redistribution or commercial rights for those media assets.
 
-When creating and publishing new books, prefer **content you own or are licensed to use**. Historical reference directories exist for research, compatibility, and development validation and should not be treated as a new source of content rights.
+When creating and publishing your own books, prefer **content you own or are licensed to use**.
 
 ---
 
