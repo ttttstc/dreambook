@@ -31,7 +31,7 @@
 
 ## 推荐调用关系
 
-同系列高还原任务先读 [三本设计基因](design-book/references/reference-design-genes.md)，使用真实原图、场景动作和 [实测基线](verify-book/references/reference-measurements.json)。先做高风险代表页，再扩展全书；最终视觉与听读证据独立于静态检查。
+同系列高还原任务先读 [三本设计基因](design-book/references/reference-design-genes.md)，使用真实原图、场景动作和由 `extract_reference.py` 在工作区/CI 动态生成的实测基线。先做高风险代表页，再扩展全书；最终视觉与听读证据独立于静态检查。
 
 ```text
 create-book

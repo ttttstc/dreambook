@@ -122,7 +122,7 @@ D：语音 + 本地化 + Quiz + Pin
 - required asset 全部存在。
 - 按 production brief 的有效 `maxRuntimeBytes` 计算去重后的完整运行时依赖闭包；未覆盖时默认小于等于 `10,000,000` bytes。计入全部支持语言的正文/语音/Quiz、页面运行时和书籍专属 `app/public` 资源，不得只看单语言或 manifest 汇总。`source/` 母版、原始生成物和验证证据默认留在工作区或外部 Artifact，不进入 Git，并在报告中标为排除项。
 - `art/cover.jpg`、`cover-shelf.webp`、`logo.png`、`logo-strip.webp` 及本书专属 `app/public/textures/walls/<book-id>.jpg` / `-normal.jpg` 均存在、可解析、路径不回退。
-- `words/manifest.json` 与核心 `words/cards/*`、源 sheet 闭合；若产品显示词卡入口，不接受空 cards。
+- `words/manifest.json` 与核心 `words/cards/*` 闭合；源 sheet 可留在工作区或外部 Artifact，并通过 provenance 追溯；若产品显示词卡入口，不接受空 cards。
 - source-only 资产未被错误注册。
 
 ### B. 页面和故事一致性

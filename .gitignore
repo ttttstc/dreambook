@@ -29,4 +29,7 @@ app/books/*/source/pace-normalization.json
 app/books/*/source/quality-audit.json
 app/books/*/source/verification-report.yaml
 app/books/*/source/voice-validation.json
+app/books/*/words/sheets/
+app/books/xiao-li-chooses-mama/source/prompts/cover-main-v2.md
+skill/verify-book/references/reference-measurements.json
 scripts/*xiaoli*

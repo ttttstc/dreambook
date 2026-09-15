@@ -691,9 +691,8 @@ def audit(args: argparse.Namespace) -> dict[str, Any]:
         add_finding(findings, "assets", "words/manifest.json", "major", "词卡入口存在但 cards 为空", "生成正文/Quiz/学习目标对应的核心词卡和源 sheet", ["core-word-cards"])
     else:
         card_files = list((book_dir / "words" / "cards").glob("*"))
-        sheets = list((book_dir / "words" / "sheets").glob("*"))
-        if not card_files or not sheets:
-            add_finding(findings, "assets", "words/cards + words/sheets", "major", "词卡 manifest、卡片文件和源 sheet 不闭合", "补齐卡片文件和可重切源 sheet", ["core-word-cards"])
+        if not card_files:
+            add_finding(findings, "assets", "words/cards", "major", "词卡 manifest 存在但卡片文件缺失", "补齐卡片文件；源 sheet 通过外部 Artifact provenance 追溯", ["core-word-cards"])
         for card in cards:
             if isinstance(card, str):
                 path = book_dir / words.get('folder', 'words/cards') / f"{card}.{words.get('format', 'jpg')}"

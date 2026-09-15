@@ -6,7 +6,7 @@
 
 2026-09-13 本地抽取：三本全部 `story.json`、场景关键实现、三张封面、三张进度书签、各一本 Pin、代表背景原图；测量 90 个正文音频（3 书 × 3 语言 × 10 页）。这些是文件/代码和原图证据，**不是本轮完整浏览器或人耳听读验收**。
 
-可重算数据：[reference-measurements.json](../../verify-book/references/reference-measurements.json)。执行：
+可重算数据留在工作区或 CI，不进入 Git。执行：
 
 ```powershell
 python skill/verify-book/scripts/extract_reference.py --app-root app --output skill/verify-book/references/reference-measurements.json

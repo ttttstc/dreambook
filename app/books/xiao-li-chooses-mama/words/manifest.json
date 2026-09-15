@@ -1,7 +1,6 @@
 {
   "folder": "words/cards",
   "format": "webp",
-  "mode": "GPT Image 2.5 built-in imagegen, two 3x3 tactile paper-gouache sheets split by clean white gutters",
   "cards": [
     "fox",
     "name-star",
@@ -21,9 +20,5 @@
     "choose",
     "welcome",
     "hug"
-  ],
-  "sourceSheets": [
-    "words/sheets/sky-objects.png",
-    "words/sheets/signals.png"
   ]
 }
