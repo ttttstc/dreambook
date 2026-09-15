@@ -6,6 +6,8 @@ description: |
 
 # build-book
 
+阶段放行只按 [生产门禁](../verify-book/references/stage-gates.md) 执行；状态与证据规则不在本阶段重复定义。
+
 制书前按 [检视执行指南](../verify-book/references/inspection-playbook.md) 第 1–2 节确定参考与阶段出口；本阶段自检使用第 3–4 节的对应案例及证据规则。维护本 Skill 时执行第 5 节反例演练。
 
 开始前读取 `../CONTRACTS.md`。
@@ -54,7 +56,7 @@ books/index.json 注册项
 
 页面子 Agent 不允许直接写共享 `scenes.js`。它们只返回 scene fragment、对象注册表、动作注册表和依赖资产 ID；父 Agent 负责统一合并和去重。
 
-当某页依赖资产全部 ready 时，父 Agent 可立即 finalize 该页并运行页面级静态检查，无需等待其他页面。
+当某页依赖资产全部通过 generated 门禁 时，父 Agent 可立即 finalize 该页并运行页面级静态检查，无需等待其他页面。
 
 以下共享文件保持单写者：
 
@@ -80,11 +82,11 @@ books/index.json 注册项
 
 要求：
 
-- 所有当前 finalize 范围内的 required 素材在 `asset-manifest` 中为 `ready`。
+- 所有当前 finalize 范围内的 required 素材在 `asset-manifest` 中通过 generated 门禁。
 - 语音资产只期待 en/zh/ja。
 - 音乐/环境音 Prompt 不应被当成可播放音频。
 
-可按页面/模块逐步 finalize；只有全书 required 素材 ready 后才能执行最终链接、索引注册和 READY 前静态校验。
+可按页面/模块逐步 finalize；只有全书 required 素材通过 generated 门禁 后才能执行最终链接、索引注册和 READY 前静态校验。
 
 缺素材时返回 `ownerStage: assets`，不要临时调用生图/TTS。
 
@@ -281,7 +283,7 @@ sleep
 
 背景卡必须匹配 `bookAppearance.assetStyle.backgroundAspectRatio`，并遵守 `backgroundConstraints`：`safeZones` 可用、`bakedInteractiveObjects` 为空或明确为纯装饰。凡是会移动/点击/改变状态的对象，只能注册一个来源，避免背景烘焙和运行时 cutout/粒子重复出现。
 
-当背景母版已经直接画出三个候选、房子或其他关键集合时，运行时只能补充隐形命中区或明确未烘焙的动态层，不得再画一组重复的可见对象。跨页同一对象必须复用同一资产身份或明确的程序化派生，不得出现月亮/房子/道具各页不一致的逻辑。
+当背景母版已经包含当前设计的静态对象或对象集合时，运行时只能补充隐形命中区或明确未烘焙的动态层，不得再画一组重复的可见对象。跨页同一对象必须复用同一资产身份或明确的程序化派生，不得出现月亮/房子/道具各页不一致的逻辑。
 
 页面构建还必须消费 `page.visual.colorPhase` 和 `page.visual.motionIntent`：颜色阶段映射到本书 `colorNarrative`，动效意图映射到本书 `motionLanguage`。如果运行时无法表达，返回 design/build finding，不得静默换成通用 bounce 或随机颜色。
 
@@ -378,13 +380,13 @@ ambience-prompt.json
 
 则不得生成运行时音频引用。
 
-只有目标音频文件真实存在且 manifest 标记 ready 时才注册播放。
+只有目标音频文件真实存在且 manifest 通过 generated 门禁 时才注册播放。
 
 已接入的 music/ambience 还必须匹配页面情绪和剧情阶段；若听感不对，优先返工或使用明确 fallback，不能仅因路径存在而注册。
 
 ## 页面级增量收口
 
-每当某个页面的 `background/cutout/hero/voice` 等必需依赖都 ready 后，可以立即完成该页 scene fragment 绑定并执行：
+每当某个页面的 `background/cutout/hero/voice` 等必需依赖都通过 generated 门禁 后，可以立即完成该页 scene fragment 绑定并执行：
 
 - page.scene / builder 对应检查。
 - target/action 注册检查。

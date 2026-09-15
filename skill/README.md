@@ -49,3 +49,5 @@ create-book
 ## 检视经验如何进入下一本书
 
 五个入口共同使用 [检视执行指南](verify-book/references/inspection-playbook.md)：先建立可比较的参考，再通过代表页复制生产方法；逐项复测透明图、动作语义、旁白同步、语言和真实加载版本。最终按当前修订与验收范围判定，未验证项不会被静态 PASS 抵消。维护 Skill 后执行指南中的反例演练。
+
+生产执行以 [阶段门禁](verify-book/references/stage-gates.md) 为准：设计预检、生成自检、真实接入、代表页和最终证据分别放行。generated 可交构建，不再等待 integrated 才能接入。

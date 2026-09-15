@@ -34,11 +34,11 @@ owners:
 | 状态 | 含义 | 可否进入运行时 |
 |---|---|---|
 | `candidate` | 候选或外部 handoff，尚未选定/核对 | 否 |
-| `generated` | 已生成并有来源、哈希和自检，但还未证明实际加载 | 否 |
+| `generated` | 已生成并通过来源、哈希和自检门禁，尚未证明实际加载 | 可交构建接入，不能声称已验收 |
 | `integrated` | 当前运行时引用了相同修订和相同哈希，缓存/版本也已核对 | 是 |
 | `verified` | 在声明的验收范围内有真实证据，且直接依赖闭合 | 是 |
 
-`asset-manifest.validation.status: ready` 只能作为兼容字段；它必须由 `integrated` 或 `verified` 支撑，不能把 `candidate`/`generated` 写成 ready。缺少真实浏览器、听读或其他 required 证据时写 `NOT VERIFIED`/`DEGRADED`，不能写 `PASS` 或 `READY`。
+`ready` 仅作兼容展示，不作构建前置条件。生成自检通过后以 `generated` 交给构建，真实加载确认后为 `integrated`，适用证据通过后为 `verified`。缺少 required 证据不能 READY。具体放行顺序、命令及最小证据格式统一见 [生产门禁](verify-book/references/stage-gates.md)。
 
 ### 版本化与归档边界
 
@@ -660,6 +660,8 @@ kick(x,y,z)
 底层如何组合图片和 Three.js 动效属于构建实现，不写回 `book-spec`。
 
 ## 10. 验收合同
+
+验收标准面向当前书籍：书名、角色、道具、候选数量、接触动作和专属布局均从冻结设计获取，不将历史个书要求提升为通用门槛。选择、亲属关系、承托/拥抱、连接线等按剧情和已声明能力检查；不适用须说明设计依据，已声明却缺失或尚未验证不得以不适用跳过。
 
 验收只保留主场景和 PASS/FAIL，不重复写大量行为规格。
 

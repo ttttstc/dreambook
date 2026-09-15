@@ -6,6 +6,8 @@ description: |
 
 # create-book
 
+阶段放行只按 [生产门禁](../verify-book/references/stage-gates.md) 执行；状态与证据规则不在本阶段重复定义。
+
 `create-book` 是制书流程的唯一推荐入口。它只负责编排、门禁、状态和失败路由，不在自身实现图像生成、TTS、Three.js 页面开发等细节。
 
 开始前读取同级上方 `../CONTRACTS.md`，把其中的共享合同作为硬约束。
@@ -46,9 +48,9 @@ verify-book preflight
   │                              │
 produce-assets               build-book prepare
   │                              │
-  │  素材逐项 ready ───────────→ 页面/模块 finalize
+  │  素材逐项 generated ───────────→ 页面/模块 finalize
   │                              │
-  └──────── required ready ──────┘
+  └──────── required generated ──────┘
                  ↓
           build-book finalize
                  ↓
@@ -182,6 +184,8 @@ parallelPolicy:
 
 ## 阶段 1：艺术方向探索
 
+用户已明确选定系列方向或沿用方向时，保存选择证据并直接进入设计冻结与代表页，不重复要求候选确认。
+
 先调用 `design-book explore`，再调用 `produce-assets preview` 为每个候选生成一张概念板。此阶段只允许输出结构化候选和预览资产，不生成正式角色、背景、封面、语音或运行时资源。
 
 成功条件：
@@ -232,7 +236,7 @@ parallelPolicy:
 
 `produce-assets` 内部继续按依赖图并行；`build-book prepare` 不等待最终素材，只根据 `book-spec` 和素材逻辑 ID 生成运行时骨架、语义索引、页面场景片段和多语言结构。
 
-当某一页或某一模块依赖的素材已经 ready 时，可以立即触发该页/模块的 `build-book finalize` 和增量静态验收，不需要等待整本书所有素材完成。
+当某一页或某一模块依赖的素材已经通过 generated 门禁 时，可以立即触发该页/模块的 `build-book finalize` 和增量静态验收，不需要等待整本书所有素材完成。
 
 角色视觉参考只阻塞依赖主角视觉的图像任务，不应阻塞语音、音乐 Prompt、无主角背景等独立任务。
 
@@ -247,12 +251,12 @@ Wave 3  图像类 / 语音类 / 词卡 / Prompt 并行
   ↓      每个产物完成即加工、自检；失败则局部返工、复检、写回结果
 Wave 4  页面级 finalize + 增量验证（可流水触发）
   ↓
-Wave 5  全量 required ready → build finalize
+Wave 5  全量 required generated → build finalize
 ```
 
 成功条件：
 
-- 所有 required 资产在 `asset-manifest` 中为 `ready`。
+- 所有 required 资产在 `asset-manifest` 中通过 generated 门禁。
 - `asset-manifest` 中的 ready 必须有真实文件、尺寸/哈希、参考资产、剧情用途、自检结果和验证证据；不能只根据汇总计数判定。
 - 封面/书架/Logo/墙面/Pin/核心词卡与正文页面资源全部闭合。
 - 所有页面/模块已 finalize。
