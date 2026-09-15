@@ -102,13 +102,13 @@
     },
     {
       "id": "xiaoli",
-      "file": "xiaoli.webp",
-      "width": 977,
-      "height": 1509,
+      "file": "xiaoli-page1.webp",
+      "width": 1065,
+      "height": 1311,
       "cutout": true,
-      "copy": "Cutting xiaoli…",
-      "bytes": 159270,
-      "sha256": "73954c5c35c2587d9d980de7097feef7d619b309bcda8abd1160bbceaf9ad832"
+      "copy": "Page 1 hero cutout.",
+      "bytes": 66464,
+      "sha256": "b33451554ea38b9730f9a3e57b7482c616c8791413e39b947eb8701e7e5a04fa"
     },
     {
       "id": "moonwan",

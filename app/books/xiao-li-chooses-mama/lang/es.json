@@ -145,12 +145,12 @@
           {
             "word": "Moonwan",
             "label": "Moonwan",
-            "image": "art:moonwan.png"
+            "image": "art:moonwan.webp"
           },
           {
             "word": "Jiujiu",
             "label": "Jiujiu",
-            "image": "art:jiujiu.png"
+            "image": "art:jiujiu.webp"
           }
         ],
         "answer": 0,
@@ -163,17 +163,17 @@
           {
             "word": "Envía su nombre a tres casitas",
             "label": "Envía su nombre a tres casitas",
-            "image": "art:window-map.jpg"
+            "image": "art:window-map.webp"
           },
           {
             "word": "Persigue una estrella",
             "label": "Persigue una estrella",
-            "image": "art:sky-nursery.jpg"
+            "image": "art:sky-nursery.webp"
           },
           {
             "word": "Solo mira los colores de las nubes",
             "label": "Solo mira los colores de las nubes",
-            "image": "art:cloud-sea.jpg"
+            "image": "art:cloud-sea.webp"
           }
         ],
         "answer": 0,
@@ -186,17 +186,17 @@
           {
             "word": "La primera casita",
             "label": "La primera casita",
-            "image": "art:window-a.png"
+            "image": "art:window-a.webp"
           },
           {
             "word": "La segunda casita",
             "label": "La segunda casita",
-            "image": "art:window-b.png"
+            "image": "art:window-b.webp"
           },
           {
             "word": "La tercera casita",
             "label": "La tercera casita",
-            "image": "art:window-c.png"
+            "image": "art:window-c.webp"
           }
         ],
         "answer": 2,
@@ -209,17 +209,17 @@
           {
             "word": "Moonwan",
             "label": "Moonwan",
-            "image": "art:moonwan.png"
+            "image": "art:moonwan.webp"
           },
           {
             "word": "Tuantuan",
             "label": "Tuantuan",
-            "image": "art:tuantuan.png"
+            "image": "art:tuantuan.webp"
           },
           {
             "word": "Jiujiu",
             "label": "Jiujiu",
-            "image": "art:jiujiu.png"
+            "image": "art:jiujiu.webp"
           }
         ],
         "answer": 0,

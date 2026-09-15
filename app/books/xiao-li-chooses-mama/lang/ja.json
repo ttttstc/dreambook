@@ -145,12 +145,12 @@
           {
             "word": "月弯",
             "label": "月弯",
-            "image": "art:moonwan.png"
+            "image": "art:moonwan.webp"
           },
           {
             "word": "啾啾",
             "label": "啾啾",
-            "image": "art:jiujiu.png"
+            "image": "art:jiujiu.webp"
           }
         ],
         "answer": 0,
@@ -163,17 +163,17 @@
           {
             "word": "みっつの おうちに なまえを おくる",
             "label": "みっつの おうちに なまえを おくる",
-            "image": "art:window-map.jpg"
+            "image": "art:window-map.webp"
           },
           {
             "word": "ほしを おいかける",
             "label": "ほしを おいかける",
-            "image": "art:sky-nursery.jpg"
+            "image": "art:sky-nursery.webp"
           },
           {
             "word": "くもの いろだけを みる",
             "label": "くもの いろだけを みる",
-            "image": "art:cloud-sea.jpg"
+            "image": "art:cloud-sea.webp"
           }
         ],
         "answer": 0,
@@ -186,17 +186,17 @@
           {
             "word": "ひとつめ",
             "label": "ひとつめ",
-            "image": "art:window-a.png"
+            "image": "art:window-a.webp"
           },
           {
             "word": "ふたつめ",
             "label": "ふたつめ",
-            "image": "art:window-b.png"
+            "image": "art:window-b.webp"
           },
           {
             "word": "みっつめ",
             "label": "みっつめ",
-            "image": "art:window-c.png"
+            "image": "art:window-c.webp"
           }
         ],
         "answer": 2,
@@ -209,17 +209,17 @@
           {
             "word": "月弯",
             "label": "月弯",
-            "image": "art:moonwan.png"
+            "image": "art:moonwan.webp"
           },
           {
             "word": "团团",
             "label": "团团",
-            "image": "art:tuantuan.png"
+            "image": "art:tuantuan.webp"
           },
           {
             "word": "啾啾",
             "label": "啾啾",
-            "image": "art:jiujiu.png"
+            "image": "art:jiujiu.webp"
           }
         ],
         "answer": 0,

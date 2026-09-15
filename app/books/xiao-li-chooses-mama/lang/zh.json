@@ -145,12 +145,12 @@
           {
             "word": "月弯",
             "label": "月弯",
-            "image": "art:moonwan.png"
+            "image": "art:moonwan.webp"
           },
           {
             "word": "啾啾",
             "label": "啾啾",
-            "image": "art:jiujiu.png"
+            "image": "art:jiujiu.webp"
           }
         ],
         "answer": 0,
@@ -163,17 +163,17 @@
           {
             "word": "把名字送给三座小屋",
             "label": "把名字送给三座小屋",
-            "image": "art:window-map.jpg"
+            "image": "art:window-map.webp"
           },
           {
             "word": "追一颗星星",
             "label": "追一颗星星",
-            "image": "art:sky-nursery.jpg"
+            "image": "art:sky-nursery.webp"
           },
           {
             "word": "只看云的颜色",
             "label": "只看云的颜色",
-            "image": "art:cloud-sea.jpg"
+            "image": "art:cloud-sea.webp"
           }
         ],
         "answer": 0,
@@ -186,17 +186,17 @@
           {
             "word": "第一座",
             "label": "第一座",
-            "image": "art:window-a.png"
+            "image": "art:window-a.webp"
           },
           {
             "word": "第二座",
             "label": "第二座",
-            "image": "art:window-b.png"
+            "image": "art:window-b.webp"
           },
           {
             "word": "第三座",
             "label": "第三座",
-            "image": "art:window-c.png"
+            "image": "art:window-c.webp"
           }
         ],
         "answer": 2,
@@ -209,17 +209,17 @@
           {
             "word": "月弯",
             "label": "月弯",
-            "image": "art:moonwan.png"
+            "image": "art:moonwan.webp"
           },
           {
             "word": "团团",
             "label": "团团",
-            "image": "art:tuantuan.png"
+            "image": "art:tuantuan.webp"
           },
           {
             "word": "啾啾",
             "label": "啾啾",
-            "image": "art:jiujiu.png"
+            "image": "art:jiujiu.webp"
           }
         ],
         "answer": 0,

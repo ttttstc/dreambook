@@ -145,12 +145,12 @@
           {
             "word": "Moonwan",
             "label": "Moonwan",
-            "image": "art:moonwan.png"
+            "image": "art:moonwan.webp"
           },
           {
             "word": "Jiujiu",
             "label": "Jiujiu",
-            "image": "art:jiujiu.png"
+            "image": "art:jiujiu.webp"
           }
         ],
         "answer": 0,
@@ -163,17 +163,17 @@
           {
             "word": "Il envoie son nom à trois maisons",
             "label": "Il envoie son nom à trois maisons",
-            "image": "art:window-map.jpg"
+            "image": "art:window-map.webp"
           },
           {
             "word": "Il poursuit une étoile",
             "label": "Il poursuit une étoile",
-            "image": "art:sky-nursery.jpg"
+            "image": "art:sky-nursery.webp"
           },
           {
             "word": "Il regarde seulement les nuages",
             "label": "Il regarde seulement les nuages",
-            "image": "art:cloud-sea.jpg"
+            "image": "art:cloud-sea.webp"
           }
         ],
         "answer": 0,
@@ -186,17 +186,17 @@
           {
             "word": "La première maison",
             "label": "La première maison",
-            "image": "art:window-a.png"
+            "image": "art:window-a.webp"
           },
           {
             "word": "La deuxième maison",
             "label": "La deuxième maison",
-            "image": "art:window-b.png"
+            "image": "art:window-b.webp"
           },
           {
             "word": "La troisième maison",
             "label": "La troisième maison",
-            "image": "art:window-c.png"
+            "image": "art:window-c.webp"
           }
         ],
         "answer": 2,
@@ -209,17 +209,17 @@
           {
             "word": "Moonwan",
             "label": "Moonwan",
-            "image": "art:moonwan.png"
+            "image": "art:moonwan.webp"
           },
           {
             "word": "Tuantuan",
             "label": "Tuantuan",
-            "image": "art:tuantuan.png"
+            "image": "art:tuantuan.webp"
           },
           {
             "word": "Jiujiu",
             "label": "Jiujiu",
-            "image": "art:jiujiu.png"
+            "image": "art:jiujiu.webp"
           }
         ],
         "answer": 0,

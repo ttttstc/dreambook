@@ -164,8 +164,8 @@ assets:
   lifecycle: integrated
 - id: xiaoli
   type: hero
-  path: art/xiaoli.webp
-  sha256: 73954c5c35c2587d9d980de7097feef7d619b309bcda8abd1160bbceaf9ad832
+  path: art/xiaoli-page1.webp
+  sha256: b33451554ea38b9730f9a3e57b7482c616c8791413e39b947eb8701e7e5a04fa
   lifecycle: integrated
 - id: moonwan
   type: cutout
