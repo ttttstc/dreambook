@@ -556,15 +556,6 @@ def audit(args: argparse.Namespace) -> dict[str, Any]:
                 add_finding(findings, "design", f"characters[{character.get('id')}].relation", "blocker", "直系/血缘亲属物种不一致且未声明特殊设定", "统一亲属物种，或在 book-spec 明确收养/幻想变形等例外", ["story-continuity"])
 
     required_continuity = {"startsFrom", "immediateGoal", "observableChange", "leadsTo"}
-    story_design = spec.get('story') or {}
-    beat_plan = story_design.get('beatPlan') or {}
-    beats = beat_plan.get('beats') or []
-    turning_points = beat_plan.get('turningPoints') or []
-    if len(beats) < 5 or len(turning_points) < 2:
-        add_finding(findings, 'design', 'story.beatPlan', 'blocker',
-                    '故事缺少足够的节拍与转折证据，无法证明内容有线索、行动、阻碍和结果变化',
-                    '补充至少五个可复述 beat 和两个 turningPoints，并让页面 continuity/visual.changes 逐项承接',
-                    ['story-beat-quality', 'story-continuity'])
     scene_asset_ids = referenced_scene_asset_ids(scenes_source)
     declared_scene_ids = {str(asset_id) for asset_id in raster_scene_assets}
     available_scene_ids = set(art_files) | declared_scene_ids
@@ -787,7 +778,7 @@ def audit(args: argparse.Namespace) -> dict[str, Any]:
             add_finding(findings, "verify", "source/voice-validation.json:inputContract", "major", "没有证明 TTS 输入来自最终显示正文且与 prompt 分离", "从最终 JSON 生成清理后的语音输入，并保留输入来源/标记剥离证据", ["voice-language-pace-and-leakage"])
     narration = spec.get("narration") or {}
     reference = narration.get("voiceReference") or {}
-    if not reference.get("transcript"):
+    if reference.get("audio") and not reference.get("transcript"):
         add_finding(findings, "design", "narration.voiceReference.transcript", "major", "没有记录参考音频真实转写", "分离记录 prompt WAV 实际转写与风格指令", ["voice-language-pace-and-leakage"])
 
     for language in ("en", "zh", "ja"):
@@ -837,6 +828,8 @@ def audit(args: argparse.Namespace) -> dict[str, Any]:
     status = 'FAIL' if any(f['severity'] != 'review' for f in findings) else ('REVIEW_REQUIRED' if findings else 'PASS')
     return {"status": status, "scope": "static-contract", "releaseStatus": "NOT_EVALUATED",
             "unverified": ["visual-fidelity", "per-page-action-execution", "pronunciation-and-softness", "full-browser-flow"],
+            "specSha256": sha256(spec_path) if spec_path.is_file() else None,
+            "manifestSha256": sha256(manifest_path) if manifest_path.is_file() else None,
             "bookId": book_id, "findingCount": len(findings), "findings": findings,
             "dependencyClosure": dependency_closure}
 

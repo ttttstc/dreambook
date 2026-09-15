@@ -65,7 +65,8 @@ artDirection:
     optionId: ""
     revision: ""
     decision: ""
-  references: []
+    evidence: {path: null, sha256: null}
+  references: [] # Each: {role, path, sha256}; actual viewed style references
 
 # Source-only design decisions; do not spread these fields into runtime JSON.
 referenceFidelity:

@@ -54,13 +54,13 @@ Preflight（短门禁）
        ├─ semantic registry
        └─ page scene fragments
 
-asset/page dependency ready
+asset/page dependency generated
   ↓
 asset/page self-check + local repair
   ↓
 page finalize + incremental checks
   ↓
-all required ready
+all required generated
   ↓
 final link + final verify
 ```
@@ -83,7 +83,7 @@ final link + final verify
 
 - 场景构建：2–4 页/子 Agent，最多 3 个页面构建子 Agent。
 - 图片生成：按“主角 / 场景 / 封面词卡”分组，不按单图片启动 Agent。
-- 语音：按语言分组；同一本地 GPU 上通过资源锁顺序推理。每页生成后先核对清理正文、标准发音、轻柔声音和时间轴，再标记 ready。
+- 语音：按语言分组；同一本地 GPU 上通过资源锁顺序推理。每页生成后先核对清理正文、标准发音、轻柔声音和时间轴，再标记 generated。
 - 最终验收：按结构语义、视觉互动、语音本地化三个领域并行，父 Agent 汇总。
 - 每个 handoff 必须返回范围、路径、哈希、revision、直接依赖和未知项；共同根因最多两次机械修复，之后改变方法或路由真实 blocker。
 
