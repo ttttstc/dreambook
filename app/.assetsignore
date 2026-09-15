@@ -1,0 +1,5 @@
+# Production evidence and source-only book material stay local or in Artifact.
+books/*/source/
+books/*/.dreambook/
+books/*/words/sheets/
+books/*/audio/*-prompt.json
