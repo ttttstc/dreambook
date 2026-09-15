@@ -112,8 +112,8 @@ pages: []
 #     colorPhase: ""
 #     motionIntent: ""
 #     primaryFocus: null
-#     textBeatMap: [{cue: "", target: null, focus: object, action: null, visualChange: "", before: "", after: ""}]
-#     environmentEffects: [{cue: "", channel: lighting, target: null, before: "", peak: "", after: "", visualChange: ""}]
+#     textBeatMap: [{cue: "", focus: object, visualChange: "", before: "", after: ""}]
+#     environmentEffects: [{cue: "", channel: lighting, before: "", peak: "", after: "", visualChange: ""}]
 #   continuity: startsFrom / immediateGoal / observableChange / leadsTo
 #   scene.identityAnchors: stable IDs for repeated houses, celestial objects and props
 #   scene.proceduralObjects: only approved Three.js layers with visible purpose and target anchors

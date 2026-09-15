@@ -98,7 +98,7 @@ Quiz 的 options 可以是带 `word/label/image` 的对象，最终显示字段�
 文字节拍 → 唯一主焦点 → 镜头/文字高亮 → 对象动作 → 明确后态 → 下一页问题变化
 ```
 
-每页只设一个 `primaryFocus`，一段文字内的次焦点按阅读顺序短暂接力。`textBeatMap` 记录 cue、target、focus、action、before、after 和 `visualChange`。触发前、动作峰值、收束态必须能在真实视口看到；只播放音效、只闪光、只统一弹跳或文字说了但对象不变都算失败。
+每页只设一个 `primaryFocus`，一段文字内的次焦点按阅读顺序短暂接力。`textBeatMap` 记录 cue、focus、before、after 和 `visualChange`；对象 target、action 与触发点留在运行时。触发前、动作峰值、收束态必须能在真实视口看到；只播放音效、只闪光、只统一弹跳或文字说了但对象不变都算失败。
 
 文字要先于或同步于动作到达。动作不能没有正文依据提前完成，也不能读完后只留下原位待机。点击词、旁白词和自读模式共用这条映射；镜头聚焦不能把正文面板遮住或让多个对象同时争抢焦点。
 

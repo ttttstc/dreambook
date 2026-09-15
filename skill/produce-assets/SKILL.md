@@ -129,7 +129,7 @@ app/public/textures/walls/<book-id>-normal.jpg
 
 计划必须显式包含四类容易漏掉的外壳资产：封面与书架派生、标题 Logo、专属墙面及 normal、风格化 Pin 主图/strip；若运行时显示词卡，还必须包含核心词卡和源 sheet。计划不能只统计页面背景和角色图。
 
-每项计划同时记录 `referenceAssets`、`visualSystem`、`plotUse`、对应页码/状态和验收证据。只在 manifest 中声明存在而没有实际文件、尺寸、哈希和检查结果，不算完成。
+每项生产记录同时记录 `referenceAssets`、`visualSystem`、`plotUse`、对应页码/状态和验收证据。紧凑 manifest 只收录最终运行时文件、尺寸/哈希和生命周期；完整记录留在工作区或外部 Artifact。只在 manifest 中声明存在而没有实际文件、尺寸、哈希和检查结果，不算完成。
 
 计划必须形成显式依赖图，不能把后续 11 个阶段理解成必须全部串行。
 
@@ -221,7 +221,7 @@ page-N TTS 完成 → 立即进入 Whisper/时间对齐队列
 hero-body.png
 ```
 
-再根据 `heroBehavior` 真实需要决定：
+再根据 `heroIntent.storyBeats` 的剧情意图和实际运行时需求决定：
 
 ```text
 hero-eye-closed.png
@@ -297,7 +297,7 @@ hero-body-alt.png
 - 从 `book-spec.collectibles.pins` 读取。
 - 收藏 Pin沿用前三本的纸艺/珐琅徽章视觉系统：透明背景、紧凑轮廓、统一边框/高光/阴影和收藏板可读尺寸。
 - 必须生成独立的 Pin 主图与 strip 派生；禁止把 `character.png` 或场景 cutout 原图直接改名、缩小后当 Pin。
-- 每个 Pin 必须引用 `referenceAssets`、`visualSystem`、`plotUse`、获取页和所表现的角色视觉组/状态；若角色带道具，画面必须与该页剧情一致。
+- 每个 Pin 的生产记录必须引用 `referenceAssets`、`visualSystem`、`plotUse`、获取页和所表现的角色视觉组/状态；若角色带道具，画面必须与该页剧情一致。这些追溯字段留在 asset-result 或外部 Artifact，紧凑 manifest 只保留最终 Pin 文件、路径、哈希和生命周期。
 - 不硬编码数量。
 
 ## 阶段 6：词汇卡
@@ -513,7 +513,7 @@ audio/ambience-prompt.json
 
 ## `asset-manifest`
 
-只有 `produce-assets` 协调 Agent 可以写 `asset-manifest`。子 Agent 必须返回结构化 `asset-result`，至少包含 `id/status/output/provider/processing/validation/hash`，由协调 Agent 原子合并，避免并行写冲突。
+只有 `produce-assets` 协调 Agent 可以写 `asset-manifest`。子 Agent 必须返回结构化 `asset-result`，至少包含 `id/status/output/provider/processing/validation/hash`，由协调 Agent 原子合并，避免并行写冲突；协调 Agent 只把最终运行时条目压缩写入 manifest，完整 asset-result 归档到工作区或外部 Artifact。
 
 必须记录：
 

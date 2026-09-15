@@ -26,8 +26,8 @@ generation:
     provider: local-whisper
     actual: local-whisper-word-timestamps
   soundDesign:
-    musicPrompt: audio/music-prompt.json
-    ambiencePrompt: audio/ambience-prompt.json
+    musicPrompt: source/book-spec.yaml#soundDesign.musicPrompt
+    ambiencePrompt: source/book-spec.yaml#soundDesign.ambiencePrompt
 provenance:
   artifactRoot: artifact://dreambook/xiao-li-chooses-mama/
   external:
@@ -86,6 +86,81 @@ assets:
   type: background
   path: art/homecoming.webp
   sha256: 54bf6ddb6b6c54e5803ea5b9a4acbbf2a234ed72dd59a9532056d299dbddf3b4
+  lifecycle: integrated
+- id: cloud-platform
+  type: scene-object
+  path: art/cloud-platform-page1.webp
+  sha256: 8cb3d45539abd2032b2e02b2f00804d11d28865f45ade7f67fd12386c2608c9f
+  lifecycle: integrated
+- id: star-house
+  type: scene-object
+  path: art/star-house-page1.webp
+  sha256: 847465d6638c3e857adcc179f510b90b4503260679292f46fce00445f67958d3
+  lifecycle: integrated
+- id: name-star
+  type: scene-object
+  path: art/name-star-page1.webp
+  sha256: dddf4f553b14a81ddfe9c27388e59774f1eafa50a153a872ac98531961d0f2fd
+  lifecycle: integrated
+- id: p2-cloud-gate
+  type: scene-object
+  path: art/p2-cloud-gate.webp
+  sha256: bf5573996de9336c792aa1174c3bf77b123e82af1ab1ab5196aae75fe027eb51
+  lifecycle: integrated
+- id: p3-cloud-boat
+  type: scene-object
+  path: art/p3-cloud-boat.webp
+  sha256: 6f09eb97d41e441cd1030a73b3dac90be3bf13400ca9a9ebf23dcafc7f634abd
+  lifecycle: integrated
+- id: p3-home-a
+  type: scene-object
+  path: art/p3-home-a.webp
+  sha256: 615320ae4548494b62a5e49cbf8bcc75ea150e7d46f444ded00c5e7146364b94
+  lifecycle: integrated
+- id: p4-spoon
+  type: scene-object
+  path: art/p4-spoon.webp
+  sha256: c934c74d0fbb589afda9f869a3c7e5c84b1b35844641f11b88f1871568be5d68
+  lifecycle: integrated
+- id: p5-bells
+  type: scene-object
+  path: art/p5-bells.webp
+  sha256: 2cc8adc26b46dda1e055759a1962ce8f8000542586b8c66428430e0282cc74c1
+  lifecycle: integrated
+- id: p5-cloud-blocker
+  type: scene-object
+  path: art/p5-cloud-blocker.webp
+  sha256: 1fa229058481f8b39c2fd61330148a673548bfe02b61115d143fc053b8cb426c
+  lifecycle: integrated
+- id: p5-home-b
+  type: scene-object
+  path: art/p5-home-b.webp
+  sha256: 3005553ef14784ec7529257fe1371c8c172f3b10748a735e1b52c0345d4a5fd8
+  lifecycle: integrated
+- id: p5-home-c
+  type: scene-object
+  path: art/p5-home-c.webp
+  sha256: 041853bcfbc50e4e4f164be0cb6b60b29bde81d019e071ea585699eddee8c4bf
+  lifecycle: integrated
+- id: p8-star-ticket-cutout
+  type: scene-object
+  path: art/p8-star-ticket-cutout.webp
+  sha256: 340e821858011d30f2090add433189a71c922b4b75686c6a43880a0d92827f38
+  lifecycle: integrated
+- id: p10-mama-hug-composite
+  type: scene-object
+  path: art/p10-mama-hug-composite.webp
+  sha256: 8298bc2cae6267a1c06cef878e1e1fb27faacded1423ed7f66bfbaf7fecbfcaa
+  lifecycle: integrated
+- id: window-room
+  type: scene-object
+  path: art/window-room-page6-final.webp
+  sha256: d81760b92633877b5cf2978421ff0bedac61f23d7f9cd55ee7c49b427a33fdbc
+  lifecycle: integrated
+- id: mama-window
+  type: scene-object
+  path: art/mama-window-page6-final.webp
+  sha256: fe80a1a9710b88fe427b504c53853c319202f8dc96c1625557b29e7dc560ab87
   lifecycle: integrated
 - id: xiaoli
   type: hero

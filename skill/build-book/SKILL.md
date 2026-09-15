@@ -224,9 +224,9 @@ story target
 
 ## 阶段 5：剧情动作编译
 
-把 `heroBehavior` 编译成 Three.js 组合，而不是新增图片。
+把 `heroIntent.storyBeats` 编译成 Three.js 组合，而不是新增图片；运行时的动作细节只在 `scenes.js` 维护。
 
-`storySequence` 是可执行计划，不是注释。每个 `on-enter`、`after-narration` 或语义触发项都必须在页面 builder 中注册到一次性/可恢复的调度器，并在真实翻页时执行；`after-narration` 必须绑定 Narrator 的真实结束事件，不能用固定毫秒数替代；页面静态代码里只有数组或字符串而没有调度调用，按 FAIL 处理。
+运行时 `storySequence` 是可执行计划，不是注释；它由 `heroIntent.storyBeats` 编译而来，不回写到 book-spec。每个 `on-enter`、`after-narration` 或语义触发项都必须在页面 builder 中注册到一次性/可恢复的调度器，并在真实翻页时执行；`after-narration` 必须绑定 Narrator 的真实结束事件，不能用固定毫秒数替代；页面静态代码里只有数组或字符串而没有调度调用，按 FAIL 处理。
 
 逐词动效以正文 `{word:objectId/action}` 为主链路：朗读到词时执行动作并产生可观察的视觉变化。主角每个剧情页至少有一个这样的逐词动作或等价的页面序列；配角不强制逐页动作，但如果配角承担当前 beat、正文挂了动作或设计声明了环境响应，动作必须真实可见。每个序列步骤必须有 `visualChange`，不能只播放音效或统一 bounce。
 
@@ -238,7 +238,7 @@ story target
 
 角色布局必须在实际展开书籍的视口检查：关键角色要达到基准书可读尺寸，亲子/配角不能因缩放或 z 轴错误重叠；如果场景有关系线、路径或光束，起点和终点必须绑定已注册对象的可见锚点，不能只绑定一个近似坐标。
 
-所有 `storySequence.target`、语义 target 和 `Diorama.register()` 使用同一精确 `objectId`。构建时必须逐页解析并校验；找不到目标要立即报告 FAIL，禁止静默回退到原点或让动作忽略 target。
+运行时 `storySequence.target`、语义 target 和 `Diorama.register()` 使用同一精确 `objectId`；这些接线细节不复制到 book-spec。构建时必须逐页解析并校验；找不到目标要立即报告 FAIL，禁止静默回退到原点或让动作忽略 target。
 
 典型映射：
 
@@ -406,7 +406,7 @@ ambience-prompt.json
 - scenes.js 可解析。
 - 必需封面/Logo/书架/墙面/Pin/词卡的真实路径和尺寸存在；墙面不回退默认文件。
 - 封面标题为当前语言的真实字符串/文字层、位于顶部安全区且在书架尺寸可读；最后一页不是单独的“完”；选中书本标题不是对象字面量或图像占位。
-- 设计中的每个 `storySequence` 都有运行时执行点和 `visualChange`；主角每个剧情页至少有一个可见剧情动作，配角动作按剧情需要验收；每页角色都有有效 `characterVisualFit`，新增视觉组必须有不可由 Three.js 或已有素材表达的理由。
+- 设计中的每个 `heroIntent.storyBeats` 都有运行时执行点和 `visualChange`；主角每个剧情页至少有一个可见剧情动作，配角动作按剧情需要验收；每页角色都有有效 `characterVisualFit`，新增视觉组必须有不可由 Three.js 或已有素材表达的理由。
 - 没有把 source-only 文件注册为运行时素材。
 - 所有语言正文、页面标题、结尾、Quiz 和点击词均无 malformed marker、原始控制串、提示词或内部 objectId 泄漏。
 - 按 production brief 的有效 `maxRuntimeBytes` 计算去重后的完整运行时依赖闭包；未覆盖时才使用默认 `<=10,000,000` bytes。闭包包含全部支持语言的正文/语音/Quiz、页面运行时和书籍专属 `app/public` 资源；不得只按单语言、manifest 汇总或当前已加载页计数。`source/` 母版/原始生成物/验证证据默认留在工作区或外部 Artifact，并在报告中明确排除出运行时闭包。

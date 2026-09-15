@@ -199,6 +199,156 @@
       "copy": "Painting a quiz clue…",
       "bytes": 21404,
       "sha256": "c17b897fcc0e80284c45dcc7c3cf2f95967c5a8ff29527dc61d383d9fc800d4f"
+    },
+    {
+      "id": "cloud-platform",
+      "file": "cloud-platform-page1.webp",
+      "width": 1742,
+      "height": 648,
+      "cutout": true,
+      "copy": "Page 1 cloud platform raster.",
+      "bytes": 125754,
+      "sha256": "8cb3d45539abd2032b2e02b2f00804d11d28865f45ade7f67fd12386c2608c9f"
+    },
+    {
+      "id": "star-house",
+      "file": "star-house-page1.webp",
+      "width": 1155,
+      "height": 1151,
+      "cutout": true,
+      "copy": "Page 1 star house raster.",
+      "bytes": 178574,
+      "sha256": "847465d6638c3e857adcc179f510b90b4503260679292f46fce00445f67958d3"
+    },
+    {
+      "id": "name-star",
+      "file": "name-star-page1.webp",
+      "width": 1110,
+      "height": 1265,
+      "cutout": true,
+      "copy": "Page 1 name star raster.",
+      "bytes": 63508,
+      "sha256": "dddf4f553b14a81ddfe9c27388e59774f1eafa50a153a872ac98531961d0f2fd"
+    },
+    {
+      "id": "p2-cloud-gate",
+      "file": "p2-cloud-gate.webp",
+      "width": 448,
+      "height": 311,
+      "cutout": true,
+      "copy": "Page 2 cloud gate raster.",
+      "bytes": 86916,
+      "sha256": "bf5573996de9336c792aa1174c3bf77b123e82af1ab1ab5196aae75fe027eb51"
+    },
+    {
+      "id": "p3-cloud-boat",
+      "file": "p3-cloud-boat.webp",
+      "width": 448,
+      "height": 228,
+      "cutout": true,
+      "copy": "Page 3 cloud boat raster.",
+      "bytes": 78570,
+      "sha256": "6f09eb97d41e441cd1030a73b3dac90be3bf13400ca9a9ebf23dcafc7f634abd"
+    },
+    {
+      "id": "p3-home-a",
+      "file": "p3-home-a.webp",
+      "width": 448,
+      "height": 308,
+      "cutout": true,
+      "copy": "Page 3 first home raster.",
+      "bytes": 161130,
+      "sha256": "615320ae4548494b62a5e49cbf8bcc75ea150e7d46f444ded00c5e7146364b94"
+    },
+    {
+      "id": "p4-spoon",
+      "file": "p4-spoon.webp",
+      "width": 448,
+      "height": 375,
+      "cutout": true,
+      "copy": "Page 4 spoon raster.",
+      "bytes": 80210,
+      "sha256": "c934c74d0fbb589afda9f869a3c7e5c84b1b35844641f11b88f1871568be5d68"
+    },
+    {
+      "id": "p5-bells",
+      "file": "p5-bells.webp",
+      "width": 448,
+      "height": 418,
+      "cutout": true,
+      "copy": "Page 5 bells raster.",
+      "bytes": 139670,
+      "sha256": "2cc8adc26b46dda1e055759a1962ce8f8000542586b8c66428430e0282cc74c1"
+    },
+    {
+      "id": "p5-cloud-blocker",
+      "file": "p5-cloud-blocker.webp",
+      "width": 448,
+      "height": 203,
+      "cutout": true,
+      "copy": "Page 5 cloud blocker raster.",
+      "bytes": 63924,
+      "sha256": "1fa229058481f8b39c2fd61330148a673548bfe02b61115d143fc053b8cb426c"
+    },
+    {
+      "id": "p5-home-b",
+      "file": "p5-home-b.webp",
+      "width": 448,
+      "height": 285,
+      "cutout": true,
+      "copy": "Page 5 second home raster.",
+      "bytes": 135780,
+      "sha256": "3005553ef14784ec7529257fe1371c8c172f3b10748a735e1b52c0345d4a5fd8"
+    },
+    {
+      "id": "p5-home-c",
+      "file": "p5-home-c.webp",
+      "width": 448,
+      "height": 336,
+      "cutout": true,
+      "copy": "Page 5 third home raster.",
+      "bytes": 176554,
+      "sha256": "041853bcfbc50e4e4f164be0cb6b60b29bde81d019e071ea585699eddee8c4bf"
+    },
+    {
+      "id": "p8-star-ticket-cutout",
+      "file": "p8-star-ticket-cutout.webp",
+      "width": 348,
+      "height": 244,
+      "cutout": true,
+      "copy": "Page 8 star ticket raster.",
+      "bytes": 41414,
+      "sha256": "340e821858011d30f2090add433189a71c922b4b75686c6a43880a0d92827f38"
+    },
+    {
+      "id": "p10-mama-hug-composite",
+      "file": "p10-mama-hug-composite.webp",
+      "width": 357,
+      "height": 448,
+      "cutout": true,
+      "copy": "Page 10 mama hug composite raster.",
+      "bytes": 159756,
+      "sha256": "8298bc2cae6267a1c06cef878e1e1fb27faacded1423ed7f66bfbaf7fecbfcaa"
+    },
+    {
+      "id": "window-room",
+      "file": "window-room-page6-final.webp",
+      "width": 1216,
+      "height": 1022,
+      "cutout": true,
+      "copy": "Page 6 room foreground raster.",
+      "bytes": 13868,
+      "sha256": "d81760b92633877b5cf2978421ff0bedac61f23d7f9cd55ee7c49b427a33fdbc"
+    },
+    {
+      "id": "mama-window",
+      "file": "mama-window-page6-final.webp",
+      "width": 1216,
+      "height": 1022,
+      "cutout": true,
+      "copy": "Page 6 mama window foreground raster.",
+      "bytes": 87040,
+      "sha256": "fe80a1a9710b88fe427b504c53853c319202f8dc96c1625557b29e7dc560ab87"
     }
   ],
   "provenance": "Runtime art manifest generated from the frozen Xiaoli asset plan; backgrounds are scene cards, role images are transparent cutouts, and quiz images are isolated clues."

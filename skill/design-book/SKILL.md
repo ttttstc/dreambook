@@ -174,7 +174,7 @@ motionProfile:
 
 “1–2 个可动部件、0–1 个替代姿态”只是优先从小集合起步的建议，不是角色视觉组或素材数量上限。若为了生动地表达关键剧情确实需要重新生成原有素材，允许返工；前提是写明剧情状态、参考母版和不可替代原因，并重新做跨页身份一致性检查。
 
-主角是每页动效的硬门槛：只要主角出场，必须在 `storySequence` 或正文语义动作中安排至少一个与本页 beat 对应的可见动作，并写清 `visualChange`。配角不要求全员动作；只有参与剧情推进、被正文标记或承担环境响应的配角才需要少量且有意义的动作。
+主角是每页动效的硬门槛：只要主角出场，必须在 `heroIntent.storyBeats` 中安排至少一个与本页 beat 对应的可见动作意图，并写清 `visualChange`；具体 action、target、trigger 和 durationMs 只在运行时 `scenes.js` 维护。配角不要求全员动作；只有参与剧情推进、被正文标记或承担环境响应的配角才需要少量且有意义的动作。
 
 设计摘要还必须锁定书籍外壳：`coverConcept`、布纹/书脊颜色、内页色和图案、专属书架墙面概念。封面要能用一个主角、一个核心意象和一个世界瞬间说明主题，不把十页剧情堆成海报。
 
@@ -230,12 +230,12 @@ C：学习目标落点 + Quiz + Pin
 2. `emotion`：主角当前情绪。
 3. `text`：页面正文。
 4. `scene`：背景、纸片前景、主角、深度关系。
-5. `heroBehavior`：生命层、剧情层、反馈层。
-6. `semanticActions`：文本词语和对象/动作的映射。
+5. `heroIntent`：生命层、剧情意图和反馈意图。
+6. 运行时 `scenes.js`：把正文标记和设计意图绑定到对象与动作，不在 book-spec 重复维护。
 7. `assetNeeds`：真正需要生产的素材。
 8. `continuity`：上一页结果、本页目标、可观察变化、下一页动机。
 9. `scene.characterVisualFit`：每个出场角色采用哪一组形象、姿态和道具。
-10. `visual.textBeatMap`：正文主要节拍如何驱动文字高亮、镜头焦点、对象动作和前后状态。
+10. `visual.textBeatMap`：正文主要节拍如何驱动文字高亮、镜头焦点和前后可观察状态；对象与动作绑定留在运行时。
 11. `visual.environmentEffects`：光照、阴影、色调、材质、粒子、空气、景深、镜头或路径如何响应剧情节拍。
 12. `scene.richnessPlan`：本页的背景细节、主焦点、支撑对象和深度层如何共同承载剧情。
 
@@ -254,16 +254,13 @@ C：学习目标落点 + Quiz + Pin
     primaryFocus: kite
     textBeatMap:
       - cue: "风筝"
-        target: kite
         focus: object-and-camera
-        action: away
         visualChange: "风筝从手边拉到右上方，主角转身追看"
         before: "风筝还在主角手里"
         after: "风筝飞向草地，下一页需要追踪落点"
     environmentEffects:
       - cue: "风吹起来"
         channel: atmosphere
-        target: wind
         before: "草叶静止，天空明亮"
         peak: "草叶同向倾斜，纸屑掠过前景，风筝线拉紧"
         after: "风势减弱，但风筝的新位置留下线索"
@@ -298,37 +295,21 @@ C：学习目标落点 + Quiz + Pin
         visualGroup: base-running
         pose: leaning-forward
         props: []
-  heroBehavior:
+  heroIntent:
     idle: [soft-breath, blink, tail-sway]
-    storySequence:
+    storyBeats:
       - id: look-at-kite
-        action: lookAt
-        target: kite
-        trigger: on-enter
-        durationMs: 700
+        visualChange: "主角先转向风筝，确认下一条线索"
       - id: lean-forward
-        action: lean
-        target: null
-        trigger: after-narration
-        durationMs: 500
+        visualChange: "主角身体前倾，准备追上风筝"
       - id: small-step
-        action: moveTo
-        target: grass
-        trigger: after-narration
-        durationMs: 900
+        visualChange: "主角从原地迈向草地"
     environmentResponses:
       - wind:body-lean
       - wind:tail-follow
     interactions:
       - tap:small-hop
       - tap:look-at-kite
-  semanticActions:
-    - word: wind
-      target: wind
-      action: gust
-    - word: chase
-      target: hero
-      action: run
   assetNeeds:
     - meadow-sky
     - grass
@@ -516,7 +497,7 @@ acceptance:
 
 ```yaml
 changed:
-  - path: pages[3].heroBehavior
+  - path: pages[3].heroIntent
     reason: ...
 invalidates:
   - asset: ...

@@ -179,7 +179,7 @@ D：语音 + 本地化 + Quiz + Pin
 - 点击/朗读触发时调用正确对象。
 - 目标使用同一精确 `objectId`，不可通过未声明别名、空对象或原点回退蒙混通过。
 - 已声明的动作必须有可观察的视觉变化；纯音效或与剧情无关的统一 bounce 不能作为 PASS。
-- `textBeatMap` 每条映射的 cue、target、focus、action、before/after 都能在当前页面找到对应注册对象和执行点；找不到、只记录在 YAML 没有执行，按 blocker 路由回 build。
+- `textBeatMap` 每条映射的 cue、focus、visualChange、before/after 都能在当前页面找到对应的运行时聚焦与动作结果；对象 target、action 和执行点只从 `scenes.js` 验证，不在 YAML 重复维护；找不到或只记录在 YAML 没有执行，按 blocker 路由回 build。
 - 动作不会使场景进入不可恢复坏状态。
 - `lookAt/watch/hold` 不会把角色移动到目标上造成重叠；关系线、路径和光束能随注册对象移动并落到可见锚点。
 

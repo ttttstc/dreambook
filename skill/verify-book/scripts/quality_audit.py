@@ -205,6 +205,29 @@ def effective_runtime_budget(book_dir: Path) -> int:
     return budget
 
 
+def manifest_asset_path(asset: dict[str, Any]) -> str:
+    """Read the compact manifest path while keeping legacy manifests readable."""
+    raw_path = asset.get("path")
+    if raw_path:
+        return str(raw_path)
+    return str((asset.get("output") or {}).get("path") or "")
+
+
+def manifest_alignment(manifest: dict[str, Any]) -> dict[str, Any]:
+    """Read the compact generation alignment, with a legacy fallback."""
+    generation = manifest.get("generation") or {}
+    return generation.get("alignment") or (manifest.get("providers") or {}).get("alignment") or {}
+
+
+def referenced_scene_asset_ids(scenes_source: str) -> set[str]:
+    """Collect literal and simple selector-based art IDs used by scene helpers."""
+    ids = set(re.findall(r"\b(?:sceneCard|pageAssetCard|localSceneCard)\(\s*d,\s*['\"]([^'\"]+)", scenes_source))
+    ids.update(re.findall(r"\baddPageHome\(\s*d,\s*['\"][^'\"]+['\"]\s*,\s*['\"]([^'\"]+)", scenes_source))
+    for expression in re.findall(r"\bassetId\s*=\s*([^;\n]+)", scenes_source):
+        ids.update(re.findall(r"['\"]([A-Za-z0-9_-]+)['\"]", expression))
+    return ids
+
+
 def runtime_dependency_closure(
     book_dir: Path,
     app_root: Path,
@@ -279,7 +302,7 @@ def runtime_dependency_closure(
             continue
         if item.get("type") == "word-card-source":
             continue
-        raw_output = (item.get("output") or {}).get("path")
+        raw_output = manifest_asset_path(item)
         if raw_output:
             output_path = resolve_output(book_dir, app_root, str(raw_output))
             try:
@@ -542,7 +565,31 @@ def audit(args: argparse.Namespace) -> dict[str, Any]:
                     '故事缺少足够的节拍与转折证据，无法证明内容有线索、行动、阻碍和结果变化',
                     '补充至少五个可复述 beat 和两个 turningPoints，并让页面 continuity/textBeatMap 逐项承接',
                     ['story-beat-quality', 'story-continuity'])
-    code_strings = set(re.findall(r"[\"']([A-Za-z][A-Za-z0-9_-]*)[\"']", scenes_source))
+    scene_asset_ids = referenced_scene_asset_ids(scenes_source)
+    declared_scene_ids = {str(asset_id) for asset_id in raster_scene_assets}
+    available_scene_ids = set(art_files) | declared_scene_ids
+    for asset_id in sorted(scene_asset_ids - available_scene_ids):
+        add_finding(
+            findings,
+            "assets",
+            f"scenes.js:sceneAsset:{asset_id}",
+            "blocker",
+            f"场景代码引用的资源 ID {asset_id!r} 未在 art/manifest.json 或 story.sceneAssets 中登记",
+            "为该 ID 提供真实 PNG/JPG/WebP 文件，并在 art/manifest.json 或 story.sceneAssets 中登记同一 ID",
+            ["asset-completeness", "raster-asset-boundary"],
+        )
+    for asset_id in sorted(scene_asset_ids & set(art_files)):
+        asset_path = book_dir / "art" / art_files[asset_id]
+        if not asset_path.is_file():
+            add_finding(
+                findings,
+                "assets",
+                f"art/manifest.json:{asset_id}",
+                "blocker",
+                f"场景资源 ID {asset_id!r} 已登记但文件不存在",
+                "补齐 manifest 指向的真实 PNG/JPG/WebP 文件，或删除错误的运行时引用",
+                ["asset-completeness", "raster-asset-boundary"],
+            )
     for page in pages:
         if not isinstance(page, dict):
             continue
@@ -557,7 +604,7 @@ def audit(args: argparse.Namespace) -> dict[str, Any]:
         if not visual.get('primaryFocus') or not text_map:
             add_finding(findings, 'design', f'pages[{number}].visual', 'blocker',
                         '页面没有主焦点或文字—焦点—动效映射',
-                        '补充 primaryFocus 和每个主要叙事节拍的 textBeatMap，写明 cue、target、focus、action、before、after',
+                        '补充 primaryFocus 和每个主要叙事节拍的 textBeatMap，写明 cue、focus、before、after 和 visualChange',
                         ['text-focus-motion-coherence'])
         for map_index, beat in enumerate(text_map, start=1):
             if not isinstance(beat, dict) or not all(beat.get(key) for key in ('cue', 'focus', 'visualChange', 'before', 'after')):
@@ -565,16 +612,6 @@ def audit(args: argparse.Namespace) -> dict[str, Any]:
                             '文字节拍映射缺少 cue/focus/visualChange/before/after',
                             '补齐文字读到时的焦点、动作和前后状态', ['text-focus-motion-coherence'])
                 continue
-            target = beat.get('target')
-            if target and str(target) not in code_strings:
-                add_finding(findings, 'build', f'pages[{number}].visual.textBeatMap[{map_index}].target', 'blocker',
-                            f'textBeatMap target {target!r} 未在运行时代码中出现',
-                            '注册同一精确 objectId，并让朗读/点击都调用对应动作', ['text-focus-motion-coherence', 'semantic-actions'])
-            action = beat.get('action')
-            if action and str(action) not in scenes_source:
-                add_finding(findings, 'build', f'pages[{number}].visual.textBeatMap[{map_index}].action', 'major',
-                            f'textBeatMap action {action!r} 没有运行时执行证据',
-                            '在当前页注册可观察动作，不能只在设计文件声明', ['text-focus-motion-coherence'])
         effects = visual.get('environmentEffects') or []
         if not effects:
             add_finding(findings, 'design', f'pages[{number}].visual.environmentEffects', 'blocker',
@@ -591,11 +628,6 @@ def audit(args: argparse.Namespace) -> dict[str, Any]:
                 add_finding(findings, 'design', f'pages[{number}].visual.environmentEffects[{effect_index}].channel', 'major',
                             f'未识别的环境效果通道 {effect.get("channel")!r}',
                             '改用 lighting/shadow/tint/material/particle/atmosphere/depth/camera/path', ['text-focus-motion-coherence'])
-            target = effect.get('target')
-            if target and str(target) not in code_strings:
-                add_finding(findings, 'build', f'pages[{number}].visual.environmentEffects[{effect_index}].target', 'blocker',
-                            f'环境效果 target {target!r} 未在运行时代码中出现',
-                            '注册精确目标或把效果绑定到已存在的场景环境对象', ['text-focus-motion-coherence'])
         richness = scene.get('richnessPlan') or {}
         if not richness.get('backgroundDetail') or not richness.get('focalObject') or not richness.get('depthLayers') or not richness.get('supportingObjects'):
             add_finding(findings, 'design', f'pages[{number}].scene.richnessPlan', 'blocker',
@@ -607,30 +639,16 @@ def audit(args: argparse.Namespace) -> dict[str, Any]:
         constraints = scene.get("backgroundConstraints") or {}
         if scene and not constraints:
             add_finding(findings, "design", f"pages[{number}].scene.backgroundConstraints", "major", "页面未声明背景比例、安全区和烘焙对象边界", "补齐 backgroundConstraints 并确认交互前景独立分层", ["asset-style-and-plot-fit"])
-        behavior = page.get("heroBehavior") or {}
-        sequence = behavior.get("storySequence") or []
+        intent = page.get("heroIntent") or page.get("heroBehavior") or {}
+        sequence = intent.get("storyBeats") or intent.get("storySequence") or []
         if hero_present and not sequence and not page.get('semanticActions'):
-            add_finding(findings, "design", f"pages[{number}].heroBehavior.storySequence", "major", "主角出场页没有可执行剧情动作", "为主角安排至少一个与本页 beat 对应的可见动作", ["hero-aliveness"])
+            add_finding(findings, "design", f"pages[{number}].heroIntent.storyBeats", "major", "主角出场页没有剧情节拍意图", "为主角安排至少一个与本页 beat 对应的可见动作，并写清 visualChange", ["hero-aliveness"])
         for step_index, step in enumerate(sequence, start=1):
             if not isinstance(step, dict):
                 continue
-            location = f"pages[{number}].heroBehavior.storySequence[{step_index}]"
+            location = f"pages[{number}].heroIntent.storyBeats[{step_index}]"
             if not step.get("visualChange"):
                 add_finding(findings, "design", f"{location}.visualChange", "major", "序列步骤没有写可观察的画面变化", "写清角色或环境将如何移动、变姿态、显隐或改变状态", ["hero-aliveness"])
-            action = str(step.get("action", ""))
-            if not action:
-                add_finding(findings, 'design', f'{location}.action', 'major', '剧情动作名称缺失', '声明动作并在当前页触发验证', ['hero-aliveness'])
-            target = step.get("target")
-            if not target and action in {'moveTo', 'lookAt', 'watch', 'follow'}:
-                add_finding(findings, "build", f"{location}.target", "major", "剧情动作没有精确 objectId target", "将 target 指向当前页面已注册的运行时对象；状态值单独放入 state", ["hero-aliveness"])
-            elif target and str(target) not in code_strings:
-                add_finding(findings, "build", f"{location}.target", "major", f"target {target!r} 没有在页面运行时代码中出现", "统一 book-spec、语义标记和 Diorama 注册所使用的精确 objectId", ["hero-aliveness"])
-        for action_index, item in enumerate(page.get("semanticActions") or [], start=1):
-            if not isinstance(item, dict):
-                continue
-            target = str(item.get("target", ""))
-            if not target or target not in code_strings:
-                add_finding(findings, "build", f"pages[{number}].semanticActions[{action_index}].target", "major", f"语义动作 target {target!r} 未在运行时代码中出现", "把语义 target 改成当前页面实际注册的 objectId，并在浏览器中复验动作", ["hero-aliveness"])
 
     for character in characters:
         budget = character.get("assetBudget") or {}
@@ -640,8 +658,11 @@ def audit(args: argparse.Namespace) -> dict[str, Any]:
             if not isinstance(group, dict) or not group.get("assetIds"):
                 add_finding(findings, "design", f"characters[{character.get('id', 'unknown')}].visualGroups", "major", "视觉组缺少可执行 assetIds", "按剧情状态绑定实际角色素材；能由 Three.js 表达的状态不额外生成图", ["asset-style-and-plot-fit"])
 
-    needs_narration_end = any(step.get('trigger') == 'after-narration' for p in pages for step in (p.get('heroBehavior') or {}).get('storySequence', []))
-    if needs_narration_end and scenes_path.is_file() and "onNarrationEnd" not in scenes_source:
+    shared_scenes_path = app_root / "src" / "scenes.js"
+    shared_scenes_source = shared_scenes_path.read_text(encoding="utf-8") if shared_scenes_path.is_file() else ""
+    runtime_scenes_source = f"{scenes_source}\n{shared_scenes_source}"
+    needs_narration_end = "after-narration" in scenes_source or "onNarrationEnd" in scenes_source
+    if needs_narration_end and scenes_path.is_file() and "onNarrationEnd" not in runtime_scenes_source:
         add_finding(findings, "build", "scenes.js:onNarrationEnd", "major", "页面序列没有绑定真实旁白结束事件", "用 Diorama.onNarrationEnd 接入 Narrator 完成事件，不能只用固定延时", ["hero-aliveness", "voice-language-pace-and-leakage"])
     main_source_path = app_root / "src" / "main.js"
     main_source = main_source_path.read_text(encoding="utf-8") if main_source_path.is_file() else ""
@@ -736,29 +757,31 @@ def audit(args: argparse.Namespace) -> dict[str, Any]:
                 continue
             asset_type = asset.get("type")
             if asset_type == "pin":
-                if not (asset.get("visualSystem") or (asset.get("source") or {}).get("visualSystem")):
-                    add_finding(findings, "assets", f"manifest:{asset.get('id')}", "major", "Pin 条目没有 visualSystem 证据", "记录基准 Pin、主图/strip 派生关系和剧情用途", ["asset-style-and-plot-fit"])
-                if not (asset.get("plotUse") or (asset.get("source") or {}).get("plotUse")):
-                    add_finding(findings, "assets", f"manifest:{asset.get('id')}", "major", "Pin 条目没有 plotUse 证据", "记录获取页、角色视觉组、姿态和道具", ["asset-style-and-plot-fit"])
-            output = asset.get("output") or {}
-            raw_output = output.get("path")
+                if "visualSystem" in asset or "source" in asset:
+                    if not (asset.get("visualSystem") or (asset.get("source") or {}).get("visualSystem")):
+                        add_finding(findings, "assets", f"manifest:{asset.get('id')}", "major", "Pin 条目没有 visualSystem 证据", "记录基准 Pin、主图/strip 派生关系和剧情用途", ["asset-style-and-plot-fit"])
+                    if not (asset.get("plotUse") or (asset.get("source") or {}).get("plotUse")):
+                        add_finding(findings, "assets", f"manifest:{asset.get('id')}", "major", "Pin 条目没有 plotUse 证据", "记录获取页、角色视觉组、姿态和道具", ["asset-style-and-plot-fit"])
+            raw_output = manifest_asset_path(asset)
             if raw_output:
                 output_path = resolve_output(book_dir, app_root, str(raw_output))
                 if not output_path.is_file() and asset_type not in {"wall", "wall-normal"}:
                     add_finding(findings, "assets", str(raw_output), "major", "manifest 输出路径不存在", "修正路径或补齐真实输出文件", ["asset-completeness"])
 
-    alignment = (manifest.get("providers") or {}).get("alignment") if isinstance(manifest, dict) else {}
+    alignment = manifest_alignment(manifest) if isinstance(manifest, dict) else {}
     actual_alignment = str((alignment or {}).get("actual", ""))
     if "energy" in actual_alignment.lower() or "equal-duration" in actual_alignment.lower():
-        add_finding(findings, "verify", "providers.alignment.actual", "major", f"当前时间轴是降级对齐：{actual_alignment}", "优先使用本地 Whisper 或可靠词级时间戳并记录证据", ["voice-language-pace-and-leakage"])
+        add_finding(findings, "verify", "generation.alignment.actual", "major", f"当前时间轴是降级对齐：{actual_alignment}", "优先使用本地 Whisper 或可靠词级时间戳并记录证据", ["voice-language-pace-and-leakage"])
     voice_validation_path = book_dir / "source" / "voice-validation.json"
-    voice_validation = load_data(voice_validation_path) if voice_validation_path.is_file() else {}
+    verification_ref = str((((manifest.get("provenance") or {}).get("external") or {}).get("verification")) or "external Artifact") if isinstance(manifest, dict) else "external Artifact"
     if not voice_validation_path.is_file():
-        add_finding(findings, "verify", "source/voice-validation.json", "major", "没有本地 ASR/人工听读核验记录", "生成逐页文本一致性、提示词泄漏和听感抽查证据", ["voice-language-pace-and-leakage"])
-    elif voice_validation.get("asrStatus") not in {'PASS', 'PASS_WITH_ASR_VARIANTS'} or voice_validation.get("storyNonExact") or voice_validation.get("promptLeakage") or voice_validation.get("missing"):
-        add_finding(findings, "verify", "source/voice-validation.json", "major", f"语音核验未通过：status={voice_validation.get('asrStatus')}，错读/漏读={len(voice_validation.get('storyNonExact') or [])}，泄漏={len(voice_validation.get('promptLeakage') or [])}", "只重生成失败音频并重新做 ASR、时间轴和人耳抽查；ASR 可记录发音等价变体，但不能忽略结构性缺词", ["voice-language-pace-and-leakage"])
-    if voice_validation.get("inputContract", {}).get("status") != "PASS":
-        add_finding(findings, "verify", "source/voice-validation.json:inputContract", "major", "没有证明 TTS 输入来自最终显示正文且与 prompt 分离", "从最终 JSON 生成清理后的语音输入，并保留输入来源/标记剥离证据", ["voice-language-pace-and-leakage"])
+        add_finding(findings, "verify", verification_ref, "review", "当前工作树未挂载本地 ASR/人工听读核验记录，需从外部 Artifact 加载证据；不能据此声明语音已验收", "加载 external Artifact 的逐页文本一致性、提示词泄漏和听感抽查证据后再判定 READY", ["voice-language-pace-and-leakage"])
+    else:
+        voice_validation = load_data(voice_validation_path)
+        if voice_validation.get("asrStatus") not in {'PASS', 'PASS_WITH_ASR_VARIANTS'} or voice_validation.get("storyNonExact") or voice_validation.get("promptLeakage") or voice_validation.get("missing"):
+            add_finding(findings, "verify", "source/voice-validation.json", "major", f"语音核验未通过：status={voice_validation.get('asrStatus')}，错读/漏读={len(voice_validation.get('storyNonExact') or [])}，泄漏={len(voice_validation.get('promptLeakage') or [])}", "只重生成失败音频并重新做 ASR、时间轴和人耳抽查；ASR 可记录发音等价变体，但不能忽略结构性缺词", ["voice-language-pace-and-leakage"])
+        if voice_validation.get("inputContract", {}).get("status") != "PASS":
+            add_finding(findings, "verify", "source/voice-validation.json:inputContract", "major", "没有证明 TTS 输入来自最终显示正文且与 prompt 分离", "从最终 JSON 生成清理后的语音输入，并保留输入来源/标记剥离证据", ["voice-language-pace-and-leakage"])
     narration = spec.get("narration") or {}
     reference = narration.get("voiceReference") or {}
     if not reference.get("transcript"):

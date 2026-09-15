@@ -3,7 +3,18 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 from pathlib import Path
 
-from quality_audit import check_runtime_parser, clean_text, marker_issues, merged_quiz, load_data, runtime_dependency_closure, timing_issue, whole_book_rate
+from quality_audit import (
+    check_runtime_parser,
+    clean_text,
+    load_data,
+    manifest_alignment,
+    manifest_asset_path,
+    marker_issues,
+    merged_quiz,
+    runtime_dependency_closure,
+    timing_issue,
+    whole_book_rate,
+)
 
 
 class ReferenceContracts(unittest.TestCase):
@@ -92,6 +103,7 @@ class ReferenceContracts(unittest.TestCase):
                 book, app, manifest, {},
                 {'cards': [{'id': 'scene', 'file': 'scene.webp'}]},
                 {'folder': 'words/cards', 'format': 'webp', 'cards': ['fox']},
+                10_000_000,
             )
             self.assertEqual(result['bytes'], sum(range(1, 10)))
             self.assertEqual(result['fileCount'], 9)
@@ -100,6 +112,15 @@ class ReferenceContracts(unittest.TestCase):
             self.assertIn('app/books/book/lang/fr.json', paths)
             self.assertIn('app/public/bookmarks/book.png', paths)
             self.assertEqual(sum(1 for entry in result['files'] if entry['path'].endswith('scene.webp')), 1)
+
+    def test_compact_manifest_contract(self):
+        manifest = {
+            'generation': {'alignment': {'provider': 'local-whisper', 'actual': 'word-timestamps'}},
+        }
+        self.assertEqual(manifest_asset_path({'path': 'art/hero.webp'}), 'art/hero.webp')
+        self.assertEqual(manifest_asset_path({'output': {'path': 'art/legacy.webp'}}), 'art/legacy.webp')
+        self.assertEqual(manifest_alignment(manifest)['actual'], 'word-timestamps')
+        self.assertEqual(manifest_alignment({'providers': {'alignment': {'actual': 'legacy'}}})['actual'], 'legacy')
 
 
 if __name__ == '__main__':

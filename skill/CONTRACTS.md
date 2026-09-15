@@ -195,16 +195,13 @@ pages:
       primaryFocus: string|null
       textBeatMap:
         - cue: string
-          target: string|null
           focus: word|object|camera|scene
-          action: string|null
           visualChange: string
           before: string
           after: string
       environmentEffects:
         - cue: string
           channel: lighting|shadow|tint|material|particle|atmosphere|depth|camera|path
-          target: string|null
           before: string
           peak: string
           after: string
@@ -235,19 +232,13 @@ pages:
         safeZones: []
         bakedInteractiveObjects: []
       characterVisualFit: []
-    heroBehavior:
+    heroIntent:
       idle: []
-      storySequence:
+      storyBeats:
         - id: string
-          action: string
-          target: string|null
-          state: optional action state when target is the acting object
-          trigger: on-enter|after-narration|semantic|interaction
-          durationMs: null
           visualChange: string
       environmentResponses: []
       interactions: []
-    semanticActions: []
     assetNeeds: []
 
 quiz:
@@ -299,53 +290,54 @@ acceptance:
 ```yaml
 schemaVersion: dreambook-assets/v1
 bookId: string
+generatedAt: string
 productionBrief:
   path: .dreambook/production-brief.yaml
-  revision: string
   maxRuntimeBytes: 10000000
-  acceptanceScope: full-book|page-range|single-page
-release:
-  lifecycle: candidate|generated|integrated|verified
-  runtimeRevision: string|null
-  runtimeHash: string|null
+generation:
+  image: {provider: string, model: string, promptRefs: []}
+  tts: {provider: string, model: string, promptRef: string}
+  alignment: {provider: string, actual: string}
+  soundDesign: {musicPrompt: string, ambiencePrompt: string}
+provenance:
+  artifactRoot: string
+  external:
+    generation: string
+    verification: string
+    reports: string
+  notes: string
 assets:
   - id: string
-    type: hero|background|cutout|cover|logo|wall|wall-normal|word-card|bookmark|pin|voice|quiz-voice|music|ambience|prompt
-    language: en|zh|ja|fr|es|null
-    usedBy: []
-    source:
-      provider: string
-      model: string|null
-      promptRef: string|null
-      referenceAssets: []
-      jobId: string|null
-    processing:
-      removeBackground: false
-      alphaTrim: false
-      resize: null
-      format: string
-    output:
-      path: string
-      width: null
-      height: null
-      sha256: string|null
-    validation:
-      status: ready|failed|skipped
-      lifecycle: candidate|generated|integrated|verified
-      selfCheck: PASS|FAIL|DEGRADED
-      repairAttempts: 0
-      checks: []
-      evidence: []
-      notes: []
-    visualSystem:
-      directionId: string
-      directionRevision: string
-      referenceBookIds: []
-      style: string
-    plotUse:
-      pages: []
-      state: string
-      props: []
+    type: hero|background|cutout|scene-object|cover|logo|wall|wall-normal|word-card|bookmark|pin|voice|quiz-voice|music|ambience
+    path: string
+    sha256: string
+    lifecycle: integrated|verified
+```
+
+源母版、候选图、逐次处理、完整验证报告和提示词输入不进入这个紧凑运行时清单；它们放在工作区或外部 Artifact，并由 `provenance.external`、run ID 和 SHA256 追溯。运行时读取的是资产条目的顶层 `path`，旧版 `output.path` 只作为迁移兼容。
+
+完整生产记录可在外部 Artifact 中保留，例如：
+
+```yaml
+asset:
+  id: string
+  source:
+    provider: string
+    model: string|null
+    promptRef: string|null
+    referenceAssets: []
+    jobId: string|null
+  processing:
+    removeBackground: false
+    alphaTrim: false
+    resize: null
+    format: string
+  output:
+    path: string
+    width: null
+    height: null
+    sha256: string|null
+  validation: {status: ready|failed|skipped, selfCheck: PASS|FAIL|DEGRADED, evidence: []}
 ```
 
 ## 2. 内容与角色合同
@@ -703,8 +695,8 @@ kick(x,y,z)
 - 配角只在参与当前剧情推进、被正文语义标记或被页面 `environmentResponses` 声明时要求动作；不要求所有配角每页都动。
 - 已声明的语义动作必须造成可观察的视觉变化；只有音效或无关的统一 bounce 不能作为剧情动作 PASS。
 - 主角存在基础生命感，且不过度堆效果。
-- 每页 `storySequence` 已在页面入场或真实旁白结束等指定触发点执行，不只是写在设计文件里；`after-narration` 不得用固定时长冒充音频事件。
-- 所有 `storySequence.target`、语义动作 target 和运行时注册对象使用同一精确 `objectId`；找不到 target 必须 FAIL，不得静默回退到原点。
+- 每页 `heroIntent.storyBeats` 都必须在运行时有对应的可见动作；触发点、动作函数、精确 `objectId` 和 `durationMs` 只写在 `scenes.js`，不在设计事实源重复维护。真实旁白结束必须使用 Narrator 事件，不能用固定时长冒充音频事件。
+- 运行时动作的 target 和注册对象使用同一精确 `objectId`；找不到 target 必须 FAIL，不得静默回退到原点。
 - 点击/拖拽/文本语义动作可以正确触发目标对象。
 - 封面、书架封面、书壳主题和 hover 墙面均完整且视觉一致。
 - 书架 hover 能正确加载 `<book-id>` 专属墙面及其材质效果。
@@ -731,7 +723,7 @@ kick(x,y,z)
 - ASR 差异逐条保留原转写与复核依据，禁止为了 PASS 调低阈值、扩大规范化或添加静音掩盖快读。听读缺失为 NOT VERIFIED；标准发音、轻柔声音无法由相似度证明。
 - 自动脚本只签发静态范围的 PASS；整书 READY 需要当前修订下故事、原图/实际视口、动作前后态、各语言听读、点击词、Quiz、书签与 Pin 的真实证据。不存在通过平均分抵消关键失败的规则。
 - 发布前必须按 production brief 的有效 `maxRuntimeBytes` 计算去重后的实际运行时依赖闭包；未覆盖时默认小于等于 `10,000,000` bytes。闭包至少包含全部支持语言的正文/语音/Quiz、书籍专属 `app/public` 资源、页面运行时和已登记输出，不能只加总一个语言或只读取 manifest 汇总。`source/` 下的母版、原始生成物和验证证据不属于运行时闭包；它们按版本化与归档边界留在工作区或外部 Artifact，并在报告中明确列为排除项。
-- 每页的 `textBeatMap` 必须把正文中的主要叙事节拍映射到精确目标、聚焦方式、触发动作和前后状态；朗读、点击和自读复用同一映射。单纯给词加亮、播放音效或统一 bounce 不算文字—动效联动。
+- 每页的 `textBeatMap` 只记录正文节拍、聚焦方式、可观察变化和前后状态；运行时用同一页的代码把这些设计意图接到动作与对象。朗读、点击和自读复用同一运行时映射，单纯给词加亮、播放音效或统一 bounce 不算文字—动效联动。
 - 每页必须有一个主焦点和有限的次焦点。聚焦顺序跟随文字叙事，镜头、文字高亮和对象状态不能互相争夺；聚焦结束后要留下可观察结果。没有焦点计划的页面不得进入正式素材生产。
 - “场景生动”按剧情角色覆盖验收：背景空间 + 主角 + 当前剧情对象 + 至少一个有意义的支撑/深度层；关键页另需一个可触发的环境或配角响应。没有这些角色的页面必须在 design 中解释原因，不能用粒子数量替代。
 - 搜索/选择类故事要在 `story.arc` 或页面 beat 中安排不同类型的推进（线索、尝试、阻碍或误导、帮助者、揭示/选择、结果）；连续两页不能只是换背景重复“看/听/等待”。每个新增信息必须改变目标、位置、关系或下一页问题。
