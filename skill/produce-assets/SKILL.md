@@ -6,6 +6,8 @@ description: |
 
 # produce-assets
 
+阶段放行只按 [生产门禁](../verify-book/references/stage-gates.md) 执行；状态与证据规则不在本阶段重复定义。
+
 制书前按 [检视执行指南](../verify-book/references/inspection-playbook.md) 第 1–2 节确定参考与阶段出口；本阶段自检使用第 3–4 节的对应案例及证据规则。维护本 Skill 时执行第 5 节反例演练。
 
 开始前读取 `../CONTRACTS.md`。
@@ -152,7 +154,7 @@ app/public/textures/walls/<book-id>-normal.jpg
   ├─ 词卡 ───────────────────────────┤
   └─ 音乐/环境音 Prompt ─────────────┤
                                         ↓
-                      单资产加工 + 验收 + ready
+                      单资产加工 + 自检 + generated
                                         ↓
                       封面/Pin 等依赖复用资产派生
 ```
@@ -459,7 +461,7 @@ audio/ambience-prompt.json
 
 若生成并接入最终音乐/环境音，必须做页面情绪和剧情对应的听感抽检；“能播放”不等于合格，错误配乐应返工或回退到明确 fallback。
 
-若生成最终音频，除 Prompt 外还必须记录：实际 provider/model、输出格式与时长、循环边界、响度/峰值检查、是否含语音，以及对应页面或场景。运行时只注册存在且 `validation.status: ready` 的文件；否则使用明确 fallback。
+若生成最终音频，除 Prompt 外还必须记录：实际 provider/model、输出格式与时长、循环边界、响度/峰值检查、是否含语音，以及对应页面或场景。运行时只注册存在且 `lifecycle: generated` 或后续状态且已通过 generated 门禁的文件；否则使用明确 fallback。
 
 ## 阶段 11：格式加工与优化
 
@@ -489,7 +491,7 @@ audio/ambience-prompt.json
 - 语音是否与清理后的正文逐页一致，发音标准清晰，声音轻柔稳定，时间轴可用。
 - 当前语言的封面标题、收藏 Pin、对象点击词和 Quiz 文案是否没有英文或内部对象名泄漏。
 
-失败时只返工失败资产及其直接派生物，完成后再次自检。自检通过才允许返回 `asset-result.status: ready`，且仍须有 `integrated`/`verified` 证据；相同根因做两次机械修复仍失败或生成能力不可用时，改变方法或返回 `failed`/`DEGRADED` 和证据，不得伪装为 ready。
+失败时只返工失败资产及其直接派生物，完成后再次自检。自检与 generated 门禁通过后返回 `asset-result.status: generated`，由构建接入后再核验 integrated/verified；相同根因做两次机械修复仍失败或生成能力不可用时，改变方法或返回 `failed`/`DEGRADED` 和证据，不得伪装为 ready。
 
 ## 阶段 12：素材验收
 

@@ -1,6 +1,7 @@
 schemaVersion: dreambook-assets/v1
 bookId: example-book
 generatedAt: null
+specSha256: null # SHA256 of frozen source/book-spec.yaml
 productionBrief:
   path: .dreambook/production-brief.yaml
   maxRuntimeBytes: 10000000
@@ -27,6 +28,7 @@ provenance:
     reports: artifact://dreambook/example-book/reports/
   notes: Source masters, candidates, screenshots and full reports stay in the worktree or external Artifact.
 assets: []
-# Keep only final runtime outputs here. Each entry carries a top-level path and
-# SHA256; complete provider, processing and verification records stay external.
-# Supported lifecycle values: integrated | verified.
+# Working entries: generated | integrated | verified; publish integrated/verified only.
+# Entry: id/type/path/sha256/lifecycle/artDirectionId/source/selfCheck, optional pages/required.
+# source: actual provider/model/promptRef. selfCheck: {path, sha256}.
+# Full evidence contract: ../../verify-book/references/stage-gates.md.
