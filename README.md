@@ -15,7 +15,6 @@ DreamBook 是一个互动绘本项目。
 有的故事适合安静的月光和纸张纹理，有的适合鲜艳的节日色彩，有的应该像一张旅行明信片，还有的应该像打开一座漂浮在云上的小剧场。DreamBook 不追求让所有书拥有统一的“产品模板”，而是希望每次打开一本新书，都有一点真正进入另一个世界的感觉。
 
 <p align="center">
-  <img src="./app/books/xiao-li-chooses-mama/art/choice-board.webp" alt="DreamBook 不同艺术方向示例" width="48%" />
   <img src="./app/books/xiao-li-chooses-mama/art/cover-shelf.webp" alt="DreamBook 绘本封面示例" width="32%" />
 </p>
 
