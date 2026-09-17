@@ -32,6 +32,18 @@ description: |
 
 `severity: review` 是单页节奏预警，只有预警时脚本返回 `REVIEW_REQUIRED`。父 Agent 在最终证据中记录逐页复听、输入音频哈希及接受/返工理由；不篡改静态报告或把预警静默当 PASS。全书/页中位默认 ±15% 仍为静态门槛。
 
+有无外部专家 Skill 使用同一套 PASS/FAIL、`NOT VERIFIED`/`DEGRADED` 和 READY 标准。外部 Skill 缺失只触发构建阶段的自主实现回退；GPT Image 2.5、TTS、真实浏览器或其他必需工具/验收环境不可用时，仍按对应 finding 处理，不能以“没有外部 Skill”跳过。存在程序化视觉效果时，验收还要检查共享合同要求的生命周期、剧情意义、可见性、暂停/恢复、`reducedMotion`、移动性能和正文/主角遮挡；复杂效果或高风险代表页缺少有效性能证据时不能 PASS。
+
+外部 Skill 的五场景演练只用于确认流程预期，不能替代真实行为或端到端证据：
+
+- 当前已安装或已可访问且匹配：按需读取并只生成 Dreambook 自有实现，不产生外部运行时依赖。
+- 未安装或无匹配：不下载、不联网拉取、不提示用户安装，直接自主实现。
+- 建议与 Dreambook 合同冲突：忽略冲突部分，产品语义、性能预算和验收标准保持不变。
+- Skill 读取失败：记录 warning，继续自主实现，验收标准不下降。
+- 已有 Runtime 足够：直接复用并停止外部检索，不为使用专家 Skill 重写已有原语。
+
+同一 `book-spec` 在有/无外部 Skill 时，剧情语义和验收标准必须相同；两条代表页是否通过必须由当前修订的真实浏览器、动作、移动性能和听读证据证明，未执行只能标记 `NOT VERIFIED`/`DEGRADED`。
+
 ## 输入
 
 - `book-spec`
@@ -94,6 +106,8 @@ python skill/verify-book/scripts/quality_audit.py `
 6. 获取并打开收藏 Pin，确认主图和 strip 与前三本的徽章视觉系统一致，且所用角色姿态/道具符合获取页剧情。
 7. 对带内部窗洞/帘幕/镂空的代表素材查看母版对照和三底色 contrast sheet；触发相关遮挡动作，确认内部结构保真且窗外尾腿等不应像素没有出现。若实现使用局部 assembly，首帧/峰值/收束态位置必须一致。
 8. 对拿取/承托/拥抱动作重复触发并前后翻页，确认道具可读、不遮脸、状态复位且无重复奖励；同时按 production brief 核对有效运行时依赖预算（未覆盖时 `<=10,000,000` bytes），母版仍在 source。
+9. 对存在的程序化视觉效果检查其 `owner`、`meaning`、`trigger`、`duration`、`stop/cleanup`、`budget`、`visibility`、`pause/resume` 和 `reducedMotion`；确认离页、暂停、重播和低动态模式不会丢失剧情意义或累积临时对象。
+10. 对复杂效果或高风险代表页复核已有证据中的 viewport/device、frame time 或稳定帧表现、draw calls、triangles、textures 和 console warnings/errors；没有有效性能预算时不捏造统一阈值。
 
 任一项只能通过静态检查推断、无法在浏览器中观察时，记录 `NOT VERIFIED`/`DEGRADED`，不能写成完整 PASS。
 

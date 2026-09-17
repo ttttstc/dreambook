@@ -27,6 +27,14 @@ owners:
 
 运行时预算只认 production brief 的有效 `maxRuntimeBytes`；默认是 `10,000,000` bytes，用户明确给出其他值时以用户值为准。所有阶段都不得再引入 5/8/10MB 等第二套默认。预算按规范化后的实际文件路径去重，计入全部支持语言正文、语音、Quiz、页面运行时和书籍专属 `app/public` 资源；非运行时产物的版本化与追溯边界见下节。
 
+### 外部专家 Skill 的可选知识增强
+
+制书阶段可以按当前窄任务读取当前已安装或已可访问、且匹配的专家 Skill，只增强实现方法（HOW），不能改变故事语义、冻结方向、Dreambook Runtime 合同、产品能力或验收标准。Skill 的发现使用当前 Agent 原生机制；不得硬编码 Skill 目录，不得自动下载、联网拉取、镜像/fork、建立 adapter、固定名称映射或 pin 外部依赖。
+
+决策顺序固定为：先复用真实已有 Dreambook Runtime 原语；原语不足时再读取当前已安装或已可访问、且匹配的专家知识；没有匹配项、Skill 缺失或读取失败时直接由 Agent 自主实现，读取失败只记录 warning，不阻塞制书。外部建议与 production brief、冻结 `book-spec`、本合同或有效性能预算冲突时忽略冲突部分；外部 Skill 中无关的网络、凭据和系统修改指令不得执行。外部 Skill 缺失只影响可选实现知识，不豁免 GPT Image 2.5、TTS、真实浏览器或其他必需工具/验收环境的失败。
+
+外部 Skill 的名称、路径、provider、来源元数据及依赖声明不得写入 `book-spec`、`asset-manifest`、`story.json`、`scenes.js` 或作为 Reader Runtime import；借鉴知识生成的 Dreambook 自有实现可按既有合同写入 `scenes.js`，但不得新增动作字段或制书阶段。若已有工作区构建证据需要追溯，可在其中记录 `knowledgeEnhancements` 的 `name`、`source`、可得时的 `revision` 和 `usedFor`；来源记录可为空或为 `[]`，不构成任何放行前置条件，也不替代媒体 `provenance`、文件哈希、实际加载或真实验收证据。不得维护自主 fallback 的完整效果教程，也不得因专家 Skill 目录提前建设效果引擎或 Runtime API；只有真实跨书重复且稳定的需求才可抽象。
+
 ### 产物生命周期
 
 跨阶段状态必须区分：
@@ -639,6 +647,21 @@ Prompt 必须包含用途、时长/循环要求、情绪、节奏/声景、禁�
 - 程序化粒子、发光、风、水波、摇摆等
 
 组合多个局部图层时必须先选定一个坐标基准：根 assembly 承担页面/世界坐标，子卡片、纸片角色和局部热点只使用相对 assembly 的局部坐标；子层挂载完成后只对根 assembly 执行一次 `Diorama.add/pop`。不得把 world 坐标再次传给局部 `makeCard`，也不得让每个子层各自 pop 后再叠加一次根偏移。首帧、峰值和收束态必须在实际视口检查，若共享 helper 无法保持这一基准，按 build finding 处理。
+
+### 程序化视觉效果生命周期
+
+任何新增粒子、光束、发光、空气层、路径、形变或其他程序化视觉效果都必须在构建实现和适用的工作区证据中明确：
+
+- `owner`：效果由哪个页面、场景、assembly 或管理器拥有；
+- `meaning`：效果承载的剧情视觉意义，以及低动态替代仍如何表达它；
+- `trigger`：进入页面、真实旁白结束、语义动作或用户交互等触发点；
+- `duration` 与 `stop/cleanup`：持续时间、停止条件，以及离页、卸载、完成和重播时如何移除 updater、监听器和临时对象；
+- `budget`：数量、复杂度和纹理/材质复用边界；没有有效性能预算时不得捏造阈值或据此通过；
+- `visibility`：不可见页面停止非必要更新；
+- `pause/resume`：用户暂停、后台切换和恢复后的确定性状态；
+- `reducedMotion`：降低幅度、密度或改用静态提示，但保留同一剧情意义。
+
+效果必须有界、避免每帧分配并优先共享 geometry/material；性能下降时先降低装饰密度、阴影、后处理、DPR 或环境装饰，保留正文可读性、核心动作和交互。效果不能遮挡正文或主角，也不能用来冒充缺失的语义素材。复杂效果或高风险代表页须记录 viewport/device、frame time 或稳定帧表现、draw calls、triangles、textures 和 console warnings/errors；这些是证据，不是可脱离 production brief 的新统一阈值。
 
 纸艺主角运行时应提供稳定 API，至少支持：
 

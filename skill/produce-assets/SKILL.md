@@ -34,6 +34,10 @@ asset-manifest + 完整媒体资产
 
 `build-book` 不应该临时补缺失素材。
 
+素材规划或实现遇到明确的媒介、纹理、空间效果或移动性能难题时，可以按共享合同选择性读取当前已安装或已可访问、且匹配的专家 Skill。它只提供实现方法参考；优先使用 Dreambook 已有能力，缺失或无匹配时静默继续自主生产，读取失败记录 warning 后继续。不得自动下载、镜像/fork、建立固定映射或运行时依赖外部 Skill；知识来源不进入 `asset-manifest`。
+
+外部建议必须服从冻结 `book-spec`、GPT Image 2.5 的正式图像约束、V1 默认不进入 GLB 的边界、素材生命周期和有效运行时预算。外部 Skill 缺失不能把必需的高质量语义素材降级为 SVG、Canvas/CSS、primitive 或占位图，也不能豁免 TTS、媒体 provenance、文件哈希和真实验收要求。
+
 ### 生产状态与 handoff
 
 每个结果必须区分 `candidate`、`generated`、`integrated`、`verified`。生成子 Agent 返回独立目录中的路径、revision、源/输出哈希、直接依赖、验收范围和未知项；协调 Agent 核对后才写入 manifest。即使文件名相同，迟到 handoff 也不能覆盖当前运行时；只有实际加载哈希与候选一致、缓存/版本已更新并有对应证据时才可进入 `integrated`。
